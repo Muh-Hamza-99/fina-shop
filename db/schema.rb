@@ -10,9 +10,37 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_160417) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_27_164503) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
 
   create_table "categories", force: :cascade do |t|
     t.bigint "store_id", null: false
@@ -28,6 +56,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_160417) do
     t.index ["parent_id"], name: "index_categories_on_parent_id"
     t.index ["store_id", "parent_id", "position"], name: "index_categories_on_store_id_and_parent_id_and_position"
     t.index ["store_id"], name: "index_categories_on_store_id"
+  end
+
+  create_table "products", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "category_id"
+    t.string "sku", null: false
+    t.string "name_ar", null: false
+    t.string "name_en"
+    t.text "description_ar"
+    t.text "description_en"
+    t.bigint "base_price_halalas"
+    t.integer "min_order_qty", default: 1, null: false
+    t.boolean "show_price"
+    t.boolean "featured", default: false, null: false
+    t.string "status", default: "draft", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_products_on_category_id"
+    t.index ["store_id", "sku"], name: "index_products_on_store_id_and_sku", unique: true
+    t.index ["store_id", "status"], name: "index_products_on_store_id_and_status"
+    t.index ["store_id"], name: "index_products_on_store_id"
+    t.check_constraint "base_price_halalas >= 0", name: "products_price_not_negative"
+    t.check_constraint "min_order_qty >= 1", name: "products_moq_positive"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -86,8 +137,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_160417) do
     t.index ["store_id"], name: "index_users_on_store_id"
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "categories", "stores"
+  add_foreign_key "products", "categories", on_delete: :nullify
+  add_foreign_key "products", "stores"
   add_foreign_key "sessions", "users"
   add_foreign_key "users", "stores"
 end

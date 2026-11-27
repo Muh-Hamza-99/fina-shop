@@ -1,0 +1,29 @@
+<%# locals: (product:) -%>
+<tr id="<%= dom_id(product) %>">
+  <td class="px-5 py-3">
+    <div class="flex items-center gap-3">
+      <% if (image = product.images.first) %>
+        <%= image_tag image, alt: "", class: "size-12 shrink-0 rounded-xl object-cover" %>
+      <% else %>
+        <div class="avatar size-12 text-base" aria-hidden="true"><%= product.name.first %></div>
+      <% end %>
+      <div class="min-w-0">
+        <p class="truncate font-medium"><%= product.name %></p>
+        <p class="text-xs text-muted" dir="ltr"><%= product.sku %></p>
+      </div>
+    </div>
+  </td>
+  <td class="px-5 py-3"><%= product.category&.name || tag.span(t(".no_category"), class: "text-muted") %></td>
+  <td class="px-5 py-3 whitespace-nowrap">
+    <%= product.base_price_halalas ? sar(product.base_price_halalas) : tag.span("—", class: "text-muted") %>
+    <% unless product.price_shown? %><span class="block text-xs text-muted"><%= t(".price_hidden") %></span><% end %>
+  </td>
+  <td class="px-5 py-3"><%= product_status_badge(product) %></td>
+  <td class="px-5 py-3">
+    <div class="flex items-center justify-end gap-3">
+      <%= link_to t(".edit"), edit_admin_product_path(product), class: "link-subtle" %>
+      <%= button_to t(".delete"), admin_product_path(product), method: :delete, class: "cursor-pointer text-red-600 hover:underline",
+            form: { data: { turbo_confirm: t(".delete_confirm") } } %>
+    </div>
+  </td>
+</tr>

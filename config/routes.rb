@@ -17,7 +17,7 @@ Rails.application.routes.draw do
     scope module: :admin, as: :admin do
       root "dashboards#show"
 
-      resources :products, only: :index
+      resources :products, except: :show
       resources :categories, except: :show
       resources :quote_requests, only: :index
       resources :customers, only: :index

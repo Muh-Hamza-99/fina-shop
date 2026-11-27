@@ -1,4 +1,6 @@
 <%# locals: (category:) -%>
+<%# Lazy t(".x") inside a field block would resolve against admin/shared/_field, so look it up here. %>
+<% no_parent = t(".no_parent") %>
 <%= form_with model: [ :admin, category ], class: "panel max-w-2xl p-6" do |form| %>
   <%= render "admin/shared/field", form: form, field: :name_ar, label: t(".name_ar") do %>
     <%= form.text_field :name_ar, required: true, autofocus: true, dir: "rtl", class: "form-input" %>
@@ -10,7 +12,7 @@
 
   <%= render "admin/shared/field", form: form, field: :parent_id, label: t(".parent"), hint: t(".parent_hint") do %>
     <%= form.select :parent_id, category.possible_parents.map { |parent| [ "— " * (parent.depth - 1) + parent.name, parent.id ] },
-          { include_blank: t(".no_parent") }, class: "form-input" %>
+          { include_blank: no_parent }, class: "form-input" %>
   <% end %>
 
   <%= render "admin/shared/field", form: form, field: :description_ar, label: t(".description_ar") do %>

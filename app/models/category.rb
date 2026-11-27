@@ -5,6 +5,7 @@ class Category < ApplicationRecord
   belongs_to :store
   belongs_to :parent, class_name: "Category", optional: true, inverse_of: :children
   has_many :children, -> { ordered }, class_name: "Category", foreign_key: :parent_id, inverse_of: :parent
+  has_many :products, dependent: :nullify
 
   scope :roots, -> { where(parent_id: nil) }
   scope :ordered, -> { order(:position, :id) }
@@ -16,8 +17,12 @@ class Category < ApplicationRecord
   validate :parent_fits_in_tree
 
   before_create :append_to_siblings
-  # Subcategories move up to the deleted category's parent instead of being deleted.
-  before_destroy { children.update_all(parent_id: parent_id) }
+  # Subcategories move up to the deleted category's parent instead of being deleted, and its
+  # active products go back to review since they no longer have a category (then get nullified).
+  before_destroy prepend: true do
+    children.update_all(parent_id: parent_id)
+    products.active.update_all(status: "needs_review", updated_at: Time.current)
+  end
 
   def name(locale = I18n.locale)
     (locale.to_sym == :en && name_en.presence) || name_ar

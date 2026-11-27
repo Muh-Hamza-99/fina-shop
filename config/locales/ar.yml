@@ -9,6 +9,20 @@ ar:
         name_ar: اسم التصنيف (عربي)
         name_en: اسم التصنيف (إنجليزي)
         parent_id: التصنيف الأب
+      product:
+        base_price: السعر (ر.س)
+        base_price_halalas: السعر
+        category_id: التصنيف
+        description_ar: الوصف التفصيلي (عربي)
+        description_en: الوصف التفصيلي (إنجليزي)
+        featured: منتج مميز
+        images: صور المنتج
+        min_order_qty: الحد الأدنى للطلب
+        name_ar: اسم المنتج (عربي)
+        name_en: اسم المنتج (إنجليزي)
+        show_price: إظهار السعر
+        sku: رمز المنتج (SKU)
+        status: الحالة
       store:
         building_number: رقم المبنى
         city: المدينة
@@ -47,6 +61,23 @@ ar:
               taken: يوجد تصنيف بنفس الاسم هنا
             parent_id:
               invalid: اختر تصنيفاً أب من متجرك (حتى ٣ مستويات)
+        product:
+          attributes:
+            base_price:
+              invalid: أدخل سعراً مثل 1250 أو 1,250.50
+              required_to_publish: أضف سعراً قبل تفعيل المنتج، أو أخفِ سعره
+            category_id:
+              invalid: اختر تصنيفاً من متجرك
+              required_to_publish: اختر تصنيفاً قبل تفعيل المنتج
+            images:
+              invalid_type: يجب أن تكون الصور PNG أو JPG أو WebP
+              too_large: يجب ألا يتجاوز حجم الصورة 5MB
+              too_many: يمكنك إضافة %{count} صور كحد أقصى
+            name_ar:
+              blank: اسم المنتج مطلوب
+            sku:
+              blank: رمز المنتج (SKU) مطلوب
+              taken: يوجد منتج آخر في متجرك بنفس رمز SKU
         store:
           attributes:
             subdomain:
@@ -67,6 +98,7 @@ ar:
               confirmation: كلمات المرور غير متطابقة
     models:
       category: تصنيف
+      product: منتج
       store: متجر
       user: مستخدم
   admin:
@@ -96,6 +128,13 @@ ar:
         two: سيتم نقل تصنيفين فرعيين إلى التصنيف الأب.
         zero: سيتم نقل %{count} تصنيف فرعي إلى التصنيف الأب.
       delete_confirm: هل أنت متأكد من حذف تصنيف "%{name}"؟
+      delete_products_warning:
+        few: سيتم إلغاء تصنيف %{count} منتجات مرتبطة بهذا التصنيف.
+        many: سيتم إلغاء تصنيف %{count} منتجاً مرتبطاً بهذا التصنيف.
+        one: سيتم إلغاء تصنيف منتج واحد مرتبط بهذا التصنيف.
+        other: سيتم إلغاء تصنيف %{count} منتج مرتبط بهذا التصنيف.
+        two: سيتم إلغاء تصنيف منتجين مرتبطين بهذا التصنيف.
+        zero: سيتم إلغاء تصنيف %{count} منتج مرتبط بهذا التصنيف.
       destroy:
         destroyed: تم حذف التصنيف بنجاح
       edit:
@@ -169,9 +208,72 @@ ar:
       update:
         password_changed: يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.
     products:
+      create:
+        created: تم إضافة المنتج بنجاح
+      destroy:
+        destroyed: تم حذف المنتج بنجاح
+      edit:
+        title: تعديل المنتج
+      form:
+        add_images: إضافة صور
+        basic_info: المعلومات الأساسية
+        cancel: إلغاء
+        category: التصنيف
+        create: إضافة المنتج
+        description_ar: الوصف التفصيلي (عربي)
+        description_en: الوصف التفصيلي (إنجليزي)
+        featured: منتج مميز
+        featured_hint: ظهور في الصفحة الرئيسية
+        hidden: مخفي
+        images: صور المنتج
+        images_hint: PNG أو JPG أو WebP، حتى 5MB لكل صورة، 8 صور كحد أقصى.
+        keep_image: إبقاء
+        min_order_qty: الحد الأدنى للطلب
+        name_ar: اسم المنتج (عربي)
+        name_en: اسم المنتج (إنجليزي)
+        no_category: بدون تصنيف
+        price: السعر (ر.س)
+        price_hint: قبل ضريبة القيمة المضافة 15%. مطلوب للنشر عند إظهار السعر.
+        pricing: التسعير والمخزون
+        save: حفظ التغييرات
+        settings: الإعدادات
+        show_price: إظهار السعر
+        show_price_hint: عرض السعر للزوار
+        shown: ظاهر
+        sku: رمز المنتج (SKU)
+        status: الحالة
+        status_hint: المنتجات النشطة فقط تظهر في متجرك.
+        store_default: إعداد المتجر (%{setting})
       index:
+        actions: الإجراءات
+        add: إضافة منتج
+        all_categories: جميع التصنيفات
+        all_statuses: الكل
+        category: التصنيف
+        empty_description: ابدأ بإضافة منتجاتك لعرضها على عملائك
+        empty_title: ما فيه منتجات حتى الآن
+        filter: بحث
+        price: السعر
+        product: المنتج
+        search_placeholder: ابحث باسم المنتج أو رمز SKU
+        status: الحالة
         subtitle: إدارة منتجات متجرك
         title: المنتجات
+      new:
+        subtitle: أضف منتجاً جديداً إلى متجرك
+        title: إضافة منتج جديد
+      product:
+        delete: حذف
+        delete_confirm: هل أنت متأكد من حذف هذا المنتج؟ لا يمكن التراجع عن هذا الإجراء.
+        edit: تعديل
+        no_category: بدون تصنيف
+        price_hidden: مخفي عن الزوار
+      statuses:
+        active: نشط
+        draft: مسودة
+        needs_review: تحتاج مراجعة
+      update:
+        updated: تم تحديث المنتج بنجاح
     quote_requests:
       index:
         subtitle: إدارة طلبات التسعير الواردة من العملاء

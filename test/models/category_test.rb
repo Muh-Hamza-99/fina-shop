@@ -33,4 +33,11 @@ class CategoryTest < ActiveSupport::TestCase
     categories(:ovens).destroy!
     assert_nil categories(:commercial_ovens).reload.parent_id
   end
+
+  test "deleting a category uncategorizes its products and sends active ones back to review" do
+    categories(:mixers).destroy!
+    product = products(:mixer).reload
+    assert_nil product.category_id
+    assert product.needs_review?
+  end
 end

@@ -11,3 +11,5 @@ ignore_unused:
   - "activerecord.*"
   # Looked up dynamically by locale in shared/_locale_switcher.
   - "locales.*"
+  # Looked up dynamically by status.
+  - "admin.products.statuses.*"

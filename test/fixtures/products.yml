@@ -1,0 +1,21 @@
+mixer:
+  store: elshohail
+  category: mixers
+  sku: MX-20
+  name_ar: خلاط عجين 20 لتر
+  name_en: Dough Mixer 20L
+  base_price_halalas: 450000
+  min_order_qty: 2
+  status: active
+
+oven_draft:
+  store: elshohail
+  sku: OV-1
+  name_ar: فرن كهربائي بصينية واحدة
+  status: draft
+
+bare_juice:
+  store: bare
+  sku: JU-1
+  name_ar: عصير برتقال
+  status: draft

@@ -1,0 +1,96 @@
+<%# locals: (product:) -%>
+<%# Lazy t(".x") inside a field block would resolve against admin/shared/_field, so look these up here. %>
+<% no_category = t(".no_category") %>
+<% show_price_options = [
+     [ t(".store_default", setting: Current.store.show_prices_default ? t(".shown") : t(".hidden")), "" ],
+     [ t(".shown"), true ], [ t(".hidden"), false ]
+   ] %>
+<%= form_with model: [ :admin, product ], class: "grid max-w-3xl gap-4" do |form| %>
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".basic_info") %></h2>
+
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <%= render "admin/shared/field", form: form, field: :name_ar, label: t(".name_ar") do %>
+        <%= form.text_field :name_ar, required: true, dir: "rtl", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :name_en, label: t(".name_en") do %>
+        <%= form.text_field :name_en, dir: "ltr", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :sku, label: t(".sku") do %>
+        <%= form.text_field :sku, required: true, dir: "ltr", autocapitalize: "characters", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :category_id, label: t(".category") do %>
+        <%= form.select :category_id, category_select_options, { include_blank: no_category }, class: "form-input" %>
+      <% end %>
+    </div>
+
+    <%= render "admin/shared/field", form: form, field: :description_ar, label: t(".description_ar") do %>
+      <%= form.text_area :description_ar, rows: 4, dir: "rtl", class: "form-input" %>
+    <% end %>
+    <%= render "admin/shared/field", form: form, field: :description_en, label: t(".description_en") do %>
+      <%= form.text_area :description_en, rows: 4, dir: "ltr", class: "form-input" %>
+    <% end %>
+  </section>
+
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".pricing") %></h2>
+
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <%= render "admin/shared/field", form: form, field: :base_price, label: t(".price"), hint: t(".price_hint") do %>
+        <%= form.text_field :base_price, inputmode: "decimal", dir: "ltr", placeholder: "0.00", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :min_order_qty, label: t(".min_order_qty") do %>
+        <%= form.number_field :min_order_qty, min: 1, step: 1, required: true, dir: "ltr", class: "form-input" %>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".images") %></h2>
+    <p class="mt-1 text-sm text-muted"><%= t(".images_hint") %></p>
+
+    <% if product.images.attached? %>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <% product.images.each do |image| %>
+          <label class="relative block cursor-pointer">
+            <%= image_tag image, alt: "", class: "size-24 rounded-xl object-cover" %>
+            <span class="absolute bottom-1.5 end-1.5 flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-xs">
+              <%= check_box_tag "product[images][]", image.signed_id, true, id: dom_id(image, :keep) %>
+              <%= t(".keep_image") %>
+            </span>
+          </label>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= render "admin/shared/field", form: form, field: :images, label: t(".add_images") do %>
+      <%= form.file_field :images, multiple: true, accept: Product::IMAGE_TYPES.join(","), class: "form-input" %>
+    <% end %>
+  </section>
+
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".settings") %></h2>
+
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <%= render "admin/shared/field", form: form, field: :status, label: t(".status"), hint: t(".status_hint") do %>
+        <%= form.select :status, Product.statuses.keys.map { |status| [ t("admin.products.statuses.#{status}"), status ] }, {}, class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :show_price, label: t(".show_price"), hint: t(".show_price_hint") do %>
+        <%= form.select :show_price, show_price_options, { selected: product.show_price.to_s }, class: "form-input" %>
+      <% end %>
+    </div>
+
+    <div class="my-5 flex items-start gap-3">
+      <%= form.check_box :featured, class: "mt-1" %>
+      <div>
+        <%= form.label :featured, t(".featured"), class: "font-medium" %>
+        <p class="text-sm text-muted"><%= t(".featured_hint") %></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="flex items-center gap-4">
+    <%= form.submit product.persisted? ? t(".save") : t(".create"), class: "btn-primary" %>
+    <%= link_to t(".cancel"), admin_products_path, class: "link-subtle" %>
+  </div>
+<% end %>
