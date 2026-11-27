@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_204436) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_27_205700) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -121,6 +121,64 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_204436) do
     t.check_constraint "stock_qty >= 0", name: "products_stock_not_negative"
   end
 
+  create_table "quote_events", force: :cascade do |t|
+    t.bigint "quote_request_id", null: false
+    t.bigint "user_id"
+    t.string "actor_type", null: false
+    t.string "action", null: false
+    t.text "note"
+    t.jsonb "metadata", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.index ["quote_request_id", "created_at"], name: "index_quote_events_on_quote_request_id_and_created_at"
+    t.index ["quote_request_id"], name: "index_quote_events_on_quote_request_id"
+    t.index ["user_id"], name: "index_quote_events_on_user_id"
+  end
+
+  create_table "quote_items", force: :cascade do |t|
+    t.bigint "quote_request_id", null: false
+    t.bigint "product_id"
+    t.integer "position", default: 0, null: false
+    t.string "sku_snapshot", null: false
+    t.string "name_ar_snapshot", null: false
+    t.string "name_en_snapshot"
+    t.integer "requested_qty", null: false
+    t.bigint "requested_unit_price_halalas"
+    t.integer "quoted_qty"
+    t.bigint "quoted_unit_price_halalas"
+    t.bigint "line_total_halalas"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_quote_items_on_product_id"
+    t.index ["quote_request_id"], name: "index_quote_items_on_quote_request_id"
+    t.check_constraint "requested_qty >= 1", name: "quote_items_requested_qty_positive"
+  end
+
+  create_table "quote_requests", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "customer_id", null: false
+    t.string "reference_code", null: false
+    t.string "public_token", null: false
+    t.string "status", default: "submitted", null: false
+    t.text "buyer_notes"
+    t.text "merchant_notes"
+    t.text "rejection_reason"
+    t.bigint "subtotal_halalas", default: 0, null: false
+    t.bigint "discount_halalas", default: 0, null: false
+    t.bigint "shipping_halalas", default: 0, null: false
+    t.bigint "vat_halalas", default: 0, null: false
+    t.bigint "total_halalas", default: 0, null: false
+    t.datetime "quoted_at"
+    t.datetime "expires_at"
+    t.datetime "responded_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_quote_requests_on_customer_id"
+    t.index ["public_token"], name: "index_quote_requests_on_public_token", unique: true
+    t.index ["store_id", "reference_code"], name: "index_quote_requests_on_store_id_and_reference_code", unique: true
+    t.index ["store_id", "status", "created_at"], name: "index_quote_requests_on_store_id_and_status_and_created_at"
+    t.index ["store_id"], name: "index_quote_requests_on_store_id"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "ip_address"
@@ -175,6 +233,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_204436) do
     t.jsonb "theme_config", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "quote_sequence", default: 0, null: false
     t.index ["custom_domain"], name: "index_stores_on_custom_domain", unique: true
     t.index ["subdomain"], name: "index_stores_on_subdomain", unique: true
   end
@@ -200,6 +259,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_204436) do
   add_foreign_key "price_tiers", "products", on_delete: :cascade
   add_foreign_key "products", "categories", on_delete: :nullify
   add_foreign_key "products", "stores"
+  add_foreign_key "quote_events", "quote_requests", on_delete: :cascade
+  add_foreign_key "quote_events", "users", on_delete: :nullify
+  add_foreign_key "quote_items", "products", on_delete: :nullify
+  add_foreign_key "quote_items", "quote_requests", on_delete: :cascade
+  add_foreign_key "quote_requests", "customers"
+  add_foreign_key "quote_requests", "stores"
   add_foreign_key "sessions", "users"
   add_foreign_key "stock_adjustments", "products", on_delete: :cascade
   add_foreign_key "stock_adjustments", "stores"

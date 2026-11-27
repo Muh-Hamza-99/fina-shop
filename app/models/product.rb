@@ -11,6 +11,8 @@ class Product < ApplicationRecord
   has_many :price_tiers, -> { order(:min_quantity) }, dependent: :delete_all, inverse_of: :product
   # stock_qty is only changed through Inventory::AdjustService (never permitted in forms).
   has_many :stock_adjustments, dependent: :delete_all
+  # Quote items keep snapshots, so deleting a product just unlinks them (DB nullify).
+  has_many :quote_items, dependent: nil
   accepts_nested_attributes_for :price_tiers, allow_destroy: true,
     reject_if: ->(attributes) { attributes.values_at("min_quantity", "unit_price").all?(&:blank?) }
 

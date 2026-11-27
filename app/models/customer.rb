@@ -3,6 +3,7 @@ class Customer < ApplicationRecord
   ADDRESS_FIELDS = %i[region city district street building_number postal_code].freeze
 
   belongs_to :store
+  has_many :quote_requests, dependent: :restrict_with_error
 
   store_accessor :address, *ADDRESS_FIELDS
 

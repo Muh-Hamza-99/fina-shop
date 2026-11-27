@@ -1,0 +1,8 @@
+nakhla_mixer:
+  quote_request: nakhla_mixers
+  product: mixer
+  sku_snapshot: MX-20
+  name_ar_snapshot: خلاط عجين 20 لتر
+  name_en_snapshot: Dough Mixer 20L
+  requested_qty: 6
+  requested_unit_price_halalas: 450000
