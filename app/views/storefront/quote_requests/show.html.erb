@@ -1,0 +1,57 @@
+<% content_for :title, "#{@quote_request.reference_code} | #{Current.store.name}" %>
+
+<div class="mx-auto max-w-3xl">
+  <%= link_to storefront_quote_requests_path, class: "text-sm text-muted hover:text-ink" do %><span class="flip-rtl">‹</span> <%= t(".back") %><% end %>
+
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-4xl"><bdi dir="ltr"><%= @quote_request.reference_code %></bdi></h1>
+      <p class="mt-1 text-muted"><%= t(".sent_on", date: l(@quote_request.created_at, format: :long)) %></p>
+    </div>
+    <%= quote_status_badge(@quote_request) %>
+  </div>
+
+  <% if @quote_request.submitted? %>
+    <div class="mt-6 rounded-2xl border border-lime-strong bg-lime-soft p-5">
+      <p class="font-medium"><%= t(".next_steps_title") %></p>
+      <p class="mt-1 text-sm text-muted"><%= t(".next_steps") %></p>
+    </div>
+  <% end %>
+
+  <div class="mt-6 overflow-hidden rounded-[24px] bg-white">
+    <table class="w-full text-sm" id="quote_items">
+      <thead class="border-b border-line text-muted">
+        <tr>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".product") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".quantity") %></th>
+          <th class="px-5 py-3 text-end font-medium"><%= t(".requested_price") %></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        <% @quote_request.items.each do |item| %>
+          <tr>
+            <td class="px-5 py-3">
+              <p class="font-medium"><%= item.name %></p>
+              <p class="text-xs text-muted"><bdi dir="ltr"><%= item.sku_snapshot %></bdi></p>
+            </td>
+            <td class="px-5 py-3"><%= number_with_delimiter(item.requested_qty) %></td>
+            <td class="px-5 py-3 text-end">
+              <%= item.requested_unit_price_halalas ? sar(item.requested_unit_price_halalas) : tag.span(t("storefront.shared.price_on_request"), class: "text-muted") %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if @quote_request.total_halalas.positive? %>
+    <p class="mt-4 text-end text-sm text-muted"><%= t(".estimate", total: sar(@quote_request.total_halalas)) %></p>
+  <% end %>
+
+  <% if @quote_request.buyer_notes.present? %>
+    <div class="panel mt-6 p-5">
+      <p class="text-sm font-medium"><%= t(".your_notes") %></p>
+      <p class="mt-1 whitespace-pre-line text-muted"><%= @quote_request.buyer_notes %></p>
+    </div>
+  <% end %>
+</div>

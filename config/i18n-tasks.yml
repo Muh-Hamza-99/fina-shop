@@ -13,3 +13,4 @@ ignore_unused:
   - "locales.*"
   # Looked up dynamically by status.
   - "admin.products.statuses.*"
+  - "quote_requests.statuses.*"

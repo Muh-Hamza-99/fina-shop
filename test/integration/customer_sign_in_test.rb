@@ -38,9 +38,7 @@ class CustomerSignInTest < ActionDispatch::IntegrationTest
 
   test "a customer cookie from one store doesn't sign in on another" do
     host! Hosts.store_host(stores(:bare))
-    cookie_jar = ActionDispatch::TestRequest.create.cookie_jar
-    cookie_jar.signed[:customer_id] = customers(:nakhla).id # an elshohail customer
-    cookies[:customer_id] = cookie_jar[:customer_id]
+    sign_in_customer customers(:nakhla) # an elshohail customer
 
     get storefront_account_path
     assert_response :redirect

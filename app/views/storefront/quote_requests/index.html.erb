@@ -1,0 +1,27 @@
+<% content_for :title, "#{t(".title")} | #{Current.store.name}" %>
+
+<div class="mx-auto max-w-3xl">
+  <h1 class="text-4xl"><%= t(".title") %></h1>
+
+  <% if @quote_requests.any? %>
+    <ul class="mt-6 divide-y divide-line overflow-hidden rounded-[24px] bg-white" id="quote_requests">
+      <% @quote_requests.each do |quote_request| %>
+        <li>
+          <%= link_to storefront_quote_request_path(quote_request), class: "flex flex-wrap items-center gap-4 p-5 hover:bg-mist" do %>
+            <div class="min-w-0 flex-1">
+              <p class="font-display font-bold"><bdi dir="ltr"><%= quote_request.reference_code %></bdi></p>
+              <p class="text-sm text-muted"><%= l(quote_request.created_at.to_date, format: :long) %> · <%= t(".items", count: quote_request.items.size) %></p>
+            </div>
+            <%= quote_status_badge(quote_request) %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="panel mt-6 p-10 text-center">
+      <p class="font-display text-lg font-bold"><%= t(".empty_title") %></p>
+      <p class="mt-1 text-muted"><%= t(".empty_description") %></p>
+      <%= link_to t(".browse"), storefront_root_path, class: "btn-primary mt-5" %>
+    </div>
+  <% end %>
+</div>

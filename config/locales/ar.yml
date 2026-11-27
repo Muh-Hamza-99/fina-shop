@@ -568,6 +568,16 @@ ar:
       expires_in: تنتهي صلاحية هذا الرابط خلال %{time}.
       link: إعادة تعيين كلمة المرور
       subject: إعادة تعيين كلمة مرور FinaShop
+  quote_requests:
+    statuses:
+      accepted: مقبول
+      converted_to_order: مكتمل
+      expired: منتهي الصلاحية
+      quoted: تم التسعير
+      rejected: مرفوض
+      revised: قيد التفاوض
+      submitted: جديد
+      viewed: قيد المراجعة
   shared:
     locale_switcher:
       label: تغيير اللغة
@@ -580,6 +590,7 @@ ar:
         company_name: الشركة
         details: بياناتك
         details_hint: تُحفظ مع طلبات التسعير ليعرف المتجر من يشتري.
+        my_requests: طلباتي
         name: الاسم الكامل
         save: حفظ التغييرات
         sign_out: تسجيل الخروج
@@ -612,8 +623,12 @@ ar:
         empty_description: أضف منتجات لطلب تسعير بالجملة.
         empty_title: طلب التسعير فارغ
         estimate_note: يؤكد المتجر الأسعار النهائية والشحن والخصومات في عرض السعر.
+        fix_lines: عدّل الكميات المحددة لإرسال طلبك.
+        notes: ملاحظات للمتجر (اختياري)
+        notes_placeholder: عنوان التوصيل، الموعد المطلوب، أي شيء يجب أن يعرفه المتجر…
         quantity_for: الكمية لـ %{product}
         remove: حذف
+        send: إرسال الطلب
         sign_in_to_send: سجّل الدخول لإرسال طلبك
         subtotal: المجموع الفرعي
         summary: التقدير
@@ -693,6 +708,33 @@ ar:
         search_placeholder: ابحث باسم المنتج أو رمز SKU
         subtitle: أدخل كميات عدة منتجات وأضفها إلى طلب التسعير مرة واحدة.
         title: طلب سريع
+    quote_requests:
+      create:
+        empty: طلب التسعير فارغ.
+        invalid_lines: بعض الكميات أقل من الحد الأدنى للطلب. عدّلها وحاول مرة أخرى.
+        submitted: تم إرسال طلب التسعير.
+      index:
+        browse: تصفح المنتجات
+        empty_description: أضف منتجات إلى طلب التسعير وأرسله إلى المتجر.
+        empty_title: لا توجد طلبات بعد
+        items:
+          few: "%{count} منتجات"
+          many: "%{count} منتجاً"
+          one: منتج واحد
+          other: "%{count} منتج"
+          two: منتجان
+          zero: "%{count} منتج"
+        title: طلباتي
+      show:
+        back: طلباتي
+        estimate: كان تقديرك %{total} شامل الضريبة. عرض سعر المتجر هو النهائي.
+        next_steps: سيراجعه المتجر ويرسل لك عرض سعر. ستجده هنا.
+        next_steps_title: تم إرسال طلبك
+        product: المنتج
+        quantity: الكمية
+        requested_price: السعر عند الطلب
+        sent_on: أُرسل %{date}
+        your_notes: ملاحظاتك
     shared:
       cart_count:
         quote: طلب التسعير

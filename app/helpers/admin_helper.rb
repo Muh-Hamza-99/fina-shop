@@ -18,7 +18,7 @@ module AdminHelper
     Current.store.categories.tree.flat_map(&:self_and_descendants).map { |category| [ "— " * (category.depth - 1) + category.name, category.id ] }
   end
 
-  BADGE_TONES = { positive: "bg-lime text-ink", warning: "bg-amber-100 text-amber-800", neutral: "bg-mist text-muted" }.freeze
+  BADGE_TONES = { positive: "bg-lime text-ink", warning: "bg-amber-100 text-amber-800", info: "bg-indigo/10 text-indigo", neutral: "bg-mist text-muted" }.freeze
   PRODUCT_STATUS_TONES = { "active" => :positive, "needs_review" => :warning, "draft" => :neutral }.freeze
 
   def badge(label, tone)

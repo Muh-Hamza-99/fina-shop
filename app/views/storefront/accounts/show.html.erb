@@ -7,7 +7,10 @@
       <h1 class="text-4xl"><%= t(".title") %></h1>
       <p class="mt-2 text-muted"><%= t(".signed_in_as_html", phone: tag.bdi(customer.phone, dir: "ltr", class: "font-medium text-ink")) %></p>
     </div>
-    <%= button_to t(".sign_out"), storefront_session_path, method: :delete, class: "btn btn-sm" %>
+    <div class="flex items-center gap-3">
+      <%= link_to t(".my_requests"), storefront_quote_requests_path, class: "btn btn-sm" %>
+      <%= button_to t(".sign_out"), storefront_session_path, method: :delete, class: "btn btn-sm" %>
+    </div>
   </div>
 
   <%= form_with model: customer, url: storefront_account_path, method: :patch, class: "panel mt-6 p-6" do |form| %>

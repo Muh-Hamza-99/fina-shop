@@ -56,8 +56,16 @@
         <% else %>
           <p class="mt-3 text-sm text-muted"><%= t(".totals_on_quote") %></p>
         <% end %>
-        <% unless customer_signed_in? %>
+        <% if !customer_signed_in? %>
           <%= link_to t(".sign_in_to_send"), new_storefront_session_path(return_to: storefront_cart_path), class: "btn-primary mt-5 w-full" %>
+        <% elsif pricing.valid? %>
+          <%= form_with url: storefront_quote_requests_path, class: "mt-5" do |form| %>
+            <%= form.label :buyer_notes, t(".notes"), class: "text-sm" %>
+            <%= form.text_area :buyer_notes, rows: 3, maxlength: 2000, placeholder: t(".notes_placeholder"), class: "form-input" %>
+            <%= form.submit t(".send"), class: "btn-primary mt-4 w-full" %>
+          <% end %>
+        <% else %>
+          <p class="mt-5 text-sm font-medium text-amber-700"><%= t(".fix_lines") %></p>
         <% end %>
       </aside>
     </div>

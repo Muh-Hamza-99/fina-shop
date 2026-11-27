@@ -28,6 +28,10 @@ class QuoteCart
 
   def remove(product) = set(product, 0)
 
+  def clear
+    @session.delete(@key)
+  end
+
   # Products still visible on the storefront, in the order they were added.
   def products
     by_id = @store.products.visible.includes(:price_tiers, images_attachments: :blob).where(id: items.keys).index_by(&:id)

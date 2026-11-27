@@ -554,6 +554,16 @@ en:
       expires_in: This link expires in %{time}.
       link: Reset Password
       subject: Reset your FinaShop password
+  quote_requests:
+    statuses:
+      accepted: Accepted
+      converted_to_order: Completed
+      expired: Expired
+      quoted: Quotation Sent
+      rejected: Rejected
+      revised: Negotiation
+      submitted: New
+      viewed: Under Review
   shared:
     locale_switcher:
       label: Switch language
@@ -566,6 +576,7 @@ en:
         company_name: Company
         details: Your details
         details_hint: Saved with your quote requests so the store knows who's buying.
+        my_requests: My requests
         name: Full Name
         save: Save Changes
         sign_out: Sign out
@@ -591,8 +602,12 @@ en:
         empty_title: Your quote request is empty
         estimate_note: The store confirms final prices, shipping and discounts in
           its quote.
+        fix_lines: Adjust the highlighted quantities to send your request.
+        notes: Notes for the store (optional)
+        notes_placeholder: Delivery address, deadline, anything the store should know…
         quantity_for: Quantity for %{product}
         remove: Remove
+        send: Send request
         sign_in_to_send: Sign in to send your request
         subtotal: Subtotal
         summary: Estimate
@@ -673,6 +688,32 @@ en:
         subtitle: Enter quantities for several products and add them to your quote
           in one go.
         title: Quick order
+    quote_requests:
+      create:
+        empty: Your quote request is empty.
+        invalid_lines: Some quantities are below the minimum order. Adjust them and
+          try again.
+        submitted: Your quote request was sent.
+      index:
+        browse: Browse products
+        empty_description: Add products to your quote and send it to the store.
+        empty_title: No requests yet
+        items:
+          one: "%{count} product"
+          other: "%{count} products"
+        title: My requests
+      show:
+        back: My requests
+        estimate: Your estimate was %{total} including VAT. The store's quotation
+          is final.
+        next_steps: The store will review it and send you a quotation. You'll find
+          it here.
+        next_steps_title: Your request was sent
+        product: Product
+        quantity: Quantity
+        requested_price: Price when requested
+        sent_on: Sent %{date}
+        your_notes: Your notes
     shared:
       cart_count:
         quote: Quote
