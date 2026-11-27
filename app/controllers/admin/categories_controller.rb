@@ -3,6 +3,7 @@ class Admin::CategoriesController < Admin::BaseController
 
   def index
     @categories = Current.store.categories.tree
+    @product_counts = Current.store.products.group(:category_id).count
   end
 
   def new

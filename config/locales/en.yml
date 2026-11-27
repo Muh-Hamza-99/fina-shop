@@ -135,12 +135,16 @@ en:
         title: Billing & Subscription
     categories:
       category:
-        add_subcategory: Add Subcategory
+        add_subcategory: Subcategory
         delete: Delete
         edit: Edit
         hidden: Hidden
         hide: Hide
+        product_count:
+          one: "%{count} product"
+          other: "%{count} products"
         show: Show
+        visible: Visible
       create:
         created: Category added successfully
       delete_children_warning:
@@ -157,6 +161,7 @@ en:
       form:
         active: Active Category
         active_hint: Show category in store
+        basic_info: Basic Information
         cancel: Cancel
         description_ar: Description (Arabic)
         description_en: Description (English)
@@ -166,10 +171,15 @@ en:
         parent: Parent Category
         parent_hint: Select a parent to create a hierarchy
         save: Save Changes
+        settings: Settings
       index:
+        actions: Actions
         add: Add Category
+        category: Category
         empty_description: Start by adding categories to organize your products
         empty_title: No categories
+        products: Products
+        status: Status
         subtitle: Create a Category Structure for Your Product Catalog
         title: Categories
       new:

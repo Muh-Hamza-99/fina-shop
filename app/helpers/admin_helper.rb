@@ -18,10 +18,14 @@ module AdminHelper
     Current.store.categories.tree.flat_map(&:self_and_descendants).map { |category| [ "— " * (category.depth - 1) + category.name, category.id ] }
   end
 
-  STATUS_BADGE_CLASSES = { "active" => "bg-lime text-ink", "needs_review" => "bg-amber-100 text-amber-800", "draft" => "bg-mist text-muted" }.freeze
+  BADGE_TONES = { positive: "bg-lime text-ink", warning: "bg-amber-100 text-amber-800", neutral: "bg-mist text-muted" }.freeze
+  PRODUCT_STATUS_TONES = { "active" => :positive, "needs_review" => :warning, "draft" => :neutral }.freeze
+
+  def badge(label, tone)
+    tag.span label, class: [ "inline-block rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap", BADGE_TONES.fetch(tone) ]
+  end
 
   def product_status_badge(product)
-    tag.span t("admin.products.statuses.#{product.status}"),
-      class: [ "inline-block rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap", STATUS_BADGE_CLASSES[product.status] ]
+    badge t("admin.products.statuses.#{product.status}"), PRODUCT_STATUS_TONES.fetch(product.status)
   end
 end

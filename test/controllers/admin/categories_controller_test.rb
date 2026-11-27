@@ -8,7 +8,7 @@ class Admin::CategoriesControllerTest < ActionDispatch::IntegrationTest
 
   test "lists, creates, updates and deletes categories" do
     get admin_categories_path
-    assert_select "#categories li", 3
+    assert_select "#categories tbody tr", 3
 
     assert_difference -> { Category.count } do
       post admin_categories_path, params: { category: { name_ar: "ثلاجات", name_en: "Fridges", parent_id: categories(:ovens).id } }

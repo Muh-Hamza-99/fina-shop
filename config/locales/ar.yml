@@ -134,12 +134,20 @@ ar:
         title: الفواتير والباقات
     categories:
       category:
-        add_subcategory: إضافة تصنيف فرعي
+        add_subcategory: تصنيف فرعي
         delete: حذف
         edit: تعديل
         hidden: مخفي
         hide: إخفاء
+        product_count:
+          few: "%{count} منتجات"
+          many: "%{count} منتجاً"
+          one: منتج واحد
+          other: "%{count} منتج"
+          two: منتجان
+          zero: "%{count} منتج"
         show: إظهار
+        visible: ظاهر
       create:
         created: تم إضافة التصنيف بنجاح
       delete_children_warning:
@@ -164,6 +172,7 @@ ar:
       form:
         active: تصنيف نشط
         active_hint: ظهور التصنيف في المتجر
+        basic_info: المعلومات الأساسية
         cancel: إلغاء
         description_ar: الوصف (عربي)
         description_en: الوصف (إنجليزي)
@@ -173,10 +182,15 @@ ar:
         parent: التصنيف الأب
         parent_hint: اختر تصنيف أب لإنشاء تسلسل هرمي
         save: حفظ التغييرات
+        settings: الإعدادات
       index:
+        actions: الإجراءات
         add: إضافة تصنيف
+        category: التصنيف
         empty_description: ابدأ بإضافة تصنيفات لتنظيم منتجاتك بشكل أفضل
         empty_title: ما فيه تصنيفات حتى الآن
+        products: المنتجات
+        status: الحالة
         subtitle: رتّب منتجاتك ضمن تصنيفات رئيسية وفرعية
         title: التصنيفات
       new:

@@ -39,6 +39,10 @@
     letter-spacing: -0.03em;
   }
 
+  input[type="checkbox"] {
+    @apply size-4 cursor-pointer accent-ink;
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-indigo);
     outline-offset: 3px;

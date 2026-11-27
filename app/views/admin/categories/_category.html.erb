@@ -1,21 +1,33 @@
-<%# locals: (category:, depth:) -%>
-<li class="flex flex-wrap items-center gap-3 px-5 py-4 <%= { 2 => "ps-11", 3 => "ps-17" }[depth] %>" id="<%= dom_id(category) %>">
-  <div class="min-w-0 flex-1">
-    <span class="font-medium"><%= category.name %></span>
-    <% unless category.active? %>
-      <span class="ms-2 rounded-full bg-mist px-2.5 py-1 text-xs font-medium text-muted"><%= t(".hidden") %></span>
-    <% end %>
-  </div>
-
-  <div class="flex items-center gap-3 text-sm">
-    <% if depth < Category::MAX_DEPTH %>
-      <%= link_to t(".add_subcategory"), new_admin_category_path(parent_id: category.id), class: "link-subtle" %>
-    <% end %>
-    <%= link_to t(".edit"), edit_admin_category_path(category), class: "link-subtle" %>
-    <%= button_to category.active? ? t(".hide") : t(".show"), admin_category_path(category),
-          method: :patch, params: { category: { active: !category.active? } }, class: "link-subtle cursor-pointer" %>
-    <%= button_to t(".delete"), admin_category_path(category), method: :delete, class: "text-red-600 hover:underline cursor-pointer",
-          form: { data: { turbo_confirm: delete_category_confirmation(category) } } %>
-  </div>
-</li>
-<%= render partial: "category", collection: category.children, locals: { depth: depth + 1 } %>
+<%# locals: (category:, depth:, product_counts:) -%>
+<% other_name = I18n.locale == :en ? category.name_ar : category.name_en %>
+<tr id="<%= dom_id(category) %>" class="<%= "bg-mist/40" if depth > 1 %>">
+  <td class="py-3.5 pe-5" style="padding-inline-start: <%= 20 + (depth - 1) * 28 %>px">
+    <div class="flex items-center gap-3">
+      <% if depth > 1 %>
+        <span class="select-none text-[#CDD1DC]" aria-hidden="true"><span class="flip-rtl">└</span></span>
+      <% end %>
+      <div class="avatar size-9 rounded-[10px] text-sm <%= "bg-lime-soft" if depth > 1 %>" aria-hidden="true"><%= category.name.first %></div>
+      <div class="min-w-0">
+        <p class="truncate font-medium"><%= category.name %></p>
+        <% if other_name.present? && other_name != category.name %>
+          <p class="truncate text-xs text-muted"><bdi><%= other_name %></bdi></p>
+        <% end %>
+      </div>
+    </div>
+  </td>
+  <td class="px-5 py-3.5 text-muted"><%= t(".product_count", count: product_counts.fetch(category.id, 0)) %></td>
+  <td class="px-5 py-3.5"><%= category.active? ? badge(t(".visible"), :positive) : badge(t(".hidden"), :neutral) %></td>
+  <td class="px-5 py-3.5">
+    <div class="flex items-center justify-end gap-3 whitespace-nowrap">
+      <% if depth < Category::MAX_DEPTH %>
+        <%= link_to new_admin_category_path(parent_id: category.id), class: "link-subtle" do %>+ <%= t(".add_subcategory") %><% end %>
+      <% end %>
+      <%= link_to t(".edit"), edit_admin_category_path(category), class: "link-subtle" %>
+      <%= button_to category.active? ? t(".hide") : t(".show"), admin_category_path(category),
+            method: :patch, params: { category: { active: !category.active? } }, class: "link-subtle cursor-pointer" %>
+      <%= button_to t(".delete"), admin_category_path(category), method: :delete, class: "cursor-pointer text-red-600 hover:underline",
+            form: { data: { turbo_confirm: delete_category_confirmation(category) } } %>
+    </div>
+  </td>
+</tr>
+<%= render partial: "category", collection: category.children, locals: { depth: depth + 1, product_counts: product_counts } %>

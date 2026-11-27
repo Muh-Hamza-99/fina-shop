@@ -4,12 +4,25 @@
 </div>
 
 <% if @categories.any? %>
-  <ul class="divide-y divide-line overflow-hidden rounded-[20px] bg-white" id="categories">
-    <%= render partial: "category", collection: @categories, locals: { depth: 1 } %>
-  </ul>
+  <div class="overflow-x-auto rounded-[20px] bg-white">
+    <table class="w-full text-sm" id="categories">
+      <thead class="border-b border-line text-muted">
+        <tr>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".category") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".products") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".status") %></th>
+          <th class="px-5 py-3"><span class="sr-only"><%= t(".actions") %></span></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        <%= render partial: "category", collection: @categories, locals: { depth: 1, product_counts: @product_counts } %>
+      </tbody>
+    </table>
+  </div>
 <% else %>
   <div class="panel p-10 text-center">
     <p class="font-display text-lg font-bold"><%= t(".empty_title") %></p>
     <p class="mt-1 text-muted"><%= t(".empty_description") %></p>
+    <%= link_to t(".add"), new_admin_category_path, class: "btn-primary mt-5" %>
   </div>
 <% end %>

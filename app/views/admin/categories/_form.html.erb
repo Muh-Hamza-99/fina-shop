@@ -1,35 +1,44 @@
 <%# locals: (category:) -%>
 <%# Lazy t(".x") inside a field block would resolve against admin/shared/_field, so look it up here. %>
 <% no_parent = t(".no_parent") %>
-<%= form_with model: [ :admin, category ], class: "panel max-w-2xl p-6" do |form| %>
-  <%= render "admin/shared/field", form: form, field: :name_ar, label: t(".name_ar") do %>
-    <%= form.text_field :name_ar, required: true, autofocus: true, dir: "rtl", class: "form-input" %>
-  <% end %>
+<%= form_with model: [ :admin, category ], class: "grid max-w-3xl gap-4" do |form| %>
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".basic_info") %></h2>
 
-  <%= render "admin/shared/field", form: form, field: :name_en, label: t(".name_en") do %>
-    <%= form.text_field :name_en, dir: "ltr", class: "form-input" %>
-  <% end %>
-
-  <%= render "admin/shared/field", form: form, field: :parent_id, label: t(".parent"), hint: t(".parent_hint") do %>
-    <%= form.select :parent_id, category.possible_parents.map { |parent| [ "— " * (parent.depth - 1) + parent.name, parent.id ] },
-          { include_blank: no_parent }, class: "form-input" %>
-  <% end %>
-
-  <%= render "admin/shared/field", form: form, field: :description_ar, label: t(".description_ar") do %>
-    <%= form.text_area :description_ar, rows: 3, dir: "rtl", class: "form-input" %>
-  <% end %>
-
-  <%= render "admin/shared/field", form: form, field: :description_en, label: t(".description_en") do %>
-    <%= form.text_area :description_en, rows: 3, dir: "ltr", class: "form-input" %>
-  <% end %>
-
-  <div class="my-5 flex items-start gap-3">
-    <%= form.check_box :active, class: "mt-1" %>
-    <div>
-      <%= form.label :active, t(".active"), class: "font-medium" %>
-      <p class="text-sm text-muted"><%= t(".active_hint") %></p>
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <%= render "admin/shared/field", form: form, field: :name_ar, label: t(".name_ar") do %>
+        <%= form.text_field :name_ar, required: true, autofocus: true, dir: "rtl", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :name_en, label: t(".name_en") do %>
+        <%= form.text_field :name_en, dir: "ltr", class: "form-input" %>
+      <% end %>
     </div>
-  </div>
+
+    <%= render "admin/shared/field", form: form, field: :parent_id, label: t(".parent"), hint: t(".parent_hint") do %>
+      <%= form.select :parent_id, category.possible_parents.map { |parent| [ "— " * (parent.depth - 1) + parent.name, parent.id ] },
+            { include_blank: no_parent }, class: "form-input" %>
+    <% end %>
+
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <%= render "admin/shared/field", form: form, field: :description_ar, label: t(".description_ar") do %>
+        <%= form.text_area :description_ar, rows: 3, dir: "rtl", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :description_en, label: t(".description_en") do %>
+        <%= form.text_area :description_en, rows: 3, dir: "ltr", class: "form-input" %>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".settings") %></h2>
+    <div class="mt-4 flex items-start gap-3">
+      <%= form.check_box :active, class: "mt-1" %>
+      <div>
+        <%= form.label :active, t(".active"), class: "font-medium" %>
+        <p class="text-sm text-muted"><%= t(".active_hint") %></p>
+      </div>
+    </div>
+  </section>
 
   <div class="flex items-center gap-4">
     <%= form.submit t(".save"), class: "btn-primary" %>
