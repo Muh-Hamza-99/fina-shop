@@ -496,3 +496,5 @@ ar:
   shared:
     locale_switcher:
       label: تغيير اللغة
+    toast:
+      dismiss: إغلاق

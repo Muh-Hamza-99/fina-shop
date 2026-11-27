@@ -1,0 +1,15 @@
+<%# locals: (message:, type:) -%>
+<% tone = toast_tone(type) %>
+<div class="pointer-events-auto flex items-start gap-3 rounded-2xl border bg-white p-4 shadow-soft transition duration-200 ease-out opacity-0 -translate-y-2
+            <%= { success: "border-lime-strong", error: "border-red-200", info: "border-line" }[tone] %>"
+     role="<%= tone == :error ? "alert" : "status" %>" data-toast="<%= tone %>" data-turbo-temporary
+     data-controller="toast" data-toast-duration-value="<%= tone == :error ? 8000 : 5000 %>"
+     data-action="mouseenter->toast#pause mouseleave->toast#resume focusin->toast#pause focusout->toast#resume">
+  <span class="grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold
+               <%= { success: "bg-lime text-ink", error: "bg-red-100 text-red-700", info: "bg-indigo/10 text-indigo" }[tone] %>" aria-hidden="true">
+    <%= { success: "✓", error: "!", info: "i" }[tone] %>
+  </span>
+  <p class="flex-1 pt-0.5 text-sm font-medium" data-toast-target="message"><%= message %></p>
+  <button type="button" class="-m-1 cursor-pointer rounded-full p-1 text-muted hover:text-ink" data-action="toast#dismiss"
+          aria-label="<%= t("shared.toast.dismiss") %>">✕</button>
+</div>

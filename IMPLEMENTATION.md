@@ -15,6 +15,7 @@
 - All tenant models `belongs_to :store`, queried via `Current.store` scopes.
 - Status fields: string columns + Rails `enum ... validate: true`.
 - Copy: reuse FinaShop wording from `docs/copy/fina_shop.{ar,en}.json` (extracted from fina.shop) for any user-facing string; brand is "FinaShop".
+- Feedback messages are toasts (`shared/_toasts`): `redirect_to …, notice:/alert:`, `turbo_stream.toast(msg, type:)`, or JS `window.dispatchEvent(new CustomEvent("toast", { detail: { message, type } }))`. Field-level validation errors stay inline.
 
 ---
 

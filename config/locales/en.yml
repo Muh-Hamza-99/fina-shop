@@ -485,3 +485,5 @@ en:
   shared:
     locale_switcher:
       label: Switch language
+    toast:
+      dismiss: Dismiss

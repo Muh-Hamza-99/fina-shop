@@ -5,6 +5,7 @@
   </head>
 
   <body class="bg-navy">
+    <%= render "shared/toasts" %>
     <div class="min-h-screen md:flex">
       <aside class="flex shrink-0 flex-col text-white md:sticky md:top-0 md:h-screen md:w-64">
         <div class="px-6 pb-4 pt-6">
@@ -23,7 +24,6 @@
         </header>
 
         <main class="px-6 pb-10">
-          <%= render "admin/shared/flash" %>
           <%= yield %>
         </main>
       </div>

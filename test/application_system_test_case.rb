@@ -29,6 +29,7 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
     options.add_preference("profile.password_manager_leak_detection", false)
   end
 
+  Capybara.enable_aria_label = true
   Capybara.server_host = "127.0.0.1"
   Capybara.always_include_port = true
   Capybara.app_host = "http://#{Hosts.apex_host}"

@@ -16,7 +16,7 @@ class MerchantSignupTest < ApplicationSystemTestCase
     fill_in "Confirm Password", with: "password123"
     click_on "Create Account"
 
-    assert_selector "#notice", text: "Your store has been created successfully!"
+    assert_selector "[data-toast=success]", text: "Your store has been created successfully!"
     assert_selector "#current_store", text: "Dammam Store"
 
     visit_host Hosts.store_host(Store.find_by!(subdomain: "dammam")), "/?locale=en"
