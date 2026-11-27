@@ -1,6 +1,6 @@
 <%# locals: (message:, type:) -%>
 <% tone = toast_tone(type) %>
-<div class="pointer-events-auto flex items-start gap-3 rounded-2xl border bg-white p-4 shadow-soft transition duration-200 ease-out opacity-0 -translate-y-2
+<div class="pointer-events-auto flex items-start gap-3 rounded-2xl border bg-white p-4 shadow-soft transition duration-200 ease-out opacity-0 translate-y-2
             <%= { success: "border-lime-strong", error: "border-red-200", info: "border-line" }[tone] %>"
      role="<%= tone == :error ? "alert" : "status" %>" data-toast="<%= tone %>" data-turbo-temporary
      data-controller="toast" data-toast-duration-value="<%= tone == :error ? 8000 : 5000 %>"

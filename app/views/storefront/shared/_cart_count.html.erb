@@ -1,0 +1,4 @@
+<%= link_to storefront_cart_path, id: "cart_count", class: "btn btn-sm gap-2" do %>
+  <%= t("storefront.shared.cart_count.quote") %>
+  <span class="chip px-2 py-0.5 text-xs" data-count="<%= quote_cart.count %>"><%= quote_cart.count %></span>
+<% end %>

@@ -67,6 +67,16 @@
       <% end %>
     </div>
 
+    <%= form_with url: storefront_cart_items_path, class: "mt-6 flex flex-wrap items-end gap-3" do |form| %>
+      <%= form.hidden_field :product_id, value: @product.id %>
+      <div>
+        <%= form.label :quantity, t(".quantity"), class: "text-sm" %>
+        <%= form.number_field :quantity, value: @product.min_order_qty, min: @product.min_order_qty, max: QuoteCart::MAX_QUANTITY, step: 1,
+              dir: "ltr", class: "form-input mt-1 w-28" %>
+      </div>
+      <%= form.submit t(".add_to_quote"), class: "btn btn-lime" %>
+    <% end %>
+
     <% if (description = @product.description).present? %>
       <div class="mt-6 whitespace-pre-line leading-relaxed text-muted"><%= description %></div>
     <% end %>

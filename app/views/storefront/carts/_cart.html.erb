@@ -1,0 +1,62 @@
+<%# locals: (pricing:) -%>
+<%# Totals are only shown when every line's price is public; otherwise they'd reveal hidden prices. %>
+<% show_totals = pricing.lines.any? && pricing.lines.all? { |line| line.product.price_shown? && line.priced? } %>
+<div id="quote_cart">
+  <% if pricing.lines.empty? %>
+    <div class="panel p-10 text-center">
+      <p class="font-display text-lg font-bold"><%= t(".empty_title") %></p>
+      <p class="mt-1 text-muted"><%= t(".empty_description") %></p>
+      <%= link_to t(".browse"), storefront_root_path, class: "btn-primary mt-5" %>
+    </div>
+  <% else %>
+    <div class="grid gap-6 lg:grid-cols-[1fr_20rem]">
+      <ul class="divide-y divide-line overflow-hidden rounded-[24px] bg-white" id="cart_lines">
+        <% pricing.lines.each do |line| %>
+          <% product = line.product %>
+          <li class="flex flex-wrap items-center gap-4 p-4" id="<%= dom_id(product, :cart_line) %>">
+            <% if (image = product.images.first) %>
+              <%= image_tag image, alt: "", class: "size-16 rounded-2xl object-cover" %>
+            <% else %>
+              <div class="avatar size-16 rounded-2xl text-xl" aria-hidden="true"><%= product.name.first %></div>
+            <% end %>
+            <div class="min-w-0 flex-1">
+              <%= link_to product.name, storefront_product_path(product), class: "font-medium hover:text-indigo" %>
+              <p class="text-xs text-muted"><bdi dir="ltr"><%= product.sku %></bdi></p>
+              <% if product.price_shown? && line.priced? %>
+                <p class="mt-1 text-sm"><%= t(".unit_price", price: sar(line.unit_price_halalas)) %></p>
+              <% else %>
+                <p class="mt-1 text-sm text-muted"><%= t("storefront.shared.price_on_request") %></p>
+              <% end %>
+              <% if line.errors.include?(:below_moq) %>
+                <p class="mt-1 text-sm font-medium text-amber-700"><%= t(".below_moq", count: product.min_order_qty) %></p>
+              <% end %>
+            </div>
+            <%= form_with url: storefront_cart_item_path(product), method: :patch, data: { controller: "auto-submit" }, class: "flex items-center gap-2" do |form| %>
+              <%= form.number_field :quantity, value: line.quantity, min: 0, max: QuoteCart::MAX_QUANTITY, step: 1, dir: "ltr",
+                    class: "form-input mt-0 w-24 py-2", data: { action: "input->auto-submit#submit" },
+                    aria: { label: t(".quantity_for", product: product.name) } %>
+            <% end %>
+            <p class="w-28 text-end font-semibold">
+              <%= sar(line.line_total_halalas) if product.price_shown? && line.priced? %>
+            </p>
+            <%= button_to t(".remove"), storefront_cart_item_path(product), method: :delete, class: "cursor-pointer text-sm text-red-600 hover:underline" %>
+          </li>
+        <% end %>
+      </ul>
+
+      <aside class="panel h-fit p-6" id="cart_summary">
+        <h2 class="font-display text-xl"><%= t(".summary") %></h2>
+        <% if show_totals %>
+          <dl class="mt-4 grid gap-2 text-sm">
+            <div class="flex justify-between"><dt class="text-muted"><%= t(".subtotal") %></dt><dd><%= sar(pricing.subtotal_halalas) %></dd></div>
+            <div class="flex justify-between"><dt class="text-muted"><%= t(".vat") %></dt><dd><%= sar(pricing.vat_halalas) %></dd></div>
+            <div class="flex justify-between border-t border-line pt-2 font-display text-lg font-bold"><dt><%= t(".total") %></dt><dd id="cart_total"><%= sar(pricing.total_halalas) %></dd></div>
+          </dl>
+          <p class="mt-3 text-xs text-muted"><%= t(".estimate_note") %></p>
+        <% else %>
+          <p class="mt-3 text-sm text-muted"><%= t(".totals_on_quote") %></p>
+        <% end %>
+      </aside>
+    </div>
+  <% end %>
+</div>

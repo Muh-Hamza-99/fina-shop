@@ -18,7 +18,11 @@
             <%= link_to category.name, storefront_category_path(category), class: "whitespace-nowrap hover:text-indigo" %>
           <% end %>
         </nav>
-        <div class="ms-auto"><%= render "shared/locale_switcher" %></div>
+        <div class="ms-auto flex items-center gap-4">
+          <%= link_to t("storefront.layout.quick_order"), storefront_quick_order_path, class: "hidden text-sm font-medium hover:text-indigo sm:inline" %>
+          <%= render "shared/locale_switcher" %>
+          <%= render "storefront/shared/cart_count" %>
+        </div>
       </header>
 
       <main class="py-10">

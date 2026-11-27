@@ -35,7 +35,7 @@
                   <% end %>
                   <div class="min-w-0">
                     <p class="truncate font-medium"><%= product.name %></p>
-                    <p class="text-xs text-muted" dir="ltr"><%= product.sku %></p>
+                    <p class="text-xs text-muted"><bdi dir="ltr"><%= product.sku %></bdi></p>
                     <% errors&.each do |message| %>
                       <p class="mt-1 text-xs font-medium text-red-600"><%= message %></p>
                     <% end %>

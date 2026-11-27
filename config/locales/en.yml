@@ -535,6 +535,36 @@ en:
     toast:
       dismiss: Dismiss
   storefront:
+    cart_items:
+      create:
+        added: Added to your quote request
+        added_many:
+          one: "%{count} product added to your quote request"
+          other: "%{count} products added to your quote request"
+        nothing_added: Enter a quantity to add products to your quote.
+    carts:
+      cart:
+        below_moq:
+          one: Minimum order is %{count} unit
+          other: Minimum order is %{count} units
+        browse: Browse products
+        empty_description: Add products to request a wholesale quote.
+        empty_title: Your quote request is empty
+        estimate_note: The store confirms final prices, shipping and discounts in
+          its quote.
+        quantity_for: Quantity for %{product}
+        remove: Remove
+        subtotal: Subtotal
+        summary: Estimate
+        total: Total
+        totals_on_quote: Some products are priced on request, so the store will send
+          the totals in its quote.
+        unit_price: "%{price} per unit"
+        vat: VAT (15%)
+      show:
+        quick_order: Add more with quick order
+        subtitle: Review quantities, then send your request to the store.
+        title: Your quote request
     categories:
       show:
         breadcrumb: Breadcrumb
@@ -547,9 +577,11 @@ en:
     layout:
       categories: Categories
       powered_by_html: Powered by %{brand}
+      quick_order: Quick order
       whatsapp: WhatsApp
     products:
       show:
+        add_to_quote: Add to Quote
         excl_vat: Excluding 15% VAT
         in_stock: In Stock
         out_of_stock: Out of stock
@@ -558,7 +590,23 @@ en:
         sku: 'SKU:'
         unit_price: Unit price
         volume_pricing: Volume pricing
+    quick_orders:
+      show:
+        add_all: Add to Quote
+        all_categories: All Categories
+        moq: Min. order
+        price: Price
+        product: Product
+        quantity: Quantity
+        quantity_for: Quantity for %{product}
+        search: Search
+        search_placeholder: Search by name or SKU...
+        subtitle: Enter quantities for several products and add them to your quote
+          in one go.
+        title: Quick order
     shared:
+      cart_count:
+        quote: Quote
       from: From
       min_order:
         one: 'Min. order: %{count} unit'

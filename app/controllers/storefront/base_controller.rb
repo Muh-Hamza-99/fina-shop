@@ -4,9 +4,13 @@ class Storefront::BaseController < ApplicationController
 
   layout "storefront"
 
-  helper_method :visible_categories
+  helper_method :visible_categories, :quote_cart
 
   private
+    def quote_cart
+      @quote_cart ||= QuoteCart.new(session, Current.store)
+    end
+
     # Main categories shown in the store's navigation.
     def visible_categories
       @visible_categories ||= Current.store.categories.roots.ordered.where(active: true)

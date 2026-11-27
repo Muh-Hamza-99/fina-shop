@@ -42,6 +42,9 @@ Rails.application.routes.draw do
       root "homes#show"
       resources :categories, only: :show
       resources :products, only: :show
+      resource :cart, only: :show
+      resources :cart_items, path: "cart/items", only: %i[create update destroy]
+      get "quick-order", to: "quick_orders#show", as: :quick_order
     end
   end
 end

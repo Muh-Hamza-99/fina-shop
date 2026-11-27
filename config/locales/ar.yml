@@ -549,6 +549,43 @@ ar:
     toast:
       dismiss: إغلاق
   storefront:
+    cart_items:
+      create:
+        added: تمت الإضافة إلى طلب التسعير
+        added_many:
+          few: تمت إضافة %{count} منتجات إلى طلب التسعير
+          many: تمت إضافة %{count} منتجاً إلى طلب التسعير
+          one: تمت إضافة منتج واحد إلى طلب التسعير
+          other: تمت إضافة %{count} منتج إلى طلب التسعير
+          two: تمت إضافة منتجين إلى طلب التسعير
+          zero: تمت إضافة %{count} منتج إلى طلب التسعير
+        nothing_added: أدخل كمية لإضافة منتجات إلى طلب التسعير.
+    carts:
+      cart:
+        below_moq:
+          few: الحد الأدنى للطلب %{count} وحدات
+          many: الحد الأدنى للطلب %{count} وحدة
+          one: الحد الأدنى للطلب وحدة واحدة
+          other: الحد الأدنى للطلب %{count} وحدة
+          two: الحد الأدنى للطلب وحدتان
+          zero: الحد الأدنى للطلب %{count} وحدة
+        browse: تصفح المنتجات
+        empty_description: أضف منتجات لطلب تسعير بالجملة.
+        empty_title: طلب التسعير فارغ
+        estimate_note: يؤكد المتجر الأسعار النهائية والشحن والخصومات في عرض السعر.
+        quantity_for: الكمية لـ %{product}
+        remove: حذف
+        subtotal: المجموع الفرعي
+        summary: التقدير
+        total: الإجمالي
+        totals_on_quote: بعض المنتجات سعرها عند الطلب، لذلك سيرسل المتجر الإجمالي
+          في عرض السعر.
+        unit_price: "%{price} للوحدة"
+        vat: ضريبة القيمة المضافة (15%)
+      show:
+        quick_order: أضف المزيد عبر الطلب السريع
+        subtitle: راجع الكميات، ثم أرسل طلبك إلى المتجر.
+        title: طلب التسعير
     categories:
       show:
         breadcrumb: مسار التنقل
@@ -561,9 +598,11 @@ ar:
     layout:
       categories: التصنيفات
       powered_by_html: مدعوم من %{brand}
+      quick_order: طلب سريع
       whatsapp: واتساب
     products:
       show:
+        add_to_quote: أضف إلى طلب التسعير
         excl_vat: غير شامل ضريبة القيمة المضافة 15%
         in_stock: متوفر
         out_of_stock: نفذت الكمية
@@ -572,7 +611,22 @@ ar:
         sku: 'رمز المنتج:'
         unit_price: سعر الوحدة
         volume_pricing: تسعير الكميات
+    quick_orders:
+      show:
+        add_all: أضف إلى طلب التسعير
+        all_categories: جميع التصنيفات
+        moq: الحد الأدنى
+        price: السعر
+        product: المنتج
+        quantity: الكمية
+        quantity_for: الكمية لـ %{product}
+        search: بحث
+        search_placeholder: ابحث باسم المنتج أو رمز SKU
+        subtitle: أدخل كميات عدة منتجات وأضفها إلى طلب التسعير مرة واحدة.
+        title: طلب سريع
     shared:
+      cart_count:
+        quote: طلب التسعير
       from: ابتداءً من
       min_order:
         few: 'الحد الأدنى للطلب: %{count} وحدات'

@@ -1,0 +1,11 @@
+<% content_for :title, "#{t(".title")} | #{Current.store.name}" %>
+
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-4xl"><%= t(".title") %></h1>
+    <p class="mt-2 text-muted"><%= t(".subtitle") %></p>
+  </div>
+  <%= link_to t(".quick_order"), storefront_quick_order_path, class: "link-subtle" %>
+</div>
+
+<%= render "storefront/carts/cart", pricing: @pricing %>

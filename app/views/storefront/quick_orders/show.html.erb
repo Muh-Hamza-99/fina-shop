@@ -1,0 +1,47 @@
+<% content_for :title, "#{t(".title")} | #{Current.store.name}" %>
+
+<h1 class="text-4xl"><%= t(".title") %></h1>
+<p class="mt-2 text-muted"><%= t(".subtitle") %></p>
+
+<%= form_with url: storefront_quick_order_path, method: :get, class: "my-6 flex flex-wrap items-center gap-3" do |form| %>
+  <%= form.search_field :q, value: params[:q], placeholder: t(".search_placeholder"), class: "form-input mt-0 max-w-xs" %>
+  <%= form.select :category_id, visible_categories.flat_map(&:self_and_descendants).select(&:active?).map { |c| [ "— " * (c.depth - 1) + c.name, c.id ] },
+        { include_blank: t(".all_categories"), selected: params[:category_id] }, class: "form-input mt-0 w-auto" %>
+  <%= form.submit t(".search"), name: nil, class: "btn btn-sm" %>
+<% end %>
+
+<% if @products.any? %>
+  <%= form_with url: storefront_cart_items_path, method: :post do |form| %>
+    <div class="overflow-x-auto rounded-[24px] bg-white">
+      <table class="w-full text-sm" id="quick_order">
+        <thead class="border-b border-line text-muted">
+          <tr>
+            <th class="px-5 py-3 text-start font-medium"><%= t(".product") %></th>
+            <th class="px-5 py-3 text-start font-medium"><%= t(".price") %></th>
+            <th class="px-5 py-3 text-start font-medium"><%= t(".moq") %></th>
+            <th class="w-36 px-5 py-3 text-start font-medium"><%= t(".quantity") %></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          <% @products.each do |product| %>
+            <tr>
+              <td class="px-5 py-3">
+                <%= link_to product.name, storefront_product_path(product), class: "font-medium hover:text-indigo" %>
+                <p class="text-xs text-muted"><bdi dir="ltr"><%= product.sku %></bdi></p>
+              </td>
+              <td class="px-5 py-3"><%= render "storefront/shared/price", product: product %></td>
+              <td class="px-5 py-3" dir="ltr"><span class="block text-start"><%= product.min_order_qty %></span></td>
+              <td class="px-5 py-3">
+                <%= number_field_tag "items[#{product.id}]", nil, min: product.min_order_qty, step: 1, dir: "ltr", placeholder: "0",
+                      class: "form-input mt-0 py-2", aria: { label: t(".quantity_for", product: product.name) } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4"><%= form.submit t(".add_all"), class: "btn-primary" %></div>
+  <% end %>
+<% else %>
+  <div class="panel p-10 text-center text-muted"><%= t("storefront.shared.no_products") %></div>
+<% end %>

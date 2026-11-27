@@ -7,7 +7,7 @@
   <% end %>
   <div class="flex flex-1 flex-col gap-2 p-4">
     <p class="font-medium leading-snug group-hover:text-indigo"><%= product.name %></p>
-    <p class="text-xs text-muted" dir="ltr"><%= product.sku %></p>
+    <p class="text-xs text-muted"><bdi dir="ltr"><%= product.sku %></bdi></p>
     <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
       <%= render "storefront/shared/price", product: product %>
       <% if product.min_order_qty > 1 %>

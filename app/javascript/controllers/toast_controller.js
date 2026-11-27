@@ -6,7 +6,7 @@ export default class extends Controller {
   static values = { duration: { type: Number, default: 5000 } }
 
   connect() {
-    requestAnimationFrame(() => this.element.classList.remove("opacity-0", "-translate-y-2"))
+    requestAnimationFrame(() => this.element.classList.remove("opacity-0", "translate-y-2"))
     this.resume()
   }
 
@@ -25,7 +25,7 @@ export default class extends Controller {
 
   dismiss() {
     clearTimeout(this.timer)
-    this.element.classList.add("opacity-0", "-translate-y-2")
+    this.element.classList.add("opacity-0", "translate-y-2")
     setTimeout(() => this.element.remove(), 200)
   }
 }
