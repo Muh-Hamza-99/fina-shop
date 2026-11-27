@@ -89,6 +89,10 @@ ar:
               invalid_type: يجب أن تكون الصور PNG أو JPG أو WebP
               too_large: يجب ألا يتجاوز حجم الصورة 5MB
               too_many: يمكنك إضافة %{count} صور كحد أقصى
+            min_order_qty:
+              greater_than_or_equal_to: يجب أن يكون الحد الأدنى للطلب 1 على الأقل
+              not_a_number: أدخل الحد الأدنى للطلب
+              not_an_integer: يجب أن يكون الحد الأدنى للطلب رقماً صحيحاً
             name_ar:
               blank: اسم المنتج مطلوب
             price_tiers:
@@ -209,6 +213,35 @@ ar:
         your_store: متجرك
     flash:
       rate_limited: محاولات كثيرة. يرجى المحاولة لاحقاً.
+    inventories:
+      show:
+        back: العودة إلى المنتجات
+        category: التصنيف
+        min_order_qty: الحد الأدنى للطلب
+        min_order_qty_for: الحد الأدنى للطلب لـ %{product}
+        product: المنتج
+        save: حفظ التغييرات
+        save_hint: تُحفظ الصفوف المعدّلة فقط. تُسجّل تغييرات المخزون كجرد يدوي.
+        stock: الكمية المتوفرة
+        stock_for: الكمية المتوفرة لـ %{product}
+        subtitle: حدّث كميات المخزون والحد الأدنى للطلب لعدة منتجات مرة واحدة.
+        title: المخزون والحد الأدنى للطلب
+      update:
+        invalid_stock: يجب أن يكون المخزون رقماً صحيحاً يساوي 0 أو أكثر
+        some_failed:
+          few: تعذر تحديث %{count} منتجات؛ تم حفظ البقية.
+          many: تعذر تحديث %{count} منتجاً؛ تم حفظ البقية.
+          one: تعذر تحديث منتج واحد؛ تم حفظ البقية.
+          other: تعذر تحديث %{count} منتج؛ تم حفظ البقية.
+          two: تعذر تحديث منتجين؛ تم حفظ البقية.
+          zero: تعذر تحديث %{count} منتج؛ تم حفظ البقية.
+        updated:
+          few: تم تحديث %{count} منتجات
+          many: تم تحديث %{count} منتجاً
+          one: تم تحديث منتج واحد
+          other: تم تحديث %{count} منتج
+          two: تم تحديث منتجين
+          zero: لا توجد تغييرات للحفظ
     layout:
       account_menu: قائمة الحساب
       logout: تسجيل الخروج
@@ -304,6 +337,7 @@ ar:
         stock: المخزون
         subtitle: إدارة منتجات متجرك
         title: المنتجات
+        update_stock: تحديث المخزون
       new:
         subtitle: أضف منتجاً جديداً إلى متجرك
         title: إضافة منتج جديد

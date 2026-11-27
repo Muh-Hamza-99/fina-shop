@@ -90,6 +90,10 @@ en:
               invalid_type: Images must be PNG, JPG or WebP
               too_large: Each image must be 5MB or smaller
               too_many: You can add up to %{count} images
+            min_order_qty:
+              greater_than_or_equal_to: Minimum order quantity must be at least 1
+              not_a_number: Enter a minimum order quantity
+              not_an_integer: Minimum order quantity must be a whole number
             name_ar:
               blank: Product name is required
             price_tiers:
@@ -198,6 +202,30 @@ en:
         your_store: Your store
     flash:
       rate_limited: Too many attempts. Please try again later.
+    inventories:
+      show:
+        back: Back to Products
+        category: Category
+        min_order_qty: Minimum Order Quantity
+        min_order_qty_for: Minimum order quantity for %{product}
+        product: Product
+        save: Save Changes
+        save_hint: Only changed rows are saved. Stock changes are recorded as a manual
+          count.
+        stock: Available Quantity
+        stock_for: Available quantity for %{product}
+        subtitle: Update stock counts and minimum order quantities for many products
+          at once.
+        title: Stock & MOQ
+      update:
+        invalid_stock: Stock must be a whole number of 0 or more
+        some_failed:
+          one: "%{count} product couldn't be updated; the rest were saved."
+          other: "%{count} products couldn't be updated; the rest were saved."
+        updated:
+          one: "%{count} product updated"
+          other: "%{count} products updated"
+          zero: No changes to save
     layout:
       account_menu: Account menu
       logout: Logout
@@ -294,6 +322,7 @@ en:
         stock: Stock
         subtitle: Manage your store products
         title: Products
+        update_stock: Update stock
       new:
         subtitle: Add a new product to your store
         title: Add New Product

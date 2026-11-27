@@ -21,6 +21,7 @@ Rails.application.routes.draw do
         post :price_preview, on: :collection, to: "product_price_previews#create"
       end
       resources :categories, except: :show
+      resource :inventory, only: %i[show update]
       resources :quote_requests, only: :index
       resources :customers, only: :index
       resource :analytics, only: :show

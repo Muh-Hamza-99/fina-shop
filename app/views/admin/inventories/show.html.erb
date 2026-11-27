@@ -1,0 +1,72 @@
+<div class="flex items-start justify-between gap-4">
+  <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+  <%= link_to t(".back"), admin_products_path, class: "link-subtle shrink-0" %>
+</div>
+
+<%= form_with url: admin_inventory_path, method: :get, class: "mb-4 flex flex-wrap items-center gap-3" do |form| %>
+  <%= form.search_field :q, value: params[:q], placeholder: t("admin.products.index.search_placeholder"), class: "form-input mt-0 max-w-xs" %>
+  <%= form.select :category_id, category_select_options, { include_blank: t("admin.products.index.all_categories"), selected: params[:category_id] }, class: "form-input mt-0 w-auto" %>
+  <%= form.submit t("admin.products.index.filter"), name: nil, class: "btn btn-sm" %>
+<% end %>
+
+<% if @products.any? %>
+  <%= form_with url: admin_inventory_path(q: params[:q], category_id: params[:category_id]), method: :patch do |form| %>
+    <div class="overflow-x-auto rounded-[20px] bg-white">
+      <table class="w-full text-sm" id="inventory">
+        <thead class="border-b border-line text-muted">
+          <tr>
+            <th class="px-5 py-3 text-start font-medium"><%= t(".product") %></th>
+            <th class="px-5 py-3 text-start font-medium"><%= t(".category") %></th>
+            <th class="w-36 px-5 py-3 text-start font-medium"><%= t(".stock") %></th>
+            <th class="w-36 px-5 py-3 text-start font-medium"><%= t(".min_order_qty") %></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          <% @products.each do |product| %>
+            <% submitted = @submitted&.dig(product.id.to_s) || {} %>
+            <% errors = @row_errors[product.id] %>
+            <tr id="<%= dom_id(product, :inventory) %>" class="<%= "bg-red-50" if errors %>">
+              <td class="px-5 py-3">
+                <div class="flex items-center gap-3">
+                  <% if (image = product.images.first) %>
+                    <%= image_tag image, alt: "", class: "size-10 shrink-0 rounded-xl object-cover" %>
+                  <% else %>
+                    <div class="avatar size-10 rounded-xl text-sm" aria-hidden="true"><%= product.name.first %></div>
+                  <% end %>
+                  <div class="min-w-0">
+                    <p class="truncate font-medium"><%= product.name %></p>
+                    <p class="text-xs text-muted" dir="ltr"><%= product.sku %></p>
+                    <% errors&.each do |message| %>
+                      <p class="mt-1 text-xs font-medium text-red-600"><%= message %></p>
+                    <% end %>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-3 text-muted"><%= product.category&.name || "—" %></td>
+              <td class="px-5 py-3">
+                <%= hidden_field_tag "products[#{product.id}][stock_qty_was]", product.stock_qty %>
+                <%= number_field_tag "products[#{product.id}][stock_qty]", submitted[:stock_qty] || product.stock_qty, min: 0, step: 1, dir: "ltr",
+                      class: "form-input mt-0 py-2", aria: { label: t(".stock_for", product: product.name) } %>
+              </td>
+              <td class="px-5 py-3">
+                <%= hidden_field_tag "products[#{product.id}][min_order_qty_was]", product.min_order_qty %>
+                <%= number_field_tag "products[#{product.id}][min_order_qty]", submitted[:min_order_qty] || product.min_order_qty, min: 1, step: 1, dir: "ltr",
+                      class: "form-input mt-0 py-2", aria: { label: t(".min_order_qty_for", product: product.name) } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-4 flex items-center gap-4">
+      <%= form.submit t(".save"), class: "btn-primary" %>
+      <p class="text-sm text-muted"><%= t(".save_hint") %></p>
+    </div>
+  <% end %>
+<% else %>
+  <div class="panel p-10 text-center">
+    <p class="font-display text-lg font-bold"><%= t("admin.products.index.empty_title") %></p>
+    <p class="mt-1 text-muted"><%= t("admin.products.index.empty_description") %></p>
+  </div>
+<% end %>

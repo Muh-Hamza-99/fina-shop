@@ -1,7 +1,7 @@
 module AdminHelper
-  # Sidebar link, highlighted when the current controller is that section.
+  # Sidebar link, highlighted when the current controller is one of the section's controllers.
   def admin_nav_link(label, path, section:)
-    active = controller_name == section
+    active = Array(section).include?(controller_name)
     link_to label, path,
       class: [ "block whitespace-nowrap rounded-xl px-3.5 py-3 font-medium", active ? "bg-lime text-ink" : "text-navy-text hover:bg-white/5 hover:text-white" ],
       aria: { current: ("page" if active) }
