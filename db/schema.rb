@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_164503) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_27_170557) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,6 +56,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_164503) do
     t.index ["parent_id"], name: "index_categories_on_parent_id"
     t.index ["store_id", "parent_id", "position"], name: "index_categories_on_store_id_and_parent_id_and_position"
     t.index ["store_id"], name: "index_categories_on_store_id"
+  end
+
+  create_table "price_tiers", force: :cascade do |t|
+    t.bigint "product_id", null: false
+    t.integer "min_quantity", null: false
+    t.bigint "unit_price_halalas", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_price_tiers_on_product_id"
+    t.check_constraint "min_quantity >= 2", name: "price_tiers_min_quantity_at_least_two"
+    t.check_constraint "unit_price_halalas > 0", name: "price_tiers_price_positive"
+    t.unique_constraint ["product_id", "min_quantity"], deferrable: :deferred
   end
 
   create_table "products", force: :cascade do |t|
@@ -141,6 +153,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_164503) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "categories", "stores"
+  add_foreign_key "price_tiers", "products", on_delete: :cascade
   add_foreign_key "products", "categories", on_delete: :nullify
   add_foreign_key "products", "stores"
   add_foreign_key "sessions", "users"

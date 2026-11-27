@@ -1,4 +1,6 @@
 class Product < ApplicationRecord
+  include SarPriceAttribute
+
   IMAGE_TYPES = %w[image/jpeg image/png image/webp].freeze
   MAX_IMAGE_SIZE = 5.megabytes
   MAX_IMAGES = 8
@@ -6,6 +8,11 @@ class Product < ApplicationRecord
   belongs_to :store
   belongs_to :category, optional: true
   has_many_attached :images
+  has_many :price_tiers, -> { order(:min_quantity) }, dependent: :delete_all, inverse_of: :product
+  accepts_nested_attributes_for :price_tiers, allow_destroy: true,
+    reject_if: ->(attributes) { attributes.values_at("min_quantity", "unit_price").all?(&:blank?) }
+
+  sar_price_attribute :base_price
 
   # draft: work in progress; needs_review: imported or missing data; active: visible in the store.
   enum :status, %w[draft needs_review active].index_by(&:itself), validate: true
@@ -17,7 +24,7 @@ class Product < ApplicationRecord
   validates :name_ar, presence: true
   validates :base_price_halalas, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
   validates :min_order_qty, numericality: { only_integer: true, greater_than_or_equal_to: 1 }
-  validate :base_price_input_is_valid
+  validate :price_tiers_are_consistent
   validate :category_belongs_to_store
   validate :ready_to_publish, if: :active?
   validate :images_are_valid
@@ -36,22 +43,24 @@ class Product < ApplicationRecord
     show_price.nil? ? store.show_prices_default : show_price
   end
 
-  # Price as typed in the admin form, in SAR (e.g. "1,250.50").
-  def base_price
-    @base_price_input || (base_price_halalas && format("%.2f", base_price_halalas / 100r))
-  end
-
-  def base_price=(value)
-    @base_price_input = value
-    @base_price_error = false
-    self.base_price_halalas = value.blank? ? nil : Halalas.from_sar(value)
-  rescue ArgumentError
-    @base_price_error = true
+  # Unit price for a quantity: the highest tier it reaches, else the base price.
+  def unit_price_halalas_for(quantity)
+    tier = price_tiers.select { |tier| tier.min_quantity <= quantity }.max_by(&:min_quantity)
+    tier ? tier.unit_price_halalas : base_price_halalas
   end
 
   private
-    def base_price_input_is_valid
-      errors.add(:base_price, :invalid) if @base_price_error
+    # Tiers need a base price (it covers quantities below the first tier), one tier per quantity,
+    # and each tier must cost less than the base price and any smaller tier.
+    def price_tiers_are_consistent
+      tiers = price_tiers.reject(&:marked_for_destruction?).select { |tier| tier.min_quantity && tier.unit_price_halalas }
+      return if tiers.empty?
+
+      return errors.add(:price_tiers, :requires_base_price) if base_price_halalas.nil?
+      return errors.add(:price_tiers, :duplicate_quantity) if tiers.map(&:min_quantity).uniq.size < tiers.size
+
+      prices = [ base_price_halalas, *tiers.sort_by(&:min_quantity).map(&:unit_price_halalas) ]
+      errors.add(:price_tiers, :must_decrease) unless prices.each_cons(2).all? { |higher, lower| lower < higher }
     end
 
     def category_belongs_to_store

@@ -25,6 +25,22 @@ class Admin::ProductsControllerTest < ActionDispatch::IntegrationTest
     assert_not product.reload.images.attached?
   end
 
+  test "adds, replaces and removes volume tiers from the form" do
+    product = products(:mixer)
+    patch admin_product_path(product), params: { product: { price_tiers_attributes: {
+      "0" => { min_quantity: "5", unit_price: "4,200" }, "1" => { min_quantity: "15", unit_price: "3,900" }
+    } } }
+    assert_redirected_to admin_products_path
+    assert_equal [ [ 5, 420_000 ], [ 15, 390_000 ] ], product.price_tiers.pluck(:min_quantity, :unit_price_halalas)
+
+    # Removing the 5+ tier and adding a new 5+ tier in the same submit relies on the deferred unique constraint.
+    five, fifteen = product.price_tiers.to_a
+    patch admin_product_path(product), params: { product: { price_tiers_attributes: {
+      "0" => { id: five.id, _destroy: "1" }, "1" => { id: fifteen.id, _destroy: "1" }, "2" => { min_quantity: "5", unit_price: "4,100" }
+    } } }
+    assert_equal [ [ 5, 410_000 ] ], product.price_tiers.reload.pluck(:min_quantity, :unit_price_halalas)
+  end
+
   test "publishing without a price or category re-renders the form" do
     patch admin_product_path(products(:oven_draft)), params: { product: { status: "active" } }
     assert_response :unprocessable_entity

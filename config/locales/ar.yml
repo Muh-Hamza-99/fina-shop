@@ -9,6 +9,10 @@ ar:
         name_ar: اسم التصنيف (عربي)
         name_en: اسم التصنيف (إنجليزي)
         parent_id: التصنيف الأب
+      price_tier:
+        min_quantity: من كمية
+        unit_price: سعر الوحدة
+        unit_price_halalas: سعر الوحدة
       product:
         base_price: السعر (ر.س)
         base_price_halalas: السعر
@@ -20,6 +24,7 @@ ar:
         min_order_qty: الحد الأدنى للطلب
         name_ar: اسم المنتج (عربي)
         name_en: اسم المنتج (إنجليزي)
+        price_tiers: تسعير الكميات
         show_price: إظهار السعر
         sku: رمز المنتج (SKU)
         status: الحالة
@@ -61,6 +66,17 @@ ar:
               taken: يوجد تصنيف بنفس الاسم هنا
             parent_id:
               invalid: اختر تصنيفاً أب من متجرك (حتى ٣ مستويات)
+        price_tier:
+          attributes:
+            min_quantity:
+              greater_than_or_equal_to: الشرائح تبدأ من وحدتين
+              not_a_number: أدخل الكمية
+              not_an_integer: أدخل رقماً صحيحاً
+            unit_price:
+              invalid: أدخل سعراً مثل 1250 أو 1,250.50
+            unit_price_halalas:
+              greater_than: يجب أن يكون سعر الوحدة أكبر من صفر
+              not_a_number: أدخل سعر الوحدة
         product:
           attributes:
             base_price:
@@ -75,6 +91,11 @@ ar:
               too_many: يمكنك إضافة %{count} صور كحد أقصى
             name_ar:
               blank: اسم المنتج مطلوب
+            price_tiers:
+              duplicate_quantity: كل شريحة تحتاج كمية مختلفة
+              must_decrease: يجب أن يكون سعر كل شريحة أقل من السعر الأساسي والشريحة
+                التي قبلها
+              requires_base_price: أضف السعر الأساسي قبل إضافة شرائح الكميات
             sku:
               blank: رمز المنتج (SKU) مطلوب
               taken: يوجد منتج آخر في متجرك بنفس رمز SKU
@@ -98,6 +119,7 @@ ar:
               confirmation: كلمات المرور غير متطابقة
     models:
       category: تصنيف
+      price_tier: شريحة سعرية
       product: منتج
       store: متجر
       user: مستخدم
@@ -216,6 +238,7 @@ ar:
         title: تعديل المنتج
       form:
         add_images: إضافة صور
+        add_tier: إضافة شريحة
         basic_info: المعلومات الأساسية
         cancel: إلغاء
         category: التصنيف
@@ -244,6 +267,9 @@ ar:
         status: الحالة
         status_hint: المنتجات النشطة فقط تظهر في متجرك.
         store_default: إعداد المتجر (%{setting})
+        volume_pricing: تسعير الكميات
+        volume_pricing_hint: اختياري. أسعار وحدة أقل ابتداءً من كمية معينة؛ الطلبات
+          الأصغر بالسعر الأساسي.
       index:
         actions: الإجراءات
         add: إضافة منتج
@@ -262,12 +288,23 @@ ar:
       new:
         subtitle: أضف منتجاً جديداً إلى متجرك
         title: إضافة منتج جديد
+      price_tier_fields:
+        min_quantity: من كمية
+        remove: حذف
+        unit_price: سعر الوحدة (ر.س)
       product:
         delete: حذف
         delete_confirm: هل أنت متأكد من حذف هذا المنتج؟ لا يمكن التراجع عن هذا الإجراء.
         edit: تعديل
         no_category: بدون تصنيف
         price_hidden: مخفي عن الزوار
+        tiers:
+          few: "%{count} شرائح سعرية"
+          many: "%{count} شريحة سعرية"
+          one: شريحة سعرية واحدة
+          other: "%{count} شريحة سعرية"
+          two: شريحتان سعريتان
+          zero: "%{count} شريحة سعرية"
       statuses:
         active: نشط
         draft: مسودة

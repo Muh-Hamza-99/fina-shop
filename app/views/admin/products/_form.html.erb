@@ -43,6 +43,26 @@
         <%= form.number_field :min_order_qty, min: 1, step: 1, required: true, dir: "ltr", class: "form-input" %>
       <% end %>
     </div>
+
+    <div class="mt-2 border-t border-line pt-5" data-controller="nested-form">
+      <h3 class="font-display text-lg"><%= t(".volume_pricing") %></h3>
+      <p class="mt-1 text-sm text-muted"><%= t(".volume_pricing_hint") %></p>
+      <% product.errors.messages_for(:price_tiers).each do |message| %>
+        <p class="mt-2 text-sm text-red-600" id="price_tiers_error"><%= message %></p>
+      <% end %>
+
+      <div class="mt-3 grid gap-3" data-nested-form-target="container" id="price_tiers">
+        <%= form.fields_for :price_tiers do |tier_form| %>
+          <%= render "price_tier_fields", form: tier_form %>
+        <% end %>
+      </div>
+      <template data-nested-form-target="template">
+        <%= form.fields_for :price_tiers, PriceTier.new, child_index: "NEW_RECORD" do |tier_form| %>
+          <%= render "price_tier_fields", form: tier_form %>
+        <% end %>
+      </template>
+      <button type="button" class="btn btn-sm mt-4" data-action="nested-form#add">+ <%= t(".add_tier") %></button>
+    </div>
   </section>
 
   <section class="panel p-6">

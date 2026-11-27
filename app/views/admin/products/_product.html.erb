@@ -16,6 +16,7 @@
   <td class="px-5 py-3"><%= product.category&.name || tag.span(t(".no_category"), class: "text-muted") %></td>
   <td class="px-5 py-3 whitespace-nowrap">
     <%= product.base_price_halalas ? sar(product.base_price_halalas) : tag.span("—", class: "text-muted") %>
+    <% if product.price_tiers.any? %><span class="block text-xs text-muted"><%= t(".tiers", count: product.price_tiers.size) %></span><% end %>
     <% unless product.price_shown? %><span class="block text-xs text-muted"><%= t(".price_hidden") %></span><% end %>
   </td>
   <td class="px-5 py-3"><%= product_status_badge(product) %></td>
