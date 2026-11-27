@@ -8,12 +8,13 @@ class Store < ApplicationRecord
   has_many :users, dependent: :destroy
   has_many :categories, dependent: :delete_all
   has_many :products, dependent: :destroy
+  has_many :customers, dependent: :destroy
 
   enum :subscription_status, %w[trialing active past_due canceled].index_by(&:itself), validate: true
 
   normalizes :subdomain, :custom_domain, with: ->(value) { value.strip.downcase.presence }
   normalizes :email, with: ->(value) { value.strip.downcase.presence }
-  normalizes :phone, :whatsapp_phone, with: ->(value) { normalize_phone(value) }
+  normalizes :phone, :whatsapp_phone, with: ->(value) { PhoneNumber.normalize(value) }
   normalizes :website, with: ->(value) { normalize_website(value) }
   normalizes :country_code, with: ->(value) { value.strip.upcase }
   normalizes :name_ar, :name_en, :region, :city, :district, :street, with: ->(value) { value.squish.presence }
@@ -29,7 +30,7 @@ class Store < ApplicationRecord
   validate :custom_domain_not_fina_shop
 
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_nil: true
-  validates :phone, :whatsapp_phone, format: { with: /\A\+[1-9]\d{7,14}\z/ }, allow_nil: true
+  validates :phone, :whatsapp_phone, format: { with: PhoneNumber::E164 }, allow_nil: true
   validates :website, format: { with: %r{\Ahttps?://[^\s/]+\.[^\s]+\z} }, allow_nil: true
   validates :country_code, format: { with: /\A[A-Z]{2}\z/ }
 
@@ -52,11 +53,6 @@ class Store < ApplicationRecord
     else
       find_by(custom_domain: host)
     end
-  end
-
-  def self.normalize_phone(value)
-    parsed = Phonelib.parse(value)
-    parsed.valid? ? parsed.e164 : value.strip.presence
   end
 
   def self.normalize_website(value)

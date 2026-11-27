@@ -1,0 +1,11 @@
+nakhla:
+  store: elshohail
+  phone: "+966551112222"
+  name: Fahad Alharbi
+  company_name: Nakhla Mart
+  address: { city: "Dammam" }
+
+bare_buyer:
+  store: bare
+  phone: "+966553334444"
+  name: Bare Buyer

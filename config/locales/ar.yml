@@ -9,6 +9,17 @@ ar:
         name_ar: اسم التصنيف (عربي)
         name_en: اسم التصنيف (إنجليزي)
         parent_id: التصنيف الأب
+      customer:
+        building_number: رقم المبنى
+        city: المدينة
+        company_name: الشركة
+        district: الحي
+        name: الاسم الكامل
+        phone: رقم الجوال
+        postal_code: الرمز البريدي
+        region: المنطقة
+        street: الشارع
+        vat_number: الرقم الضريبي (VAT)
       price_tier:
         min_quantity: من كمية
         unit_price: سعر الوحدة
@@ -66,6 +77,11 @@ ar:
               taken: يوجد تصنيف بنفس الاسم هنا
             parent_id:
               invalid: اختر تصنيفاً أب من متجرك (حتى ٣ مستويات)
+        customer:
+          attributes:
+            phone:
+              invalid: أدخل رقم جوال صحيح
+              taken: رقم الجوال هذا مسجل بالفعل في هذا المتجر
         price_tier:
           attributes:
             min_quantity:
@@ -123,6 +139,7 @@ ar:
               confirmation: كلمات المرور غير متطابقة
     models:
       category: تصنيف
+      customer: عميل
       price_tier: شريحة سعرية
       product: منتج
       store: متجر
@@ -203,8 +220,16 @@ ar:
         updated: تم تحديث التصنيف بنجاح
     customers:
       index:
+        contact: التواصل
+        customer: العميل
+        empty_description: بيظهر العملاء هنا عند استلام طلبات التسعير
+        empty_title: ما فيه عملاء حتى الآن
+        joined: عميل منذ
+        search: بحث
+        search_placeholder: ابحث بالاسم أو رقم الجوال أو اسم الشركة
         subtitle: بيظهر العملاء هنا عند استلام طلبات التسعير
         title: العملاء
+        vat_number: الرقم الضريبي (VAT)
     dashboards:
       show:
         title: لوحة التحكم

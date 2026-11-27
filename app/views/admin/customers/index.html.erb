@@ -1,1 +1,46 @@
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+
+<%= form_with url: admin_customers_path, method: :get, class: "mb-4 flex flex-wrap items-center gap-3" do |form| %>
+  <%= form.search_field :q, value: params[:q], placeholder: t(".search_placeholder"), class: "form-input mt-0 max-w-md" %>
+  <%= form.submit t(".search"), name: nil, class: "btn btn-sm" %>
+<% end %>
+
+<% if @customers.any? %>
+  <div class="overflow-x-auto rounded-[20px] bg-white">
+    <table class="w-full text-sm" id="customers">
+      <thead class="border-b border-line text-muted">
+        <tr>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".customer") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".contact") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".vat_number") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".joined") %></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        <% @customers.each do |customer| %>
+          <tr id="<%= dom_id(customer) %>">
+            <td class="px-5 py-3">
+              <div class="flex items-center gap-3">
+                <div class="avatar size-10 rounded-xl text-sm" aria-hidden="true"><%= customer.display_name.first %></div>
+                <div class="min-w-0">
+                  <p class="truncate font-medium"><%= customer.display_name %></p>
+                  <% if customer.company_name.present? && customer.company_name != customer.display_name %>
+                    <p class="truncate text-xs text-muted"><%= customer.company_name %></p>
+                  <% end %>
+                </div>
+              </div>
+            </td>
+            <td class="px-5 py-3"><a href="tel:<%= customer.phone %>" class="link-subtle"><bdi dir="ltr"><%= customer.phone %></bdi></a></td>
+            <td class="px-5 py-3 text-muted"><bdi dir="ltr"><%= customer.vat_number || "—" %></bdi></td>
+            <td class="px-5 py-3 text-muted"><%= l(customer.created_at.to_date, format: :long) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="panel p-10 text-center">
+    <p class="font-display text-lg font-bold"><%= t(".empty_title") %></p>
+    <p class="mt-1 text-muted"><%= t(".empty_description") %></p>
+  </div>
+<% end %>

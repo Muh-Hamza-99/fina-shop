@@ -9,6 +9,17 @@ en:
         name_ar: Category Name (Arabic)
         name_en: Category Name (English)
         parent_id: Parent Category
+      customer:
+        building_number: Building Number
+        city: City
+        company_name: Company
+        district: District
+        name: Full Name
+        phone: Phone Number
+        postal_code: Postal Code
+        region: Region
+        street: Street
+        vat_number: Tax Number (VAT)
       price_tier:
         min_quantity: From quantity
         unit_price: Unit price
@@ -66,6 +77,11 @@ en:
               taken: A category with this name already exists here
             parent_id:
               invalid: Choose a parent category from your store (up to 3 levels)
+        customer:
+          attributes:
+            phone:
+              invalid: Enter a valid mobile number
+              taken: This phone number is already registered with this store
         price_tier:
           attributes:
             min_quantity:
@@ -124,6 +140,7 @@ en:
               confirmation: Passwords do not match
     models:
       category: Category
+      customer: Customer
       price_tier: Volume tier
       product: Product
       store: Store
@@ -192,8 +209,16 @@ en:
         updated: Category updated successfully
     customers:
       index:
+        contact: Contact
+        customer: Customer
+        empty_description: Customers will appear here when you receive quote requests
+        empty_title: No Customers
+        joined: Customer since
+        search: Search
+        search_placeholder: Search by name, phone or company...
         subtitle: Customers will appear here when you receive quote requests
         title: Customers
+        vat_number: Tax Number (VAT)
     dashboards:
       show:
         title: Dashboard
