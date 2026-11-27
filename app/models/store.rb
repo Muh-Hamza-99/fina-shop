@@ -9,6 +9,7 @@ class Store < ApplicationRecord
   has_many :categories, dependent: :delete_all
   has_many :products, dependent: :destroy
   has_many :customers, dependent: :destroy
+  has_many :phone_otps, dependent: :delete_all
 
   enum :subscription_status, %w[trialing active past_due canceled].index_by(&:itself), validate: true
 

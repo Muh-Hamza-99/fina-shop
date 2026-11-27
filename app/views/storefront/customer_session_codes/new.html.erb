@@ -1,0 +1,18 @@
+<% content_for :title, "#{t(".title")} | #{Current.store.name}" %>
+
+<div class="card mx-auto max-w-md">
+  <h1 class="text-3xl"><%= t(".title") %></h1>
+  <p class="mt-2 text-muted"><%= t(".subtitle_html", phone: tag.bdi(session[:otp_phone], dir: "ltr", class: "font-medium text-ink")) %></p>
+
+  <%= form_with url: storefront_session_code_path, class: "mt-6" do |form| %>
+    <%= form.label :code, t(".code") %>
+    <%= form.text_field :code, required: true, autofocus: true, autocomplete: "one-time-code", inputmode: "numeric",
+          pattern: "[0-9]{6}", maxlength: 6, dir: "ltr", class: "form-input text-center font-display text-2xl tracking-[0.5em]" %>
+    <%= form.submit t(".submit"), class: "btn-primary mt-6 w-full" %>
+  <% end %>
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
+    <%= button_to t(".resend"), storefront_session_path, params: { phone: session[:otp_phone] }, class: "link-subtle cursor-pointer" %>
+    <%= link_to t(".change_phone"), new_storefront_session_path, class: "link-subtle" %>
+  </div>
+</div>

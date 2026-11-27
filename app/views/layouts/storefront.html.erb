@@ -21,6 +21,11 @@
         <div class="ms-auto flex items-center gap-4">
           <%= link_to t("storefront.layout.quick_order"), storefront_quick_order_path, class: "hidden text-sm font-medium hover:text-indigo sm:inline" %>
           <%= render "shared/locale_switcher" %>
+          <% if customer_signed_in? %>
+            <%= link_to Current.customer.name.presence || t("storefront.layout.my_account"), storefront_account_path, class: "text-sm font-medium hover:text-indigo", id: "account_link" %>
+          <% else %>
+            <%= link_to t("storefront.layout.sign_in"), new_storefront_session_path, class: "text-sm font-medium hover:text-indigo" %>
+          <% end %>
           <%= render "storefront/shared/cart_count" %>
         </div>
       </header>

@@ -56,6 +56,9 @@
         <% else %>
           <p class="mt-3 text-sm text-muted"><%= t(".totals_on_quote") %></p>
         <% end %>
+        <% unless customer_signed_in? %>
+          <%= link_to t(".sign_in_to_send"), new_storefront_session_path(return_to: storefront_cart_path), class: "btn-primary mt-5 w-full" %>
+        <% end %>
       </aside>
     </div>
   <% end %>

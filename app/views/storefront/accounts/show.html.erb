@@ -1,0 +1,32 @@
+<% content_for :title, "#{t(".title")} | #{Current.store.name}" %>
+<% customer = Current.customer %>
+
+<div class="mx-auto max-w-2xl">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-4xl"><%= t(".title") %></h1>
+      <p class="mt-2 text-muted"><%= t(".signed_in_as_html", phone: tag.bdi(customer.phone, dir: "ltr", class: "font-medium text-ink")) %></p>
+    </div>
+    <%= button_to t(".sign_out"), storefront_session_path, method: :delete, class: "btn btn-sm" %>
+  </div>
+
+  <%= form_with model: customer, url: storefront_account_path, method: :patch, class: "panel mt-6 p-6" do |form| %>
+    <h2 class="font-display text-xl"><%= t(".details") %></h2>
+    <p class="mt-1 text-sm text-muted"><%= t(".details_hint") %></p>
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <%= render "admin/shared/field", form: form, field: :name, label: t(".name") do %>
+        <%= form.text_field :name, autocomplete: "name", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :company_name, label: t(".company_name") do %>
+        <%= form.text_field :company_name, autocomplete: "organization", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :vat_number, label: t(".vat_number") do %>
+        <%= form.text_field :vat_number, inputmode: "numeric", dir: "ltr", class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :city, label: t(".city") do %>
+        <%= form.text_field :city, autocomplete: "address-level2", class: "form-input" %>
+      <% end %>
+    </div>
+    <%= form.submit t(".save"), class: "btn-primary mt-2" %>
+  <% end %>
+</div>

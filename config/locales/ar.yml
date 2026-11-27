@@ -574,6 +574,20 @@ ar:
     toast:
       dismiss: إغلاق
   storefront:
+    accounts:
+      show:
+        city: المدينة
+        company_name: الشركة
+        details: بياناتك
+        details_hint: تُحفظ مع طلبات التسعير ليعرف المتجر من يشتري.
+        name: الاسم الكامل
+        save: حفظ التغييرات
+        sign_out: تسجيل الخروج
+        signed_in_as_html: مسجل الدخول برقم %{phone}
+        title: حسابي
+        vat_number: الرقم الضريبي (VAT)
+      update:
+        updated: تم حفظ بياناتك.
     cart_items:
       create:
         added: تمت الإضافة إلى طلب التسعير
@@ -600,6 +614,7 @@ ar:
         estimate_note: يؤكد المتجر الأسعار النهائية والشحن والخصومات في عرض السعر.
         quantity_for: الكمية لـ %{product}
         remove: حذف
+        sign_in_to_send: سجّل الدخول لإرسال طلبك
         subtotal: المجموع الفرعي
         summary: التقدير
         total: الإجمالي
@@ -615,6 +630,33 @@ ar:
       show:
         breadcrumb: مسار التنقل
         home: الرئيسية
+    customer_session_codes:
+      create:
+        expired: انتهت صلاحية الرمز. اطلب رمزاً جديداً.
+        signed_in: تم تسجيل دخولك.
+        too_many_attempts: محاولات خاطئة كثيرة. اطلب رمزاً جديداً.
+        wrong_code: الرمز غير صحيح. تحقق منه وحاول مرة أخرى.
+      new:
+        change_phone: استخدام رقم آخر
+        code: رمز التحقق
+        resend: إرسال رمز جديد
+        submit: تسجيل الدخول
+        subtitle_html: أرسلنا رمزاً من 6 أرقام إلى %{phone}.
+        title: أدخل الرمز
+    customer_sessions:
+      create:
+        code_sent: أرسلنا رمزاً إلى جوالك.
+        development_code: 'بيئة التطوير: رمزك هو %{code}'
+        invalid_phone: أدخل رقم جوال صحيح.
+        too_many_requests: طلبات رموز كثيرة. يرجى المحاولة لاحقاً.
+      destroy:
+        signed_out: تم تسجيل خروجك.
+      new:
+        hint: بدون كلمة مرور. يمكن أن تبدأ الأرقام السعودية بـ 05 أو +966.
+        phone: رقم الجوال
+        submit: إرسال الرمز
+        subtitle: استخدم رقم جوالك وسنرسل لك رمزاً من 6 أرقام.
+        title: تسجيل الدخول
     homes:
       show:
         all_products: جميع المنتجات
@@ -622,8 +664,10 @@ ar:
         featured: منتجات مميزة
     layout:
       categories: التصنيفات
+      my_account: حسابي
       powered_by_html: مدعوم من %{brand}
       quick_order: طلب سريع
+      sign_in: تسجيل الدخول
       whatsapp: واتساب
     products:
       show:

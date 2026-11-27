@@ -45,6 +45,9 @@ Rails.application.routes.draw do
       resource :cart, only: :show
       resources :cart_items, path: "cart/items", only: %i[create update destroy]
       get "quick-order", to: "quick_orders#show", as: :quick_order
+      resource :session, only: %i[new create destroy], controller: "customer_sessions"
+      resource :session_code, path: "session/code", only: %i[new create], controller: "customer_session_codes"
+      resource :account, only: %i[show update]
     end
   end
 end

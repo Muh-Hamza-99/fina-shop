@@ -560,6 +560,20 @@ en:
     toast:
       dismiss: Dismiss
   storefront:
+    accounts:
+      show:
+        city: City
+        company_name: Company
+        details: Your details
+        details_hint: Saved with your quote requests so the store knows who's buying.
+        name: Full Name
+        save: Save Changes
+        sign_out: Sign out
+        signed_in_as_html: Signed in with %{phone}
+        title: My account
+        vat_number: Tax Number (VAT)
+      update:
+        updated: Your details were saved.
     cart_items:
       create:
         added: Added to your quote request
@@ -579,6 +593,7 @@ en:
           its quote.
         quantity_for: Quantity for %{product}
         remove: Remove
+        sign_in_to_send: Sign in to send your request
         subtotal: Subtotal
         summary: Estimate
         total: Total
@@ -594,6 +609,33 @@ en:
       show:
         breadcrumb: Breadcrumb
         home: Home
+    customer_session_codes:
+      create:
+        expired: That code expired. Request a new one.
+        signed_in: You're signed in.
+        too_many_attempts: Too many wrong attempts. Request a new code.
+        wrong_code: That code isn't right. Check it and try again.
+      new:
+        change_phone: Use a different number
+        code: Verification code
+        resend: Send a new code
+        submit: Sign in
+        subtitle_html: We sent a 6-digit code to %{phone}.
+        title: Enter your code
+    customer_sessions:
+      create:
+        code_sent: We sent a code to your phone.
+        development_code: 'Development: your code is %{code}'
+        invalid_phone: Enter a valid mobile number.
+        too_many_requests: Too many codes requested. Please try again later.
+      destroy:
+        signed_out: You're signed out.
+      new:
+        hint: No password needed. Saudi numbers can start with 05 or +966.
+        phone: Mobile number
+        submit: Send code
+        subtitle: Use your mobile number. We'll send you a 6-digit code.
+        title: Sign in
     homes:
       show:
         all_products: All Products
@@ -601,8 +643,10 @@ en:
         featured: Featured
     layout:
       categories: Categories
+      my_account: My account
       powered_by_html: Powered by %{brand}
       quick_order: Quick order
+      sign_in: Sign in
       whatsapp: WhatsApp
     products:
       show:

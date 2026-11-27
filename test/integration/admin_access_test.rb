@@ -18,13 +18,20 @@ class AdminAccessTest < ActionDispatch::IntegrationTest
     assert_select "#current_store", stores(:bare).name_ar
   end
 
-  test "auth and signup routes only exist on the admin host" do
-    [ Hosts.apex_host, Hosts.store_host(stores(:elshohail)) ].each do |host|
-      host! host
-      %w[/session/new /signup].each do |path|
-        get path
-        assert_response :not_found, "#{path} on #{host}"
-      end
+  test "admin sign in and signup only exist on the admin host" do
+    host! Hosts.apex_host
+    %w[/session/new /signup].each do |path|
+      get path
+      assert_response :not_found, "#{path} on the apex"
     end
+
+    # On storefronts /session is the buyer's phone sign-in, never the merchant login.
+    host! Hosts.store_host(stores(:elshohail))
+    get "/signup"
+    assert_response :not_found
+    get "/session/new"
+    assert_select "input[type=password]", count: 0
+    post "/session", params: { email_address: users(:elshohail_owner).email_address, password: "password" }
+    assert_nil cookies[:session_id]
   end
 end

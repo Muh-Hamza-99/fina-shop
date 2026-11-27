@@ -5,6 +5,7 @@ Rails.application.configure do
   # lvh.me:3000 (apex), app.lvh.me:3000 (admin), elshohail.lvh.me:3000 (storefront).
   config.x.root_domain = ENV.fetch("ROOT_DOMAIN", "lvh.me")
   config.hosts << ".lvh.me"
+  config.x.show_otp_codes = true
 
   # Settings specified here will take precedence over those in config/application.rb.
 

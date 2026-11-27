@@ -1,0 +1,14 @@
+<% content_for :title, "#{t(".title")} | #{Current.store.name}" %>
+
+<div class="card mx-auto max-w-md">
+  <h1 class="text-3xl"><%= t(".title") %></h1>
+  <p class="mt-2 text-muted"><%= t(".subtitle") %></p>
+
+  <%= form_with url: storefront_session_path, class: "mt-6" do |form| %>
+    <%= form.label :phone, t(".phone") %>
+    <%= form.telephone_field :phone, value: params[:phone], required: true, autofocus: true, autocomplete: "tel", inputmode: "tel",
+          dir: "ltr", placeholder: "05XXXXXXXX", class: "form-input" %>
+    <p class="mt-2 text-sm text-muted"><%= t(".hint") %></p>
+    <%= form.submit t(".submit"), class: "btn-primary mt-6 w-full" %>
+  <% end %>
+</div>
