@@ -20,5 +20,6 @@ export default class extends Controller {
       destroy.value = "1"
       row.hidden = true
     }
+    this.dispatch("removed")
   }
 }

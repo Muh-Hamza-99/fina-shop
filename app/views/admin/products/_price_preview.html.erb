@@ -1,0 +1,24 @@
+<%# locals: (product:, quantity: nil, result: nil, pricing_error: nil) -%>
+<div id="price_preview" class="mt-3 rounded-xl bg-mist p-4 text-sm" aria-live="polite">
+  <% if pricing_error %>
+    <p class="text-red-600"><%= pricing_error %></p>
+  <% elsif result.nil? %>
+    <p class="text-muted"><%= t(".enter_quantity") %></p>
+  <% elsif (line = result.lines.first).errors.include?(:invalid_quantity) %>
+    <p class="text-red-600"><%= t(".invalid_quantity") %></p>
+  <% elsif !line.priced? %>
+    <p class="text-muted"><%= t(".no_price") %></p>
+  <% else %>
+    <% tier = product.price_tiers.select { |tier| tier.min_quantity <= quantity }.max_by(&:min_quantity) %>
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-4">
+      <div><dt class="text-muted"><%= t(".unit_price") %></dt><dd class="font-semibold" id="preview_unit_price"><%= sar(line.unit_price_halalas) %></dd>
+        <dd class="text-xs text-muted"><%= tier ? t(".tier", quantity: tier.min_quantity) : t(".base_price") %></dd></div>
+      <div><dt class="text-muted"><%= t(".subtotal") %></dt><dd class="font-semibold"><%= sar(result.subtotal_halalas) %></dd></div>
+      <div><dt class="text-muted"><%= t(".vat") %></dt><dd class="font-semibold"><%= sar(result.vat_halalas) %></dd></div>
+      <div><dt class="text-muted"><%= t(".total") %></dt><dd class="font-semibold" id="preview_total"><%= sar(result.total_halalas) %></dd></div>
+    </dl>
+    <% if line.errors.include?(:below_moq) %>
+      <p class="mt-2 text-amber-700"><%= t(".below_moq", moq: product.min_order_qty) %></p>
+    <% end %>
+  <% end %>
+</div>

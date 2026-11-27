@@ -32,7 +32,10 @@
     <% end %>
   </section>
 
-  <section class="panel p-6">
+  <%# Any edit in this panel (price, MOQ, tiers, preview quantity) refreshes the price preview. %>
+  <section class="panel p-6" data-controller="price-preview" data-price-preview-url-value="<%= price_preview_admin_products_path %>"
+           data-price-preview-error-value="<%= t(".price_preview_error") %>"
+           data-action="input->price-preview#refresh nested-form:removed->price-preview#refresh">
     <h2 class="font-display text-xl"><%= t(".pricing") %></h2>
 
     <div class="grid gap-x-4 sm:grid-cols-2">
@@ -62,6 +65,20 @@
         <% end %>
       </template>
       <button type="button" class="btn btn-sm mt-4" data-action="nested-form#add">+ <%= t(".add_tier") %></button>
+    </div>
+
+    <div class="mt-6 border-t border-line pt-5">
+      <div class="flex flex-wrap items-end gap-3">
+        <div>
+          <h3 class="font-display text-lg"><%= t(".price_preview") %></h3>
+          <p class="mt-1 text-sm text-muted"><%= t(".price_preview_hint") %></p>
+        </div>
+        <div class="ms-auto">
+          <%= label_tag :preview_quantity, t(".preview_quantity"), class: "text-sm" %>
+          <%= number_field_tag :preview_quantity, nil, min: 1, step: 1, dir: "ltr", class: "form-input mt-1 w-32" %>
+        </div>
+      </div>
+      <%= render "price_preview", product: product %>
     </div>
   </section>
 

@@ -269,8 +269,12 @@ ar:
         name_ar: اسم المنتج (عربي)
         name_en: اسم المنتج (إنجليزي)
         no_category: بدون تصنيف
+        preview_quantity: الكمية
         price: السعر (ر.س)
         price_hint: قبل ضريبة القيمة المضافة 15%. مطلوب للنشر عند إظهار السعر.
+        price_preview: معاينة السعر
+        price_preview_error: تعذر تحميل معاينة السعر. يرجى المحاولة مرة أخرى.
+        price_preview_hint: جرّب كمية لترى سعر الوحدة والإجمالي الذي سيحصل عليه المشتري.
         pricing: التسعير والمخزون
         save: حفظ التغييرات
         settings: الإعدادات
@@ -302,6 +306,17 @@ ar:
       new:
         subtitle: أضف منتجاً جديداً إلى متجرك
         title: إضافة منتج جديد
+      price_preview:
+        base_price: السعر الأساسي
+        below_moq: أقل من الحد الأدنى للطلب (%{moq})؛ لا يمكن للمشترين طلب هذه الكمية.
+        enter_quantity: أدخل كمية لمعاينة السعر.
+        invalid_quantity: أدخل رقماً صحيحاً يساوي 1 أو أكثر.
+        no_price: أضف السعر الأساسي لمعاينة السعر.
+        subtotal: المجموع الفرعي
+        tier: شريحة %{quantity}+ وحدة
+        total: الإجمالي
+        unit_price: سعر الوحدة
+        vat: ضريبة القيمة المضافة (15%)
       price_tier_fields:
         min_quantity: من كمية
         remove: حذف

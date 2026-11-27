@@ -258,8 +258,13 @@ en:
         name_ar: Product Name (Arabic)
         name_en: Product Name (English)
         no_category: No category
+        preview_quantity: Quantity
         price: Price (SAR)
         price_hint: Before 15% VAT. Required to publish when the price is shown.
+        price_preview: Price preview
+        price_preview_error: Couldn't load the price preview. Please try again.
+        price_preview_hint: Try a quantity to see the unit price and totals a buyer
+          would get.
         pricing: Pricing & Stock
         save: Save Changes
         settings: Settings
@@ -291,6 +296,18 @@ en:
       new:
         subtitle: Add a new product to your store
         title: Add New Product
+      price_preview:
+        base_price: Base price
+        below_moq: Below the minimum order quantity of %{moq}; buyers can't request
+          this amount.
+        enter_quantity: Enter a quantity to preview pricing.
+        invalid_quantity: Enter a whole number of 1 or more.
+        no_price: Add a base price to preview pricing.
+        subtotal: Subtotal
+        tier: "%{quantity}+ units tier"
+        total: Total
+        unit_price: Unit price
+        vat: VAT (15%)
       price_tier_fields:
         min_quantity: From quantity
         remove: Remove
