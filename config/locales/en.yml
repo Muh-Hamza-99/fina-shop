@@ -291,6 +291,7 @@ en:
         product: Product
         search_placeholder: Search by name or SKU...
         status: Status
+        stock: Stock
         subtitle: Manage your store products
         title: Products
       new:

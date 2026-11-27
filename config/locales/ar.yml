@@ -301,6 +301,7 @@ ar:
         product: المنتج
         search_placeholder: ابحث باسم المنتج أو رمز SKU
         status: الحالة
+        stock: المخزون
         subtitle: إدارة منتجات متجرك
         title: المنتجات
       new:

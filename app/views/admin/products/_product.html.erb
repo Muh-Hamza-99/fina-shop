@@ -19,6 +19,7 @@
     <% if product.price_tiers.any? %><span class="block text-xs text-muted"><%= t(".tiers", count: product.price_tiers.size) %></span><% end %>
     <% unless product.price_shown? %><span class="block text-xs text-muted"><%= t(".price_hidden") %></span><% end %>
   </td>
+  <td class="px-5 py-3 <%= "text-red-600 font-medium" if product.stock_qty.zero? %>" dir="ltr"><%= number_with_delimiter(product.stock_qty) %></td>
   <td class="px-5 py-3"><%= product_status_badge(product) %></td>
   <td class="px-5 py-3">
     <div class="flex items-center justify-end gap-3">

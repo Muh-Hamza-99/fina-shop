@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_170557) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_27_201659) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -85,12 +85,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_170557) do
     t.string "status", default: "draft", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "stock_qty", default: 0, null: false
     t.index ["category_id"], name: "index_products_on_category_id"
     t.index ["store_id", "sku"], name: "index_products_on_store_id_and_sku", unique: true
     t.index ["store_id", "status"], name: "index_products_on_store_id_and_status"
     t.index ["store_id"], name: "index_products_on_store_id"
     t.check_constraint "base_price_halalas >= 0", name: "products_price_not_negative"
     t.check_constraint "min_order_qty >= 1", name: "products_moq_positive"
+    t.check_constraint "stock_qty >= 0", name: "products_stock_not_negative"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -100,6 +102,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_170557) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "stock_adjustments", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "user_id"
+    t.integer "delta", null: false
+    t.integer "quantity_after", null: false
+    t.string "reason", null: false
+    t.datetime "created_at", null: false
+    t.index ["product_id", "created_at"], name: "index_stock_adjustments_on_product_id_and_created_at"
+    t.index ["product_id"], name: "index_stock_adjustments_on_product_id"
+    t.index ["store_id"], name: "index_stock_adjustments_on_store_id"
+    t.index ["user_id"], name: "index_stock_adjustments_on_user_id"
   end
 
   create_table "stores", force: :cascade do |t|
@@ -157,5 +173,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_170557) do
   add_foreign_key "products", "categories", on_delete: :nullify
   add_foreign_key "products", "stores"
   add_foreign_key "sessions", "users"
+  add_foreign_key "stock_adjustments", "products", on_delete: :cascade
+  add_foreign_key "stock_adjustments", "stores"
+  add_foreign_key "stock_adjustments", "users", on_delete: :nullify
   add_foreign_key "users", "stores"
 end
