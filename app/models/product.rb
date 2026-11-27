@@ -31,6 +31,9 @@ class Product < ApplicationRecord
   validate :ready_to_publish, if: :active?
   validate :images_are_valid
 
+  # Shown on the storefront: active, in a visible category.
+  scope :visible, -> { active.joins(:category).where(categories: { active: true }) }
+
   scope :search, ->(query) {
     term = "%#{sanitize_sql_like(query.to_s.strip)}%"
     where("products.sku ILIKE :term OR products.name_ar ILIKE :term OR products.name_en ILIKE :term", term: term)
@@ -38,6 +41,10 @@ class Product < ApplicationRecord
 
   def name(locale = I18n.locale)
     (locale.to_sym == :en && name_en.presence) || name_ar
+  end
+
+  def description(locale = I18n.locale)
+    locale.to_sym == :en ? description_en.presence || description_ar : description_ar.presence || description_en
   end
 
   # Whether visitors see the price: the product's own setting, else the store default.

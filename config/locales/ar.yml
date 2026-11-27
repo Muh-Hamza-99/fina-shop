@@ -548,3 +548,38 @@ ar:
       label: تغيير اللغة
     toast:
       dismiss: إغلاق
+  storefront:
+    categories:
+      show:
+        breadcrumb: مسار التنقل
+        home: الرئيسية
+    homes:
+      show:
+        all_products: جميع المنتجات
+        eyebrow: متجر جملة
+        featured: منتجات مميزة
+    layout:
+      categories: التصنيفات
+      powered_by_html: مدعوم من %{brand}
+      whatsapp: واتساب
+    products:
+      show:
+        excl_vat: غير شامل ضريبة القيمة المضافة 15%
+        in_stock: متوفر
+        out_of_stock: نفذت الكمية
+        price_on_request_hint: اطلب تسعيراً وسيقوم المتجر بتسعيره لك.
+        quantity: الكمية
+        sku: 'رمز المنتج:'
+        unit_price: سعر الوحدة
+        volume_pricing: تسعير الكميات
+    shared:
+      from: ابتداءً من
+      min_order:
+        few: 'الحد الأدنى للطلب: %{count} وحدات'
+        many: 'الحد الأدنى للطلب: %{count} وحدة'
+        one: 'الحد الأدنى للطلب: وحدة واحدة'
+        other: 'الحد الأدنى للطلب: %{count} وحدة'
+        two: 'الحد الأدنى للطلب: وحدتان'
+        zero: 'الحد الأدنى للطلب: %{count} وحدة'
+      no_products: لا توجد منتجات هنا بعد.
+      price_on_request: السعر عند الطلب

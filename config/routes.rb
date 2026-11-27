@@ -40,6 +40,8 @@ Rails.application.routes.draw do
   constraints Hosts::Storefront do
     scope module: :storefront, as: :storefront do
       root "homes#show"
+      resources :categories, only: :show
+      resources :products, only: :show
     end
   end
 end

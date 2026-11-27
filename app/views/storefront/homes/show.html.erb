@@ -1,12 +1,28 @@
 <% content_for :title, Current.store.name %>
 
-<div class="mx-auto max-w-5xl px-5 py-10">
-  <div class="mb-10 flex justify-end">
-    <%= render "shared/locale_switcher" %>
-  </div>
-
-  <h1 class="text-4xl"><%= Current.store.name %></h1>
+<section class="py-8 text-center">
+  <span class="eyebrow"><%= t(".eyebrow") %></span>
+  <h1 class="mx-auto mt-5 max-w-3xl text-4xl md:text-6xl"><%= Current.store.name %></h1>
   <% if (description = Current.store.description).present? %>
-    <p class="mt-3 text-lg text-muted"><%= description %></p>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-muted"><%= description %></p>
   <% end %>
-</div>
+  <% if visible_categories.any? %>
+    <div class="mt-8 flex flex-wrap justify-center gap-2">
+      <% visible_categories.each do |category| %>
+        <%= link_to category.name, storefront_category_path(category), class: "chip px-4 py-2 text-sm hover:bg-lime-strong" %>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+
+<% if @featured.any? %>
+  <section class="mt-10">
+    <h2 class="mb-5 text-2xl"><%= t(".featured") %></h2>
+    <%= render "storefront/shared/product_grid", products: @featured %>
+  </section>
+<% end %>
+
+<section class="mt-12">
+  <h2 class="mb-5 text-2xl"><%= t(".all_products") %></h2>
+  <%= render "storefront/shared/product_grid", products: @products %>
+</section>

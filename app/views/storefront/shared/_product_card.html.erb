@@ -1,0 +1,18 @@
+<%# locals: (product:) -%>
+<%= link_to storefront_product_path(product), class: "group flex flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-soft transition hover:-translate-y-0.5", id: dom_id(product, :card) do %>
+  <% if (image = product.images.first) %>
+    <%= image_tag image, alt: product.name, class: "aspect-square w-full bg-mist object-cover" %>
+  <% else %>
+    <div class="grid aspect-square w-full place-items-center bg-lime-soft font-display text-5xl font-bold text-ink" aria-hidden="true"><%= product.name.first %></div>
+  <% end %>
+  <div class="flex flex-1 flex-col gap-2 p-4">
+    <p class="font-medium leading-snug group-hover:text-indigo"><%= product.name %></p>
+    <p class="text-xs text-muted" dir="ltr"><%= product.sku %></p>
+    <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
+      <%= render "storefront/shared/price", product: product %>
+      <% if product.min_order_qty > 1 %>
+        <span class="chip bg-mist text-xs font-medium"><%= t("storefront.shared.min_order", count: product.min_order_qty) %></span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

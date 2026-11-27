@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>" dir="<%= text_direction %>">
+  <head>
+    <%= render "layouts/head" %>
+  </head>
+
+  <body class="bg-glow min-h-screen">
+    <%= render "shared/toasts" %>
+
+    <div class="mx-auto max-w-6xl px-5">
+      <header class="sticky top-3 z-20 mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[28px] border border-lime-line bg-white/90 px-4 py-3 shadow-soft backdrop-blur">
+        <%= link_to storefront_root_path, class: "flex min-w-0 items-center gap-3" do %>
+          <span class="avatar size-10 rounded-xl" aria-hidden="true"><%= Current.store.name.first %></span>
+          <span class="truncate font-display text-lg font-bold"><%= Current.store.name %></span>
+        <% end %>
+        <nav aria-label="<%= t("storefront.layout.categories") %>" class="hidden flex-1 gap-5 overflow-x-auto text-sm font-medium md:flex">
+          <% visible_categories.each do |category| %>
+            <%= link_to category.name, storefront_category_path(category), class: "whitespace-nowrap hover:text-indigo" %>
+          <% end %>
+        </nav>
+        <div class="ms-auto"><%= render "shared/locale_switcher" %></div>
+      </header>
+
+      <main class="py-10">
+        <%= yield %>
+      </main>
+
+      <footer class="border-t border-line py-10 text-sm text-muted">
+        <div class="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p class="font-display text-base font-bold text-ink"><%= Current.store.name %></p>
+            <% if Current.store.city.present? %><p class="mt-1"><%= Current.store.city %></p><% end %>
+          </div>
+          <div class="grid gap-1.5">
+            <% if Current.store.phone.present? %><a href="tel:<%= Current.store.phone %>" class="hover:text-ink"><bdi dir="ltr"><%= Current.store.phone %></bdi></a><% end %>
+            <% if Current.store.whatsapp_phone.present? %>
+              <a href="https://wa.me/<%= Current.store.whatsapp_phone.delete("+") %>" rel="noopener" class="hover:text-ink"><%= t("storefront.layout.whatsapp") %></a>
+            <% end %>
+            <% if Current.store.email.present? %><a href="mailto:<%= Current.store.email %>" class="hover:text-ink"><bdi dir="ltr"><%= Current.store.email %></bdi></a><% end %>
+          </div>
+        </div>
+        <p class="mt-8 text-xs"><%= t("storefront.layout.powered_by_html", brand: link_to("fina✦shop", root_url(host: Hosts.apex_host), class: "font-semibold text-ink")) %></p>
+      </footer>
+    </div>
+  </body>
+</html>

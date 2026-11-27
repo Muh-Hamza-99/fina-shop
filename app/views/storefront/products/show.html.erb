@@ -1,0 +1,74 @@
+<% content_for :title, "#{@product.name} | #{Current.store.name}" %>
+<% category = @product.category %>
+
+<nav aria-label="<%= t("storefront.categories.show.breadcrumb") %>" class="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted">
+  <%= link_to t("storefront.categories.show.home"), storefront_root_path, class: "hover:text-ink" %>
+  <% [ *category.ancestors.reverse, category ].each do |crumb| %>
+    <span aria-hidden="true"><span class="flip-rtl">›</span></span>
+    <%= link_to crumb.name, storefront_category_path(crumb), class: "hover:text-ink" %>
+  <% end %>
+</nav>
+
+<div class="grid gap-8 md:grid-cols-2">
+  <div>
+    <% images = @product.images.to_a %>
+    <% if images.any? %>
+      <%= image_tag images.first, alt: @product.name, class: "aspect-square w-full rounded-[28px] bg-white object-cover shadow-soft" %>
+      <% if images.size > 1 %>
+        <div class="mt-3 flex flex-wrap gap-3">
+          <% images.drop(1).each do |image| %>
+            <%= image_tag image, alt: "", class: "size-20 rounded-2xl object-cover" %>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="grid aspect-square w-full place-items-center rounded-[28px] bg-lime-soft font-display text-8xl font-bold" aria-hidden="true"><%= @product.name.first %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <h1 class="text-3xl md:text-4xl"><%= @product.name %></h1>
+    <p class="mt-2 text-sm text-muted"><%= t(".sku") %> <span dir="ltr"><%= @product.sku %></span></p>
+
+    <div class="mt-4 flex flex-wrap gap-2">
+      <% if @product.min_order_qty > 1 %>
+        <span class="chip"><%= t("storefront.shared.min_order", count: @product.min_order_qty) %></span>
+      <% end %>
+      <% if Current.store.show_stock_default %>
+        <%= @product.stock_qty.positive? ? tag.span(t(".in_stock"), class: "chip bg-lime-soft") : tag.span(t(".out_of_stock"), class: "chip bg-mist text-muted") %>
+      <% end %>
+    </div>
+
+    <div class="panel mt-6 p-6" id="pricing">
+      <% if @product.price_shown? && @product.base_price_halalas %>
+        <p class="text-sm text-muted"><%= t(".unit_price") %></p>
+        <p class="font-display text-3xl font-bold"><%= sar(@product.base_price_halalas) %></p>
+        <p class="mt-1 text-xs text-muted"><%= t(".excl_vat") %></p>
+
+        <% if @product.price_tiers.any? %>
+          <h2 class="mt-6 font-display text-lg"><%= t(".volume_pricing") %></h2>
+          <table class="mt-2 w-full text-sm" id="price_tiers">
+            <thead class="text-muted">
+              <tr><th class="py-2 text-start font-medium"><%= t(".quantity") %></th><th class="py-2 text-end font-medium"><%= t(".unit_price") %></th></tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              <% price_tier_ranges(@product).each do |range| %>
+                <tr>
+                  <td class="py-2"><bdi dir="ltr"><%= range[:to] ? "#{range[:from]}–#{range[:to]}" : "#{range[:from]}+" %></bdi></td>
+                  <td class="py-2 text-end font-semibold"><%= sar(range[:unit_price_halalas]) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        <% end %>
+      <% else %>
+        <p class="font-display text-xl font-bold"><%= t("storefront.shared.price_on_request") %></p>
+        <p class="mt-1 text-sm text-muted"><%= t(".price_on_request_hint") %></p>
+      <% end %>
+    </div>
+
+    <% if (description = @product.description).present? %>
+      <div class="mt-6 whitespace-pre-line leading-relaxed text-muted"><%= description %></div>
+    <% end %>
+  </div>
+</div>

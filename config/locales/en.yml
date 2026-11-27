@@ -534,3 +534,34 @@ en:
       label: Switch language
     toast:
       dismiss: Dismiss
+  storefront:
+    categories:
+      show:
+        breadcrumb: Breadcrumb
+        home: Home
+    homes:
+      show:
+        all_products: All Products
+        eyebrow: Wholesale store
+        featured: Featured
+    layout:
+      categories: Categories
+      powered_by_html: Powered by %{brand}
+      whatsapp: WhatsApp
+    products:
+      show:
+        excl_vat: Excluding 15% VAT
+        in_stock: In Stock
+        out_of_stock: Out of stock
+        price_on_request_hint: Request a quote and the store will price it for you.
+        quantity: Quantity
+        sku: 'SKU:'
+        unit_price: Unit price
+        volume_pricing: Volume pricing
+    shared:
+      from: From
+      min_order:
+        one: 'Min. order: %{count} unit'
+        other: 'Min. order: %{count} units'
+      no_products: No products here yet.
+      price_on_request: Price on request

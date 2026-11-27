@@ -1,0 +1,15 @@
+<%# locals: (product:) -%>
+<%# Hidden prices are never rendered, so they don't appear anywhere in the page source. %>
+<% if product.price_shown? && product.base_price_halalas %>
+  <% from_price = product.price_tiers.last&.unit_price_halalas %>
+  <p class="font-display font-bold">
+    <% if from_price %>
+      <span class="text-xs font-medium text-muted"><%= t("storefront.shared.from") %></span>
+      <%= sar(from_price) %>
+    <% else %>
+      <%= sar(product.base_price_halalas) %>
+    <% end %>
+  </p>
+<% else %>
+  <p class="text-sm font-medium text-muted"><%= t("storefront.shared.price_on_request") %></p>
+<% end %>

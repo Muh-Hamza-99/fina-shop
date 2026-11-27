@@ -1,0 +1,10 @@
+<%# locals: (products:) -%>
+<% if products.any? %>
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4" id="products">
+    <% products.each do |product| %>
+      <%= render "storefront/shared/product_card", product: product %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="panel p-10 text-center text-muted"><%= t("storefront.shared.no_products") %></div>
+<% end %>
