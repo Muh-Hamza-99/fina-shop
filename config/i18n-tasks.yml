@@ -17,3 +17,6 @@ ignore_unused:
   - "quote_requests.events.*"
   - "quote_requests.actors.*"
   - "whatsapp.replies.*"
+  - "payments.methods.*"
+  - "payments.method_hints.*"
+  - "orders.statuses.*"

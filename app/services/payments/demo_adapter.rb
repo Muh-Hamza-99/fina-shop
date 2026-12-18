@@ -6,9 +6,11 @@ module Payments
 
     def provider = "demo"
 
-    def create_checkout(transaction, return_url:)
-      transaction.update!(external_id: "demo_#{SecureRandom.hex(10)}", status: "requires_action",
-        checkout_url: return_url, raw_response: { simulated: true })
+    # The checkout is our own simulated payment page (return_url is unused: it settles directly).
+    def create_checkout(transaction, return_url: nil)
+      external_id = "demo_#{SecureRandom.hex(10)}"
+      transaction.update!(external_id: external_id, status: "requires_action", raw_response: { simulated: true },
+        checkout_url: Rails.application.routes.url_helpers.storefront_demo_payment_path(external_id))
     end
 
     # Returns what the provider says about the payment: { status:, amount_halalas:, currency: }.

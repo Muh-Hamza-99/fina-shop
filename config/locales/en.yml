@@ -622,6 +622,12 @@ en:
   locales:
     ar: العربية
     en: English
+  orders:
+    statuses:
+      canceled: Canceled
+      fulfilled: Fulfilled
+      paid: Paid
+      pending_payment: Payment pending
   passwords_mailer:
     reset:
       body: 'We received a request to reset your password. Use the link below to choose
@@ -629,6 +635,21 @@ en:
       expires_in: This link expires in %{time}.
       link: Reset Password
       subject: Reset your FinaShop password
+  payments:
+    method_hints:
+      apple_pay: Pay with Face ID or Touch ID
+      fina_pay: Cards, mada, Apple Pay and trade financing in one checkout
+      mada: Saudi debit cards with 3-D Secure
+      stc_pay: Pay from your STC Pay wallet
+      tabby: Split into 4 interest-free payments
+    methods:
+      apple_pay: Apple Pay
+      bank_transfer: Bank Transfer
+      cod: Cash on Delivery
+      fina_pay: Fina Pay
+      mada: mada
+      stc_pay: STC Pay
+      tabby: Tabby
   quote_requests:
     actors:
       buyer: Customer
@@ -713,6 +734,17 @@ en:
       show:
         breadcrumb: Breadcrumb
         home: Home
+    checkouts:
+      create:
+        choose_method: Choose a payment method.
+      show:
+        back: Back to quotation
+        choose: Choose how to pay
+        order: Order %{number}
+        pay: Pay %{total}
+        recommended: Recommended
+        title: Payment
+        total: Total incl. VAT
     customer_session_codes:
       create:
         expired: That code expired. Request a new one.
@@ -740,6 +772,18 @@ en:
         submit: Send code
         subtitle: Use your mobile number. We'll send you a 6-digit code.
         title: Sign in
+    demo_payments:
+      show:
+        approve: Approve payment
+        decline: Decline payment
+        hint_card: Simulates the bank's 3-D Secure check.
+        hint_tabby: Simulates Tabby's approval of 4 split payments.
+        paying: Paying %{store}
+        simulator: Demo payment
+        title: Payment simulator
+      update:
+        declined: The payment was declined. Try again or choose another method.
+        paid: Payment received. Thank you!
     homes:
       show:
         all_products: All Products
@@ -823,6 +867,8 @@ en:
         line_total: Total
         message_from: Message from %{store}
         order_created_html: Order %{number} was created for %{total}. Payment is pending.
+        order_paid_html: Order %{number} is paid (%{total}). Thank you!
+        pay_now: Pay now
         product: Product
         quantity: Quantity
         reject: Reject quotation

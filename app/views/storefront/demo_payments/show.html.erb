@@ -1,0 +1,14 @@
+<% content_for :title, t(".title") %>
+
+<div class="card mx-auto max-w-md text-center">
+  <span class="chip"><%= t(".simulator") %></span>
+  <h1 class="mt-4 text-3xl"><%= t("payments.methods.#{@transaction.method_type}") %></h1>
+  <p class="mt-2 text-muted"><%= t(".paying", store: Current.store.name) %></p>
+  <p class="mt-6 font-display text-4xl font-bold" id="demo_amount"><%= sar(@transaction.amount_halalas) %></p>
+  <p class="mt-2 text-sm text-muted"><%= @transaction.method_type == "tabby" ? t(".hint_tabby") : t(".hint_card") %></p>
+
+  <div class="mt-8 grid gap-3">
+    <%= button_to t(".approve"), storefront_demo_payment_path(@transaction.external_id), method: :patch, params: { outcome: "approve" }, class: "btn btn-lime w-full" %>
+    <%= button_to t(".decline"), storefront_demo_payment_path(@transaction.external_id), method: :patch, params: { outcome: "decline" }, class: "btn w-full text-red-600" %>
+  </div>
+</div>

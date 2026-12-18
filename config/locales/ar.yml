@@ -638,6 +638,12 @@ ar:
   locales:
     ar: العربية
     en: English
+  orders:
+    statuses:
+      canceled: ملغي
+      fulfilled: مكتمل
+      paid: مدفوع
+      pending_payment: بانتظار الدفع
   passwords_mailer:
     reset:
       body: 'وصلنا طلب لإعادة تعيين كلمة المرور. استخدم الرابط التالي لاختيار كلمة
@@ -645,6 +651,21 @@ ar:
       expires_in: تنتهي صلاحية هذا الرابط خلال %{time}.
       link: إعادة تعيين كلمة المرور
       subject: إعادة تعيين كلمة مرور FinaShop
+  payments:
+    method_hints:
+      apple_pay: ادفع باستخدام Face ID أو Touch ID
+      fina_pay: البطاقات ومدى وApple Pay وتمويل التجارة في صفحة دفع واحدة
+      mada: بطاقات مدى السعودية مع التحقق ثلاثي الأبعاد
+      stc_pay: ادفع من محفظة STC Pay
+      tabby: قسّمها على 4 دفعات بدون فوائد
+    methods:
+      apple_pay: Apple Pay
+      bank_transfer: تحويل بنكي
+      cod: الدفع عند الاستلام
+      fina_pay: فينا باي
+      mada: مدى
+      stc_pay: STC Pay
+      tabby: تابي
   quote_requests:
     actors:
       buyer: العميل
@@ -736,6 +757,17 @@ ar:
       show:
         breadcrumb: مسار التنقل
         home: الرئيسية
+    checkouts:
+      create:
+        choose_method: اختر طريقة الدفع.
+      show:
+        back: العودة لعرض السعر
+        choose: اختر طريقة الدفع
+        order: الطلب %{number}
+        pay: ادفع %{total}
+        recommended: موصى به
+        title: الدفع
+        total: الإجمالي شامل الضريبة
     customer_session_codes:
       create:
         expired: انتهت صلاحية الرمز. اطلب رمزاً جديداً.
@@ -763,6 +795,18 @@ ar:
         submit: إرسال الرمز
         subtitle: استخدم رقم جوالك وسنرسل لك رمزاً من 6 أرقام.
         title: تسجيل الدخول
+    demo_payments:
+      show:
+        approve: الموافقة على الدفع
+        decline: رفض الدفع
+        hint_card: يحاكي تحقق البنك ثلاثي الأبعاد.
+        hint_tabby: يحاكي موافقة تابي على 4 دفعات مقسمة.
+        paying: الدفع إلى %{store}
+        simulator: دفع تجريبي
+        title: محاكي الدفع
+      update:
+        declined: تم رفض الدفعة. حاول مرة أخرى أو اختر طريقة أخرى.
+        paid: تم استلام الدفعة. شكراً لك!
     homes:
       show:
         all_products: جميع المنتجات
@@ -845,6 +889,8 @@ ar:
         line_total: الإجمالي
         message_from: رسالة من %{store}
         order_created_html: تم إنشاء الطلب %{number} بمبلغ %{total}. بانتظار الدفع.
+        order_paid_html: تم دفع الطلب %{number} (%{total}). شكراً لك!
+        pay_now: ادفع الآن
         product: المنتج
         quantity: الكمية
         reject: رفض عرض السعر

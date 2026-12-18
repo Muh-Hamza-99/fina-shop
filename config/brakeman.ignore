@@ -1,0 +1,11 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Redirect",
+      "fingerprint": "45e36d9ebd1134ceea672ab135d00d9bb2fa76570f2b0312f3575c4e9df599c8",
+      "file": "app/controllers/storefront/checkouts_controller.rb",
+      "note": "checkout_url comes from the payment adapter, and Payments::GatewayRouter.safe_checkout_url? only allows our own relative paths or https provider hosts on an allowlist."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
