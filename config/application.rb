@@ -32,6 +32,8 @@ module FinaShop
     # Root domain for host routing (see Hosts): apex = marketing/signup,
     # app.<root> = merchant admin, <slug>.<root> = storefronts.
     config.x.root_domain = ENV.fetch("ROOT_DOMAIN", "fina.shop")
+    # Merchants point their own domain here with a CNAME (see Domains::DnsCheck).
+    config.x.custom_domain_target = ENV.fetch("CUSTOM_DOMAIN_TARGET", "stores.fina.shop")
 
     # How buyer sign-in codes are sent (see app/services/otp.rb). Development also shows the code on screen.
     config.x.otp_deliverer = "Otp::LogDeliverer"

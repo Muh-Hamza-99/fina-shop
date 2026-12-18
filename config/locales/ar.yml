@@ -411,6 +411,12 @@ ar:
       show:
         expired: انتهت صلاحية رابط التجربة. افتحه مرة أخرى من الصفحة الرئيسية.
         welcome: مرحباً بك في متجر FinaShop التجريبي.
+    domain_checks:
+      show:
+        check_again: افحص مجدداً
+        connected: متصل
+        pending: غير متصل بعد
+        pending_hint: السجل لا يشير إلينا بعد.
     flash:
       rate_limited: محاولات كثيرة. يرجى المحاولة لاحقاً.
     inventories:
@@ -718,6 +724,17 @@ ar:
       show:
         activate_e_invoicing: تفعيل الفوترة الإلكترونية
         contact_info: معلومات التواصل
+        custom_domain: النطاق الخاص
+        custom_domain_hint: استخدم نطاقك الخاص لمتجرك. سيبقى متاحاً أيضاً على %{store_host}.
+        dns_checking: جاري فحص DNS…
+        dns_hint: 'أضف هذا السجل لدى مزود النطاق (GoDaddy أو Namecheap أو Cloudflare…):'
+        dns_name: الاسم
+        dns_root_hint: للنطاق الرئيسي (example.com) استخدم سجل ALIAS أو ANAME أو CNAME
+          flattening بالقيمة نفسها. قد تستغرق تغييرات DNS حتى 48 ساعة.
+        dns_title: اربط نطاقك
+        dns_type: النوع
+        dns_value: القيمة
+        domain: النطاق
         e_invoicing: الفوترة الإلكترونية
         e_invoicing_hint: فعّل نظام الفوترة الإلكترونية المتوافق مع هيئة الزكاة والضريبة
           والجمارك

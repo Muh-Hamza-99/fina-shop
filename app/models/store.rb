@@ -23,7 +23,9 @@ class Store < ApplicationRecord
 
   enum :subscription_status, %w[trialing active past_due canceled].index_by(&:itself), validate: true
 
-  normalizes :subdomain, :custom_domain, with: ->(value) { value.strip.downcase.presence }
+  normalizes :subdomain, with: ->(value) { value.strip.downcase.presence }
+  # Accepts what merchants paste: "https://Shop.Example.com/" -> "shop.example.com".
+  normalizes :custom_domain, with: ->(value) { value.strip.downcase.sub(%r{\Ahttps?://}, "").sub(%r{[/?#].*\z}, "").delete_suffix(".").presence }
   normalizes :email, with: ->(value) { value.strip.downcase.presence }
   normalizes :phone, :whatsapp_phone, with: ->(value) { PhoneNumber.normalize(value) }
   normalizes :website, with: ->(value) { normalize_website(value) }

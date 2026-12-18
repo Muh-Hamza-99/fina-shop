@@ -371,6 +371,12 @@ en:
       show:
         expired: That demo link expired. Open it again from the home page.
         welcome: Welcome to the FinaShop demo store.
+    domain_checks:
+      show:
+        check_again: Check again
+        connected: Connected
+        pending: Not connected yet
+        pending_hint: The record isn't pointing to us yet.
     flash:
       rate_limited: Too many attempts. Please try again later.
     inventories:
@@ -668,6 +674,19 @@ en:
       show:
         activate_e_invoicing: Activate E-Invoicing
         contact_info: Contact Information
+        custom_domain: Custom domain
+        custom_domain_hint: Use your own domain for your store. It also stays available
+          at %{store_host}.
+        dns_checking: Checking DNS…
+        dns_hint: 'Add this record at your domain provider (GoDaddy, Namecheap, Cloudflare…):'
+        dns_name: Name
+        dns_root_hint: For a root domain (example.com) use an ALIAS or ANAME record,
+          or CNAME flattening, with the same value. DNS changes can take up to 48
+          hours.
+        dns_title: Connect your domain
+        dns_type: Type
+        dns_value: Value
+        domain: Domain
         e_invoicing: E-Invoicing
         e_invoicing_hint: Activate e-invoicing compliant with the Zakat, Tax and Customs
           Authority

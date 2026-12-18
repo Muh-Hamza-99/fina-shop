@@ -1,0 +1,9 @@
+<%= turbo_frame_tag "domain_check" do %>
+  <% if @status == :connected %>
+    <p class="flex items-center gap-2"><%= badge t(".connected"), :positive %>
+      <%= link_to "https://#{@domain}", "https://#{@domain}", target: "_blank", rel: "noopener", class: "link-subtle", dir: "ltr" %></p>
+  <% elsif @status %>
+    <p class="flex flex-wrap items-center gap-2"><%= badge t(".pending"), :warning %> <span class="text-muted"><%= t(".pending_hint") %></span>
+      <%= link_to t(".check_again"), admin_domain_check_path, class: "link-subtle" %></p>
+  <% end %>
+<% end %>
