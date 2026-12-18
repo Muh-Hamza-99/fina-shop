@@ -50,6 +50,8 @@ class Store < ApplicationRecord
   validates :cr_number, format: { with: /\A\d{10}\z/ }, allow_nil: true
   validates :unified_number_700, format: { with: /\A7\d{9}\z/ }, allow_nil: true
 
+  validate :zatca_requires_identity, if: :zatca_enabled?
+
   before_validation :start_trial, on: :create
 
   # Finds the store served on a storefront host: <subdomain>.<root domain> or a custom domain.
@@ -81,6 +83,8 @@ class Store < ApplicationRecord
     country_code == "SA"
   end
 
+  def onboarded? = onboarding_completed_at.present?
+
   def national_address_complete?
     NATIONAL_ADDRESS_FIELDS.all? { |field| self[field].present? }
   end
@@ -88,6 +92,11 @@ class Store < ApplicationRecord
   private
     def start_trial
       self.trial_ends_at ||= TRIAL_LENGTH.from_now if trialing?
+    end
+
+    # ZATCA e-invoicing needs the VAT number and the full national address (FinaShop's rule too).
+    def zatca_requires_identity
+      errors.add(:zatca_enabled, :requires_identity) unless vat_number.present? && national_address_complete?
     end
 
     def custom_domain_not_fina_shop

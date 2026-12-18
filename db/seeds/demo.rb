@@ -32,6 +32,7 @@ module Seeds
       store = Store.find_or_initialize_by(subdomain: subdomain)
       STORE_ATTRIBUTES.each { |attribute, value| store[attribute] = value if store[attribute].blank? }
       store.show_stock_default = true if store.new_record?
+      store.onboarding_completed_at ||= Time.current
       store.save!
       store
     end

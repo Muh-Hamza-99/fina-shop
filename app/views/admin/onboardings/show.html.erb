@@ -1,0 +1,42 @@
+<%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+<% steps = { "business" => t(".step_business"), "catalog" => t(".step_catalog"), "channels" => t(".step_channels") } %>
+
+<ol class="mb-6 flex flex-wrap gap-2 text-sm" id="onboarding_steps">
+  <% steps.each_with_index do |(step, label), index| %>
+    <li class="<%= step == @step ? "bg-ink text-white" : "bg-white" %> rounded-full px-4 py-2 font-medium" aria-current="<%= "step" if step == @step %>">
+      <%= index + 1 %>. <%= label %>
+    </li>
+  <% end %>
+</ol>
+
+<%= form_with model: @store, url: admin_onboarding_path(step: @step), method: :patch, class: "grid max-w-4xl gap-4" do |form| %>
+  <% case @step %>
+  <% when "business" %>
+    <section class="panel p-6">
+      <h2 class="font-display text-xl"><%= t(".business_title") %></h2>
+      <p class="mt-1 text-sm text-muted"><%= t(".business_hint") %></p>
+      <%= render "admin/stores/business_fields", form: form %>
+    </section>
+    <section class="panel p-6">
+      <h2 class="font-display text-xl"><%= t(".address_title") %></h2>
+      <p class="mt-1 text-sm text-muted"><%= t(".address_hint") %></p>
+      <%= render "admin/stores/address_fields", form: form %>
+    </section>
+  <% when "catalog" %>
+    <section class="panel p-6">
+      <h2 class="font-display text-xl"><%= t(".catalog_title") %></h2>
+      <p class="mt-1 text-sm text-muted"><%= t(".catalog_hint") %></p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <%= link_to t(".add_product"), new_admin_product_path, class: "btn btn-sm", target: "_blank" %>
+        <%= link_to t(".import_products"), admin_products_path, class: "btn btn-sm", target: "_blank" %>
+      </div>
+    </section>
+  <% when "channels" %>
+    <section class="panel p-6">
+      <h2 class="font-display text-xl"><%= t(".channels_title") %></h2>
+      <p class="mt-1 text-sm text-muted"><%= t(".channels_hint") %></p>
+      <%= render "admin/stores/channel_fields", form: form %>
+    </section>
+  <% end %>
+  <div><%= form.submit @step == "channels" ? t(".finish") : t(".continue"), class: "btn-primary" %></div>
+<% end %>

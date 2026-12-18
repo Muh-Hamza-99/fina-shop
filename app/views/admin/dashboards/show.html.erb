@@ -1,6 +1,12 @@
 <%= turbo_stream_from Current.store, :quote_requests %>
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".welcome") %>
 <% kpis = @kpis %>
+<% unless Current.store.onboarded? %>
+  <%= link_to admin_onboarding_path, class: "mb-4 flex items-center justify-between gap-4 rounded-[20px] border border-lime-strong bg-lime-soft p-5", id: "onboarding_banner" do %>
+    <span><span class="block font-display text-lg font-bold"><%= t(".finish_setup") %></span><span class="text-sm text-muted"><%= t(".finish_setup_hint") %></span></span>
+    <span class="btn-primary"><%= t(".continue_setup") %></span>
+  <% end %>
+<% end %>
 <% store = Current.store %>
 
 <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" id="kpis" aria-label="<%= t(".kpis") %>">

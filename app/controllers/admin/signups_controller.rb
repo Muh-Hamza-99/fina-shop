@@ -15,7 +15,7 @@ class Admin::SignupsController < Admin::BaseController
 
     if @signup.save
       start_new_session_for @signup.user
-      redirect_to admin_root_path, notice: t(".created")
+      redirect_to admin_onboarding_path, notice: t(".created")
     else
       render :new, status: :unprocessable_entity
     end

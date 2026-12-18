@@ -12,7 +12,7 @@ class Admin::SignupsControllerTest < ActionDispatch::IntegrationTest
     assert_difference -> { Store.count } => 1, -> { User.count } => 1 do
       post admin_signup_path, params: signup_params
     end
-    assert_redirected_to admin_root_path
+    assert_redirected_to admin_onboarding_path
 
     follow_redirect!
     assert_select "#current_store", "متجر جدة"

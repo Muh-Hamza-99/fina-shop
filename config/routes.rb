@@ -28,7 +28,8 @@ Rails.application.routes.draw do
       resources :customers, only: :index
       resource :analytics, only: :show
       resource :theme, only: :show
-      resource :store_settings, only: :show
+      resource :store_settings, only: %i[show update]
+      resource :onboarding, only: %i[show update]
       resource :billing, only: :show
       resource :whatsapp_simulator, path: "demo/whatsapp", only: :show do
         post :reply

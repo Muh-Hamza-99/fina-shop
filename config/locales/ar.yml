@@ -126,6 +126,10 @@ ar:
               invalid: يجب أن يحتوي على أحرف إنجليزية صغيرة وأرقام وشرطات فقط (بدون
                 مسافات)
               taken: عنوان المتجر هذا غير متاح. يرجى اختيار عنوان آخر.
+            zatca_enabled:
+              requires_identity: يرجى استكمال بيانات العنوان الوطني أعلاه (المنطقة،
+                المدينة، الشارع، الحي، رقم المبنى، الرمز البريدي) والرقم الضريبي قبل
+                التفعيل.
         user:
           attributes:
             email_address:
@@ -286,11 +290,14 @@ ar:
         ago: منذ %{time}
         all_caught_up: لا يوجد ما يحتاج انتباهك الآن.
         compliance: حالة الإعداد
+        continue_setup: متابعة الإعداد
         conversion_rate: نسبة التحويل
         demo_mode: وضع تجريبي
         expires_in: ينتهي خلال %{time}
         expiring: عروض تنتهي خلال 48 ساعة
         fina_pay: فينا باي
+        finish_setup: أكمل إعداد متجرك
+        finish_setup_hint: أضف بيانات نشاطك السعودية ومنتجاتك ورقم واتساب.
         inactive: غير مفعّل
         kpis: الأرقام الرئيسية
         monthly_views: مشاهدات الشهر
@@ -376,6 +383,29 @@ ar:
       store_settings: إعدادات المتجر
       theme: تخصيص المظهر
       whatsapp_simulator: محاكي واتساب
+    onboardings:
+      show:
+        add_product: إضافة منتج
+        address_hint: مطلوب قبل تفعيل الفوترة الإلكترونية.
+        address_title: العنوان الوطني
+        business_hint: تُستخدم في عروض الأسعار والفواتير الضريبية.
+        business_title: نشاطك التجاري
+        catalog_hint: أضف المنتجات واحداً تلو الآخر أو استورد ملف إكسل. يمكنك أيضاً
+          القيام بذلك لاحقاً.
+        catalog_title: أضف منتجاتك
+        channels_hint: تصل إشعارات عروض الأسعار للعملاء عبر واتساب، وتظهر بيانات التواصل
+          في متجرك.
+        channels_title: كيف يتواصل معك العملاء
+        continue: متابعة
+        finish: إنهاء الإعداد
+        import_products: استيراد المنتجات
+        step_business: النشاط والهوية السعودية
+        step_catalog: الكتالوج
+        step_channels: قنوات التواصل
+        subtitle: ثلاث خطوات قصيرة لتجهيز متجر الجملة لعملائك.
+        title: إعداد متجرك
+      update:
+        completed: متجرك جاهز. شارك رابط متجرك مع عملائك!
     passwords:
       create:
         reset_link_sent: إذا كان البريد الإلكتروني مسجلاً، ستتلقى رابط إعادة تعيين
@@ -596,8 +626,18 @@ ar:
         title: إنشاء حساب جديد
     store_settings:
       show:
+        activate_e_invoicing: تفعيل الفوترة الإلكترونية
+        contact_info: معلومات التواصل
+        e_invoicing: الفوترة الإلكترونية
+        e_invoicing_hint: فعّل نظام الفوترة الإلكترونية المتوافق مع هيئة الزكاة والضريبة
+          والجمارك
+        national_address: العنوان الوطني
+        save: حفظ التغييرات
+        store_info: معلومات المتجر
         subtitle: إدارة معلومات وإعدادات متجرك
         title: إعدادات المتجر
+      update:
+        saved: تم حفظ معلومات المتجر بنجاح
     themes:
       show:
         subtitle: خصّص شكل متجرك بما يناسب هويتك

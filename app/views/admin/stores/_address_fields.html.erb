@@ -1,0 +1,8 @@
+<%# locals: (form:) -%>
+<div class="grid gap-x-4 sm:grid-cols-3">
+  <% Store::NATIONAL_ADDRESS_FIELDS.each do |field| %>
+    <%= render "admin/shared/field", form: form, field: field, label: Store.human_attribute_name(field) do %>
+      <%= form.text_field field, dir: (field.in?(%i[building_number postal_code]) ? "ltr" : nil), class: "form-input" %>
+    <% end %>
+  <% end %>
+</div>

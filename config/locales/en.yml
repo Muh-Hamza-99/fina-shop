@@ -127,6 +127,10 @@ en:
               invalid: Must contain only lowercase English letters, numbers, and hyphens
                 (no spaces)
               taken: This store URL is not available. Please choose another.
+            zatca_enabled:
+              requires_identity: Please complete the national address data above (region,
+                city, street, district, building number, postal code) and the tax
+                number before activation.
         user:
           attributes:
             email_address:
@@ -263,11 +267,14 @@ en:
         ago: "%{time} ago"
         all_caught_up: You're all caught up.
         compliance: Setup status
+        continue_setup: Continue setup
         conversion_rate: Conversion Rate
         demo_mode: Demo mode
         expires_in: expires in %{time}
         expiring: Quotes expiring within 48 hours
         fina_pay: Fina Pay
+        finish_setup: Finish setting up your store
+        finish_setup_hint: Add your KSA business details, products and WhatsApp number.
         inactive: Inactive
         kpis: Key figures
         monthly_views: Monthly Views
@@ -340,6 +347,29 @@ en:
       store_settings: Store Settings
       theme: Customize Theme
       whatsapp_simulator: WhatsApp simulator
+    onboardings:
+      show:
+        add_product: Add a product
+        address_hint: Required before activating e-invoicing.
+        address_title: National address
+        business_hint: Used on quotations and ZATCA tax invoices.
+        business_title: Your business
+        catalog_hint: Add products one by one or import a spreadsheet. You can also
+          do this later.
+        catalog_title: Add your products
+        channels_hint: Quote notifications go to buyers on WhatsApp; your contact
+          details appear on your storefront.
+        channels_title: How buyers reach you
+        continue: Continue
+        finish: Finish setup
+        import_products: Import products
+        step_business: Business & KSA identity
+        step_catalog: Catalog
+        step_channels: Channels
+        subtitle: Three short steps to get your wholesale store ready for buyers.
+        title: Set up your store
+      update:
+        completed: Your store is ready. Share your storefront link with buyers!
     passwords:
       create:
         reset_link_sent: If the email is registered, you'll receive a password reset
@@ -555,8 +585,18 @@ en:
         title: Create New Account
     store_settings:
       show:
+        activate_e_invoicing: Activate E-Invoicing
+        contact_info: Contact Information
+        e_invoicing: E-Invoicing
+        e_invoicing_hint: Activate e-invoicing compliant with the Zakat, Tax and Customs
+          Authority
+        national_address: National Address
+        save: Save Changes
+        store_info: Store Information
         subtitle: Manage your store information and settings
         title: Store Settings
+      update:
+        saved: Store information saved successfully
     themes:
       show:
         subtitle: Customize your store's look and feel

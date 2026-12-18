@@ -1,1 +1,32 @@
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+
+<%= form_with model: @store, url: admin_store_settings_path, method: :patch, class: "grid max-w-4xl gap-4" do |form| %>
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".store_info") %></h2>
+    <%= render "admin/stores/business_fields", form: form %>
+  </section>
+
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".national_address") %></h2>
+    <%= render "admin/stores/address_fields", form: form %>
+  </section>
+
+  <section class="panel p-6">
+    <h2 class="font-display text-xl"><%= t(".contact_info") %></h2>
+    <%= render "admin/stores/channel_fields", form: form %>
+  </section>
+
+  <section class="panel p-6" id="zatca_settings">
+    <h2 class="font-display text-xl"><%= t(".e_invoicing") %></h2>
+    <p class="mt-1 text-sm text-muted"><%= t(".e_invoicing_hint") %></p>
+    <label class="mt-4 flex items-center gap-3">
+      <%= form.check_box :zatca_enabled %>
+      <span class="font-medium"><%= t(".activate_e_invoicing") %></span>
+    </label>
+    <% @store.errors.messages_for(:zatca_enabled).each do |message| %>
+      <p class="mt-2 text-sm text-red-600" id="zatca_enabled_error"><%= message %></p>
+    <% end %>
+  </section>
+
+  <div><%= form.submit t(".save"), class: "btn-primary" %></div>
+<% end %>
