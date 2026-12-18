@@ -284,6 +284,7 @@ ar:
       quote_requests: طلبات الأسعار
       store_settings: إعدادات المتجر
       theme: تخصيص المظهر
+      whatsapp_simulator: محاكي واتساب
     passwords:
       create:
         reset_link_sent: إذا كان البريد الإلكتروني مسجلاً، ستتلقى رابط إعادة تعيين
@@ -509,6 +510,16 @@ ar:
       show:
         subtitle: خصّص شكل متجرك بما يناسب هويتك
         title: تخصيص المظهر
+    whatsapp_simulators:
+      show:
+        conversations: المحادثات
+        empty_description: أرسل عرض سعر وستظهر رسالة واتساب الخاصة بالمشتري هنا.
+        empty_title: لا توجد رسائل واتساب بعد
+        reply_placeholder: رد كمشتري…
+        send: إرسال
+        subtitle: شاهد ما يصل للمشترين ورد بالنيابة عنهم، بنفس مسار واتساب الحقيقي.
+        title: محاكي واتساب
+        viewing_as: تعرض كـ %{name}
   app_name: FinaShop
   currency:
     sar: "⃁"
@@ -865,3 +876,11 @@ ar:
         zero: 'الحد الأدنى للطلب: %{count} وحدة'
       no_products: لا توجد منتجات هنا بعد.
       price_on_request: السعر عند الطلب
+  whatsapp:
+    replies:
+      accept: شكراً لك! تم قبول عرض السعر %{reference}. سنرسل تفاصيل الدفع قريباً.
+      reject: تم رفض عرض السعر %{reference}. شكراً لإبلاغنا.
+      request_revision: استلمنا طلب التعديل على %{reference}. سيرسل المتجر عرض سعر
+        محدثاً.
+      unavailable: لم يعد بالإمكان تعديل عرض السعر هذا.
+    via_whatsapp: طُلب عبر واتساب

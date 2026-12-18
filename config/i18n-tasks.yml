@@ -16,3 +16,4 @@ ignore_unused:
   - "quote_requests.statuses.*"
   - "quote_requests.events.*"
   - "quote_requests.actors.*"
+  - "whatsapp.replies.*"

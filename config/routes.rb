@@ -30,6 +30,9 @@ Rails.application.routes.draw do
       resource :theme, only: :show
       resource :store_settings, only: :show
       resource :billing, only: :show
+      resource :whatsapp_simulator, path: "demo/whatsapp", only: :show do
+        post :reply
+      end
 
       get "signup", to: "signups#new"
       post "signup", to: "signups#create"

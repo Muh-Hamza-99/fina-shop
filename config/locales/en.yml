@@ -268,6 +268,7 @@ en:
       quote_requests: Quote Requests
       store_settings: Store Settings
       theme: Customize Theme
+      whatsapp_simulator: WhatsApp simulator
     passwords:
       create:
         reset_link_sent: If the email is registered, you'll receive a password reset
@@ -488,6 +489,18 @@ en:
       show:
         subtitle: Customize your store's look and feel
         title: Customize Theme
+    whatsapp_simulators:
+      show:
+        conversations: Conversations
+        empty_description: Send a quotation and the buyer's WhatsApp message will
+          appear here.
+        empty_title: No WhatsApp messages yet
+        reply_placeholder: Reply as the buyer…
+        send: Send
+        subtitle: See what buyers receive and reply as them, through the same path
+          as real WhatsApp.
+        title: WhatsApp simulator
+        viewing_as: Viewing as %{name}
   app_name: FinaShop
   currency:
     sar: "⃁"
@@ -838,3 +851,12 @@ en:
         other: 'Min. order: %{count} units'
       no_products: No products here yet.
       price_on_request: Price on request
+  whatsapp:
+    replies:
+      accept: Thank you! Quotation %{reference} is accepted. We'll send payment details
+        shortly.
+      reject: Quotation %{reference} was declined. Thanks for letting us know.
+      request_revision: We received your change request for %{reference}. The store
+        will send an updated quotation.
+      unavailable: This quotation can't be changed anymore.
+    via_whatsapp: Requested via WhatsApp
