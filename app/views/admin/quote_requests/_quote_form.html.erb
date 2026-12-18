@@ -1,0 +1,83 @@
+<%# locals: (quote_request:, result:, submitted:) -%>
+<% errors = result&.errors || {} %>
+<%= form_with url: admin_quote_request_quote_path(quote_request), scope: :quote, class: "grid gap-4", id: "quote_form" do |form| %>
+  <section class="panel overflow-x-auto p-0">
+    <h2 class="px-6 pt-5 font-display text-xl"><%= t("admin.quote_requests.show.requested_products", count: quote_request.items.size) %></h2>
+    <table class="mt-3 w-full text-sm">
+      <thead class="border-b border-line text-muted">
+        <tr>
+          <th class="px-6 py-2 text-start font-medium"><%= t("admin.quote_requests.show.product") %></th>
+          <th class="px-3 py-2 text-start font-medium"><%= t("admin.quote_requests.show.requested") %></th>
+          <th class="w-28 px-3 py-2 text-start font-medium"><%= t("admin.quote_requests.show.quantity") %></th>
+          <th class="w-40 px-3 py-2 text-start font-medium"><%= t("admin.quote_requests.show.unit_price") %></th>
+          <th class="px-6 py-2 text-end font-medium"><%= t("admin.quote_requests.show.line_total") %></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        <% quote_request.items.each_with_index do |item, index| %>
+          <% values = submitted.dig(:items, item.id.to_s) || {} %>
+          <% priced = result&.pricing&.lines&.[](index) %>
+          <% default_price = item.quoted_unit_price_halalas || item.requested_unit_price_halalas || item.product&.unit_price_halalas_for(item.requested_qty) %>
+          <tr id="<%= dom_id(item) %>">
+            <td class="px-6 py-3">
+              <p class="font-medium"><%= item.name %></p>
+              <p class="text-xs text-muted"><bdi dir="ltr"><%= item.sku_snapshot %></bdi></p>
+            </td>
+            <td class="px-3 py-3 text-muted">
+              <%= number_with_delimiter(item.requested_qty) %> ×
+              <%= item.requested_unit_price_halalas ? sar(item.requested_unit_price_halalas) : t("storefront.shared.price_on_request") %>
+            </td>
+            <td class="px-3 py-3">
+              <%= number_field_tag "quote[items][#{item.id}][quantity]", values[:quantity] || item.quoted_qty || item.requested_qty, min: 1, step: 1,
+                    dir: "ltr", class: "form-input mt-0 py-2", aria: { label: t("admin.quote_requests.show.quantity_for", product: item.name) } %>
+              <% if (error = errors[:"item_#{item.id}_quantity"]) %><p class="mt-1 text-xs text-red-600"><%= quote_error_message(error) %></p><% end %>
+            </td>
+            <td class="px-3 py-3">
+              <%= text_field_tag "quote[items][#{item.id}][unit_price]", values[:unit_price] || (default_price && format("%.2f", default_price / 100r)),
+                    inputmode: "decimal", dir: "ltr", placeholder: "0.00", class: "form-input mt-0 py-2", aria: { label: t("admin.quote_requests.show.unit_price_for", product: item.name) } %>
+              <% if (error = errors[:"item_#{item.id}_unit_price"]) %><p class="mt-1 text-xs text-red-600"><%= quote_error_message(error) %></p><% end %>
+            </td>
+            <td class="px-6 py-3 text-end font-semibold"><%= sar(priced.line_total_halalas) if priced&.line_total_halalas %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel p-6">
+    <div class="grid gap-x-4 sm:grid-cols-3">
+      <% [ [ :shipping, t("admin.quote_requests.show.shipping") ], [ :discount, t("admin.quote_requests.show.discount") ] ].each do |field, label| %>
+        <div class="my-3">
+          <%= label_tag "quote_#{field}", label, class: "text-sm" %>
+          <%= text_field_tag "quote[#{field}]", submitted[field], id: "quote_#{field}", inputmode: "decimal", dir: "ltr", placeholder: "0.00", class: "form-input" %>
+          <% if (error = errors[field]) %><p class="mt-1 text-xs text-red-600"><%= quote_error_message(error) %></p><% end %>
+        </div>
+      <% end %>
+      <div class="my-3">
+        <%= label_tag "quote_valid_until", t("admin.quote_requests.show.valid_until"), class: "text-sm" %>
+        <%= date_field_tag "quote[valid_until]", submitted[:valid_until] || 7.days.from_now.to_date, id: "quote_valid_until", min: Date.tomorrow, class: "form-input" %>
+        <% if (error = errors[:valid_until]) %><p class="mt-1 text-xs text-red-600"><%= quote_error_message(error) %></p><% end %>
+      </div>
+    </div>
+    <div class="my-3">
+      <%= label_tag "quote_message", t("admin.quote_requests.show.message"), class: "text-sm" %>
+      <%= text_area_tag "quote[message]", submitted[:message], id: "quote_message", rows: 3, placeholder: t("admin.quote_requests.show.message_placeholder"), class: "form-input" %>
+    </div>
+
+    <% if (pricing = result&.pricing) %>
+      <dl class="mt-4 grid gap-1.5 rounded-xl bg-mist p-4 text-sm" id="quote_totals">
+        <div class="flex justify-between"><dt class="text-muted"><%= t("admin.quote_requests.show.subtotal") %></dt><dd><%= sar(pricing.subtotal_halalas) %></dd></div>
+        <div class="flex justify-between"><dt class="text-muted"><%= t("admin.quote_requests.show.discount_label") %></dt><dd>−<%= sar(pricing.discount_halalas) %></dd></div>
+        <div class="flex justify-between"><dt class="text-muted"><%= t("admin.quote_requests.show.shipping_label") %></dt><dd><%= sar(pricing.shipping_halalas) %></dd></div>
+        <div class="flex justify-between"><dt class="text-muted"><%= t("admin.quote_requests.show.vat") %></dt><dd><%= sar(pricing.vat_halalas) %></dd></div>
+        <div class="flex justify-between border-t border-line pt-1.5 font-display text-lg font-bold"><dt><%= t("admin.quote_requests.show.total") %></dt><dd id="quote_total"><%= sar(pricing.total_halalas) %></dd></div>
+      </dl>
+    <% end %>
+
+    <% if (error = errors[:base]) %><p class="mt-3 text-sm text-red-600"><%= quote_error_message(error) %></p><% end %>
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <%= form.button t("admin.quote_requests.show.preview"), name: "preview", value: "1", class: "btn btn-sm" %>
+      <%= form.button t("admin.quote_requests.show.send"), class: "btn-primary" %>
+    </div>
+  </section>
+<% end %>

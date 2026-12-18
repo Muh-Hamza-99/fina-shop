@@ -14,3 +14,5 @@ ignore_unused:
   # Looked up dynamically by status.
   - "admin.products.statuses.*"
   - "quote_requests.statuses.*"
+  - "quote_requests.events.*"
+  - "quote_requests.actors.*"

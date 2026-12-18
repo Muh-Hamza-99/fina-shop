@@ -13,6 +13,8 @@
           <th class="px-5 py-3 text-start font-medium"><%= t(".customer") %></th>
           <th class="px-5 py-3 text-start font-medium"><%= t(".contact") %></th>
           <th class="px-5 py-3 text-start font-medium"><%= t(".vat_number") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".request_count") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".last_request") %></th>
           <th class="px-5 py-3 text-start font-medium"><%= t(".joined") %></th>
         </tr>
       </thead>
@@ -32,6 +34,9 @@
             </td>
             <td class="px-5 py-3"><a href="tel:<%= customer.phone %>" class="link-subtle"><bdi dir="ltr"><%= customer.phone %></bdi></a></td>
             <td class="px-5 py-3 text-muted"><bdi dir="ltr"><%= customer.vat_number || "—" %></bdi></td>
+            <% stats = @request_stats[customer.id] %>
+            <td class="px-5 py-3"><%= stats ? stats[:count] : 0 %></td>
+            <td class="px-5 py-3 text-muted"><%= stats ? l(stats[:last].to_date, format: :long) : "—" %></td>
             <td class="px-5 py-3 text-muted"><%= l(customer.created_at.to_date, format: :long) %></td>
           </tr>
         <% end %>

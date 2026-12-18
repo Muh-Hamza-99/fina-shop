@@ -214,6 +214,8 @@ en:
         empty_description: Customers will appear here when you receive quote requests
         empty_title: No Customers
         joined: Customer since
+        last_request: Last Request
+        request_count: Request Count
         search: Search
         search_placeholder: Search by name, phone or company...
         subtitle: Customers will appear here when you receive quote requests
@@ -385,8 +387,67 @@ en:
         updated: Product updated successfully
     quote_requests:
       index:
+        customer: Customer
+        date: Date
+        empty_description: Requests will appear here when customers send quote requests
+        empty_title: No Requests
+        filter_all: All
+        filter_awaiting_buyer: Awaiting buyer
+        filter_closed: Closed
+        filter_needs_reply: Needs reply
+        filters: Filter requests
+        products: Products
+        request_number: Request Number
+        search: Search
+        search_placeholder: Search by name, phone or request number...
+        status: Status
         subtitle: Manage and track customer quote requests.
         title: Quote Requests
+        total: Total
+      show:
+        back: Back to list
+        city: City
+        customer_info: Customer Info
+        customer_notes: Customer Notes
+        discount: Discount (SAR) - Optional
+        discount_label: Discount
+        line_total: Total
+        message: Message to Customer (Optional)
+        message_placeholder: Any notes or details to send with the quote...
+        phone: Phone
+        preview: Preview totals
+        product: Product
+        quantity: Quantity
+        quantity_for: Quantity for %{product}
+        quoted_products: Quoted Products
+        requested: Requested
+        requested_products:
+          one: Requested Products (%{count})
+          other: Requested Products (%{count})
+        send: Send Quote
+        shipping: Shipping Cost (SAR) - Optional
+        shipping_label: Shipping
+        subtotal: Subtotal
+        timeline: Timeline
+        total: Total
+        unit_price: Unit Price (SAR)
+        unit_price_for: Unit price for %{product}
+        valid_until: Quote Validity - Optional
+        valid_until_date: Valid until %{date}
+        vat: VAT
+        vat_number: Tax Number (VAT)
+        whatsapp: WhatsApp
+    quotes:
+      create:
+        fix_errors: Please fix the highlighted fields before sending.
+        sent: Quote sent successfully
+      errors:
+        invalid_amount: Enter an amount like 1250 or 1,250.50
+        invalid_date: Enter a valid date
+        invalid_quantity: Enter a quantity of 1 or more
+        must_be_future: Quote validity date must be in the future
+        not_editable: This request can't be quoted in its current status
+        price_required: Please price all products before submitting
     sessions:
       create:
         invalid_credentials: Invalid credentials.
@@ -555,6 +616,20 @@ en:
       link: Reset Password
       subject: Reset your FinaShop password
   quote_requests:
+    actors:
+      buyer: Customer
+      merchant: Store
+      system: System
+      whatsapp: WhatsApp
+    events:
+      accept: Quote accepted
+      convert: Order created
+      expire: Quote expired
+      quote: Quotation sent
+      reject: Quote rejected
+      request_revision: Revision requested
+      submitted: Request submitted
+      view: Viewed by the store
     statuses:
       accepted: Accepted
       converted_to_order: Completed

@@ -1,0 +1,95 @@
+<% content_for :title, @quote_request.reference_code %>
+<% editable = @quote_request.status.in?(Quotes::SendQuoteService::EDITABLE_STATUSES) %>
+<% submitted = params[:quote] || {} %>
+<% customer = @quote_request.customer %>
+
+<%= link_to admin_quote_requests_path, class: "text-sm text-muted hover:text-ink" do %><span class="flip-rtl">‹</span> <%= t(".back") %><% end %>
+
+<div class="mb-6 mt-2 flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <h1 class="text-3xl"><bdi dir="ltr"><%= @quote_request.reference_code %></bdi></h1>
+    <p class="mt-1 text-muted"><%= l(@quote_request.created_at, format: :long) %></p>
+  </div>
+  <%= quote_status_badge(@quote_request) %>
+</div>
+
+<div class="grid gap-4 xl:grid-cols-[1fr_22rem]">
+  <div class="grid gap-4">
+    <% if editable %>
+      <%= render "admin/quote_requests/quote_form", quote_request: @quote_request, result: @result, submitted: submitted %>
+    <% else %>
+      <section class="panel overflow-x-auto p-0">
+        <h2 class="px-6 pt-5 font-display text-xl"><%= t(".quoted_products") %></h2>
+        <table class="mt-3 w-full text-sm" id="quoted_items">
+          <thead class="border-b border-line text-muted">
+            <tr>
+              <th class="px-6 py-2 text-start font-medium"><%= t(".product") %></th>
+              <th class="px-3 py-2 text-start font-medium"><%= t(".quantity") %></th>
+              <th class="px-3 py-2 text-start font-medium"><%= t(".unit_price") %></th>
+              <th class="px-6 py-2 text-end font-medium"><%= t(".line_total") %></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            <% @quote_request.items.each do |item| %>
+              <tr>
+                <td class="px-6 py-3"><p class="font-medium"><%= item.name %></p><p class="text-xs text-muted"><bdi dir="ltr"><%= item.sku_snapshot %></bdi></p></td>
+                <td class="px-3 py-3"><%= number_with_delimiter(item.quoted_qty || item.requested_qty) %></td>
+                <td class="px-3 py-3"><%= item.quoted_unit_price_halalas ? sar(item.quoted_unit_price_halalas) : "—" %></td>
+                <td class="px-6 py-3 text-end font-semibold"><%= item.line_total_halalas ? sar(item.line_total_halalas) : "—" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <dl class="mx-6 my-5 grid gap-1.5 text-sm">
+          <div class="flex justify-between"><dt class="text-muted"><%= t(".subtotal") %></dt><dd><%= sar(@quote_request.subtotal_halalas) %></dd></div>
+          <div class="flex justify-between"><dt class="text-muted"><%= t(".discount_label") %></dt><dd>−<%= sar(@quote_request.discount_halalas) %></dd></div>
+          <div class="flex justify-between"><dt class="text-muted"><%= t(".shipping_label") %></dt><dd><%= sar(@quote_request.shipping_halalas) %></dd></div>
+          <div class="flex justify-between"><dt class="text-muted"><%= t(".vat") %></dt><dd><%= sar(@quote_request.vat_halalas) %></dd></div>
+          <div class="flex justify-between border-t border-line pt-1.5 font-display text-lg font-bold"><dt><%= t(".total") %></dt><dd><%= sar(@quote_request.total_halalas) %></dd></div>
+        </dl>
+        <% if @quote_request.expires_at %>
+          <p class="px-6 pb-5 text-sm text-muted"><%= t(".valid_until_date", date: l(@quote_request.expires_at.to_date, format: :long)) %></p>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+
+  <aside class="grid h-fit gap-4">
+    <section class="panel p-5">
+      <h2 class="font-display text-lg"><%= t(".customer_info") %></h2>
+      <div class="mt-3 flex items-center gap-3">
+        <div class="avatar size-10 rounded-xl text-sm" aria-hidden="true"><%= customer.display_name.first %></div>
+        <div class="min-w-0">
+          <p class="truncate font-medium"><%= customer.display_name %></p>
+          <% if customer.company_name.present? && customer.company_name != customer.display_name %><p class="truncate text-xs text-muted"><%= customer.company_name %></p><% end %>
+        </div>
+      </div>
+      <dl class="mt-3 grid gap-1.5 text-sm">
+        <div class="flex justify-between gap-3"><dt class="text-muted"><%= t(".phone") %></dt><dd><a href="tel:<%= customer.phone %>" class="link-subtle"><bdi dir="ltr"><%= customer.phone %></bdi></a></dd></div>
+        <% if customer.vat_number %><div class="flex justify-between gap-3"><dt class="text-muted"><%= t(".vat_number") %></dt><dd><bdi dir="ltr"><%= customer.vat_number %></bdi></dd></div><% end %>
+        <% if customer.city.present? %><div class="flex justify-between gap-3"><dt class="text-muted"><%= t(".city") %></dt><dd><%= customer.city %></dd></div><% end %>
+      </dl>
+      <%= link_to t(".whatsapp"), "https://wa.me/#{customer.phone.delete("+")}", rel: "noopener", target: "_blank", class: "btn btn-sm mt-4 w-full" %>
+    </section>
+
+    <% if @quote_request.buyer_notes.present? %>
+      <section class="panel p-5">
+        <h2 class="font-display text-lg"><%= t(".customer_notes") %></h2>
+        <p class="mt-2 whitespace-pre-line text-sm text-muted"><%= @quote_request.buyer_notes %></p>
+      </section>
+    <% end %>
+
+    <section class="panel p-5">
+      <h2 class="font-display text-lg"><%= t(".timeline") %></h2>
+      <ol class="mt-3 grid gap-3 text-sm" id="quote_timeline">
+        <% @quote_request.events.each do |event| %>
+          <li class="border-s-2 border-lime-strong ps-3">
+            <p class="font-medium"><%= quote_event_label(event) %></p>
+            <p class="text-xs text-muted"><bdi><%= event.user&.name || t("quote_requests.actors.#{event.actor_type}") %></bdi> · <bdi><%= l(event.created_at, format: :short) %></bdi></p>
+            <% if event.note.present? %><p class="mt-1 whitespace-pre-line text-muted"><%= event.note %></p><% end %>
+          </li>
+        <% end %>
+      </ol>
+    </section>
+  </aside>
+</div>

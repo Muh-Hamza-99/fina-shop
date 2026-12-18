@@ -1,1 +1,56 @@
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+
+<nav class="mb-4 flex flex-wrap gap-2 text-sm" aria-label="<%= t(".filters") %>">
+  <% { "all" => t(".filter_all"), "needs_reply" => t(".filter_needs_reply"), "awaiting_buyer" => t(".filter_awaiting_buyer"), "closed" => t(".filter_closed") }.each do |filter, label| %>
+    <% statuses = Admin::QuoteRequestsController::FILTERS[filter] %>
+    <% count = statuses ? @counts.values_at(*statuses).compact.sum : @counts.values.sum %>
+    <%= link_to admin_quote_requests_path(filter: filter, q: params[:q]),
+          class: [ "rounded-full px-4 py-2 font-medium", @filter == filter ? "bg-ink text-white" : "bg-white text-ink hover:bg-mist" ],
+          aria: { current: (@filter == filter ? "page" : nil) } do %>
+      <%= label %> <span class="ms-1 opacity-60"><%= count %></span>
+    <% end %>
+  <% end %>
+</nav>
+
+<%= form_with url: admin_quote_requests_path, method: :get, class: "mb-4 flex flex-wrap items-center gap-3" do |form| %>
+  <%= form.hidden_field :filter, value: @filter %>
+  <%= form.search_field :q, value: params[:q], placeholder: t(".search_placeholder"), class: "form-input mt-0 max-w-md" %>
+  <%= form.submit t(".search"), name: nil, class: "btn btn-sm" %>
+<% end %>
+
+<% if @quote_requests.any? %>
+  <div class="overflow-x-auto rounded-[20px] bg-white">
+    <table class="w-full text-sm" id="quote_requests">
+      <thead class="border-b border-line text-muted">
+        <tr>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".request_number") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".customer") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".products") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".total") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".status") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".date") %></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        <% @quote_requests.each do |quote_request| %>
+          <tr id="<%= dom_id(quote_request) %>" class="hover:bg-mist/50">
+            <td class="px-5 py-3"><%= link_to admin_quote_request_path(quote_request), class: "font-medium link-subtle" do %><bdi dir="ltr"><%= quote_request.reference_code %></bdi><% end %></td>
+            <td class="px-5 py-3">
+              <p class="font-medium"><%= quote_request.customer.display_name %></p>
+              <p class="text-xs text-muted"><bdi dir="ltr"><%= quote_request.customer.phone %></bdi></p>
+            </td>
+            <td class="px-5 py-3 text-muted"><%= quote_request.items.size %></td>
+            <td class="px-5 py-3"><%= quote_request.total_halalas.positive? ? sar(quote_request.total_halalas) : tag.span("—", class: "text-muted") %></td>
+            <td class="px-5 py-3"><%= quote_status_badge(quote_request) %></td>
+            <td class="px-5 py-3 text-muted"><%= l(quote_request.created_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="panel p-10 text-center">
+    <p class="font-display text-lg font-bold"><%= t(".empty_title") %></p>
+    <p class="mt-1 text-muted"><%= t(".empty_description") %></p>
+  </div>
+<% end %>

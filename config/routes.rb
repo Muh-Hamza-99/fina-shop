@@ -22,7 +22,9 @@ Rails.application.routes.draw do
       end
       resources :categories, except: :show
       resource :inventory, only: %i[show update]
-      resources :quote_requests, only: :index
+      resources :quote_requests, only: %i[index show] do
+        resource :quote, only: :create
+      end
       resources :customers, only: :index
       resource :analytics, only: :show
       resource :theme, only: :show

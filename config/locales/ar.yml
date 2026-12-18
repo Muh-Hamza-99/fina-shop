@@ -225,6 +225,8 @@ ar:
         empty_description: بيظهر العملاء هنا عند استلام طلبات التسعير
         empty_title: ما فيه عملاء حتى الآن
         joined: عميل منذ
+        last_request: آخر طلب
+        request_count: عدد الطلبات
         search: بحث
         search_placeholder: ابحث بالاسم أو رقم الجوال أو اسم الشركة
         subtitle: بيظهر العملاء هنا عند استلام طلبات التسعير
@@ -402,8 +404,71 @@ ar:
         updated: تم تحديث المنتج بنجاح
     quote_requests:
       index:
+        customer: العميل
+        date: التاريخ
+        empty_description: بتظهر الطلبات هنا أول ما يرسل العملاء طلبات تسعير
+        empty_title: ما فيه طلبات حتى الآن
+        filter_all: الكل
+        filter_awaiting_buyer: بانتظار العميل
+        filter_closed: مغلقة
+        filter_needs_reply: بانتظار الرد
+        filters: تصفية الطلبات
+        products: المنتجات
+        request_number: رقم الطلب
+        search: بحث
+        search_placeholder: ابحث بالاسم أو رقم الجوال أو رقم الطلب
+        status: الحالة
         subtitle: إدارة طلبات التسعير الواردة من العملاء
         title: طلبات التسعير
+        total: الإجمالي
+      show:
+        back: العودة للقائمة
+        city: المدينة
+        customer_info: معلومات العميل
+        customer_notes: ملاحظات العميل
+        discount: الخصم (ر.س) - اختياري
+        discount_label: الخصم
+        line_total: الإجمالي
+        message: رسالة للعميل (اختياري)
+        message_placeholder: أي ملاحظات أو تفاصيل تريد إرسالها للعميل مع عرض السعر...
+        phone: الجوال
+        preview: معاينة الإجمالي
+        product: المنتج
+        quantity: الكمية
+        quantity_for: الكمية لـ %{product}
+        quoted_products: المنتجات المسعّرة
+        requested: المطلوب
+        requested_products:
+          few: المنتجات المطلوبة (%{count})
+          many: المنتجات المطلوبة (%{count})
+          one: المنتجات المطلوبة (%{count})
+          other: المنتجات المطلوبة (%{count})
+          two: المنتجات المطلوبة (%{count})
+          zero: المنتجات المطلوبة (%{count})
+        send: إرسال عرض السعر
+        shipping: تكلفة الشحن (ر.س) - اختياري
+        shipping_label: تكلفة الشحن
+        subtotal: المجموع الفرعي
+        timeline: المخطط الزمني
+        total: الإجمالي
+        unit_price: سعر الوحدة (ر.س)
+        unit_price_for: سعر الوحدة لـ %{product}
+        valid_until: صلاحية العرض - اختياري
+        valid_until_date: صالح حتى %{date}
+        vat: ضريبة القيمة المضافة
+        vat_number: الرقم الضريبي (VAT)
+        whatsapp: واتساب
+    quotes:
+      create:
+        fix_errors: يرجى تصحيح الحقول المحددة قبل الإرسال.
+        sent: تم إرسال عرض السعر بنجاح
+      errors:
+        invalid_amount: أدخل مبلغاً مثل 1250 أو 1,250.50
+        invalid_date: أدخل تاريخاً صحيحاً
+        invalid_quantity: أدخل كمية 1 أو أكثر
+        must_be_future: يجب أن يكون تاريخ صلاحية العرض في المستقبل
+        not_editable: لا يمكن تسعير هذا الطلب في حالته الحالية
+        price_required: يرجى تسعير جميع المنتجات قبل الإرسال
     sessions:
       create:
         invalid_credentials: بيانات الاعتماد غير صحيحة.
@@ -569,6 +634,20 @@ ar:
       link: إعادة تعيين كلمة المرور
       subject: إعادة تعيين كلمة مرور FinaShop
   quote_requests:
+    actors:
+      buyer: العميل
+      merchant: المتجر
+      system: النظام
+      whatsapp: واتساب
+    events:
+      accept: تم قبول العرض
+      convert: تم إنشاء الطلب
+      expire: انتهت صلاحية العرض
+      quote: تم إرسال عرض السعر
+      reject: تم رفض العرض
+      request_revision: طُلب تعديل العرض
+      submitted: تم إرسال الطلب
+      view: شاهده المتجر
     statuses:
       accepted: مقبول
       converted_to_order: مكتمل
