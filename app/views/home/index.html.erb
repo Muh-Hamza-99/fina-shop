@@ -2,6 +2,7 @@
 <% signup_url = admin_signup_url(host: Hosts.admin_host) %>
 <% arrow = tag.span("→", class: "flip-rtl", aria: { hidden: true }) %>
 <% orders = landing_preview_orders %>
+<% demo_token = Demo.sign_in_token %>
 
 <div class="landing">
   <div class="wrap">
@@ -29,6 +30,13 @@
         <a class="btn" href="#sell"><%= t(".hero.how_it_works") %> <%= arrow %></a>
         <%= link_to t(".nav.get_started"), signup_url, class: "btn btn-lime" %>
       </div>
+      <% if demo_token %>
+        <p class="mt-6 text-sm" id="demo_links">
+          <%= link_to t(".demo.open_admin"), admin_demo_sign_in_url(host: Hosts.admin_host, token: demo_token), class: "link font-medium" %>
+          <span class="mx-2 text-muted">·</span>
+          <%= link_to t(".demo.open_store"), storefront_root_url(host: Hosts.store_host(Demo.store)), class: "link font-medium" %>
+        </p>
+      <% end %>
 
       <div class="app" aria-label="<%= t(".preview.label") %>">
         <div class="side">

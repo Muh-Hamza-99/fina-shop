@@ -34,6 +34,7 @@ Rails.application.routes.draw do
         post :reply
       end
 
+      get "demo/sign_in", to: "demo_sessions#show", as: :demo_sign_in
       get "signup", to: "signups#new"
       post "signup", to: "signups#create"
       resource :session, only: %i[new create destroy]

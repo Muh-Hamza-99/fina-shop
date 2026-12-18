@@ -1,9 +1,9 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# Demo data for pitches and local development: the "elshohail" wholesale store with products,
+# buyers and quotes in every state. Idempotent: running it again changes nothing.
 #
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+#   bin/rails db:seed
+#   → admin:      http://app.lvh.me:3000 (demo@fina.shop / demo-password), or "Open demo store" on the landing page
+#   → storefront: http://elshohail.lvh.me:3000
+require_relative "seeds/demo"
+
+Seeds::Demo.run

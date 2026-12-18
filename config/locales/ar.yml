@@ -238,6 +238,10 @@ ar:
         trial_days_left: "%{days} أيام متبقية في التجربة"
         welcome: حيّاك الله في لوحة تحكم متجرك
         your_store: متجرك
+    demo_sessions:
+      show:
+        expired: انتهت صلاحية رابط التجربة. افتحه مرة أخرى من الصفحة الرئيسية.
+        welcome: مرحباً بك في متجر FinaShop التجريبي.
     flash:
       rate_limited: محاولات كثيرة. يرجى المحاولة لاحقاً.
     inventories:
@@ -545,6 +549,9 @@ ar:
         sell_more: بيع أكثر.
         title: جاهز تضاعف عوائدك؟
         whatsapp: واتساب
+      demo:
+        open_admin: افتح المتجر التجريبي
+        open_store: تصفح واجهة المتجر التجريبي
       footer:
         company: الشركة
         contact: تواصل معنا

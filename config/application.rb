@@ -39,5 +39,9 @@ module FinaShop
 
     # How WhatsApp messages are sent (see app/services/whatsapp.rb).
     config.x.whatsapp_channel = "Whatsapp::DemoChannel"
+
+    # Public demo store (see app/lib/demo.rb and db/seeds/demo.rb).
+    config.x.demo_mode = ENV.fetch("DEMO_MODE", "true") != "false"
+    config.x.demo_store_subdomain = ENV.fetch("DEMO_STORE", "elshohail")
   end
 end

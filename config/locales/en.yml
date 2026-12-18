@@ -227,6 +227,10 @@ en:
         trial_days_left: "%{days} days left in trial"
         welcome: Welcome to your store dashboard
         your_store: Your store
+    demo_sessions:
+      show:
+        expired: That demo link expired. Open it again from the home page.
+        welcome: Welcome to the FinaShop demo store.
     flash:
       rate_limited: Too many attempts. Please try again later.
     inventories:
@@ -527,6 +531,9 @@ en:
         sell_more: Sell More.
         title: Ready to maximize your returns?
         whatsapp: WhatsApp
+      demo:
+        open_admin: Open demo store
+        open_store: Browse the demo storefront
       footer:
         company: Company
         contact: Contact us
