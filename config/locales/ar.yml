@@ -936,6 +936,8 @@ ar:
       fulfilled: مكتمل
       paid: مدفوع
       pending_payment: بانتظار الدفع
+  otp:
+    sms: رمز الدخول إلى %{store} هو %{code}. صالح لمدة 5 دقائق.
   passwords_mailer:
     reset:
       body: 'وصلنا طلب لإعادة تعيين كلمة المرور. استخدم الرابط التالي لاختيار كلمة
@@ -1079,6 +1081,7 @@ ar:
         development_code: 'بيئة التطوير: رمزك هو %{code}'
         invalid_phone: أدخل رقم جوال صحيح.
         too_many_requests: طلبات رموز كثيرة. يرجى المحاولة لاحقاً.
+        undeliverable: تعذر إرسال الرمز إلى هذا الرقم الآن. حاول مرة أخرى بعد قليل.
       destroy:
         signed_out: تم تسجيل خروجك.
       new:

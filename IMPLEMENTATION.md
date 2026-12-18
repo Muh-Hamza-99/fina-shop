@@ -90,7 +90,7 @@
 
 ## Milestone 10 — Real Integrations
 46. ✅ **WhatsApp Cloud API.** `Whatsapp::CloudApiClient` (on with `WHATSAPP_CHANNEL=cloud`; stores without a phone number id fall back to the demo channel) sends from the store's number; outside the 24h window it sends the message's approved template fallback (`quote_ready`, `payment_received`). `/webhooks/whatsapp`: GET verify-token handshake, POST checked with `X-Hub-Signature-256`, stored once in `webhook_events` (body digest), `WebhookProcessorJob` routes by `phone_number_id` to `InboundProcessor` (dedupe by `wa_message_id`) and applies delivery statuses. Settings: credentials `whatsapp.{access_token,app_secret,verify_token}` or `WHATSAPP_*` env.
-47. **Real OTP delivery.** WhatsApp auth template + SMS fallback (Unifonic/Twilio adapter). *Test:* WebMock.
+47. ✅ **Real OTP delivery.** `OTP_DELIVERY=live` → `Otp::LiveDeliverer`: WhatsApp authentication template `otp_code` (store's number, else `WHATSAPP_PLATFORM_PHONE_NUMBER_ID`), SMS fallback via Unifonic (`UNIFONIC_APP_SID`/`UNIFONIC_SENDER_ID`); if both fail the buyer sees a retry message. Shared `Whatsapp::GraphApi`.
 48. **Email.** Action Mailer quote summary (PDF attached), order receipt. *Test:* mailer tests.
 49. **mada / Apple Pay / STC Pay via Moyasar adapter.** Checkout + 3DS redirect + server-side verify (`paid`, exact amount, SAR) + webhook. Apple Pay domain association file route. *Test:* WebMock + webhook fixtures.
 50. **Tabby adapter.** Checkout session, webhook authorization, capture on fulfillment, refund/cancel. *Test:* WebMock.

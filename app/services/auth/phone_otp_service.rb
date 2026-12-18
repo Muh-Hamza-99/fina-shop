@@ -24,7 +24,11 @@ module Auth
       code = format("%06d", SecureRandom.random_number(1_000_000))
       store.phone_otps.pending.where(phone: phone).update_all(expires_at: Time.current) # only the newest code works
       store.phone_otps.create!(phone: phone, code_digest: PhoneOtp.digest(code), expires_at: PhoneOtp::LIFETIME.from_now)
-      Otp.deliverer.deliver(store: store, phone: phone, code: code)
+      begin
+        Otp.deliverer.deliver(store: store, phone: phone, code: code)
+      rescue Otp::LiveDeliverer::Undeliverable
+        return failure(phone, :undeliverable)
+      end
 
       Result.new(phone: phone, customer: nil, error: nil, code: code)
     end

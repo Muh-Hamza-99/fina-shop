@@ -893,6 +893,8 @@ en:
       fulfilled: Fulfilled
       paid: Paid
       pending_payment: Payment pending
+  otp:
+    sms: "%{code} is your sign-in code for %{store}. It expires in 5 minutes."
   passwords_mailer:
     reset:
       body: 'We received a request to reset your password. Use the link below to choose
@@ -1029,6 +1031,8 @@ en:
         development_code: 'Development: your code is %{code}'
         invalid_phone: Enter a valid mobile number.
         too_many_requests: Too many codes requested. Please try again later.
+        undeliverable: We couldn't send a code to this number right now. Please try
+          again shortly.
       destroy:
         signed_out: You're signed out.
       new:

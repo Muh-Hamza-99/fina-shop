@@ -15,7 +15,8 @@ class Storefront::CustomerSessionsController < Storefront::BaseController
       notice = Rails.configuration.x.show_otp_codes && result.code ? t(".development_code", code: result.code) : t(".code_sent")
       redirect_to new_storefront_session_code_path, notice: notice
     else
-      flash.now[:alert] = { invalid_phone: t(".invalid_phone"), too_many_requests: t(".too_many_requests") }.fetch(result.error)
+      flash.now[:alert] = { invalid_phone: t(".invalid_phone"), too_many_requests: t(".too_many_requests"),
+                              undeliverable: t(".undeliverable") }.fetch(result.error)
       render :new, status: :unprocessable_entity
     end
   end

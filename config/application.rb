@@ -39,7 +39,7 @@ module FinaShop
     config.x.custom_domain_target = ENV.fetch("CUSTOM_DOMAIN_TARGET", "stores.fina.shop")
 
     # How buyer sign-in codes are sent (see app/services/otp.rb). Development also shows the code on screen.
-    config.x.otp_deliverer = "Otp::LogDeliverer"
+    config.x.otp_deliverer = ENV["OTP_DELIVERY"] == "live" ? "Otp::LiveDeliverer" : "Otp::LogDeliverer"
     config.x.show_otp_codes = false
 
     # How WhatsApp messages are sent (see app/services/whatsapp.rb).
