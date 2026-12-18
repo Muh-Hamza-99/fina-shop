@@ -1,16 +1,11 @@
 module ApplicationCable
+  # Merchants (admin) and storefront visitors can both connect. Turbo stream names are signed,
+  # so a page can only subscribe to streams the server rendered for it.
   class Connection < ActionCable::Connection::Base
     identified_by :current_user
 
     def connect
-      set_current_user || reject_unauthorized_connection
+      self.current_user = Session.find_by(id: cookies.signed[:session_id])&.user
     end
-
-    private
-      def set_current_user
-        if session = Session.find_by(id: cookies.signed[:session_id])
-          self.current_user = session.user
-        end
-      end
   end
 end

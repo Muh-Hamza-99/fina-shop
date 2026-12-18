@@ -5,8 +5,9 @@
 development:
   adapter: async
 
+# async (in-process) so system tests can see live updates between browser sessions.
 test:
-  adapter: test
+  adapter: async
 
 production:
   adapter: solid_cable

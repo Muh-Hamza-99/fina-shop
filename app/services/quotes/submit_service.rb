@@ -32,6 +32,7 @@ module Quotes
       end
 
       @cart.clear
+      Broadcaster.changed(quote_request)
       Result.new(quote_request: quote_request, error: nil)
     end
 

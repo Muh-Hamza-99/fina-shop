@@ -1,4 +1,5 @@
 <% content_for :title, @quote_request.reference_code %>
+<%= turbo_stream_from Current.store, :quote_requests %>
 <% editable = @quote_request.status.in?(Quotes::SendQuoteService::EDITABLE_STATUSES) %>
 <% submitted = params[:quote] || {} %>
 <% customer = @quote_request.customer %>

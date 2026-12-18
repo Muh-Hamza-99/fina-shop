@@ -36,6 +36,7 @@ module Quotes
         # Accepting creates the order in the same transaction, so an accepted quote always has one.
         Order.from_quote!(@quote_request) if @event == :accept
       end
+      Broadcaster.changed(@quote_request)
       @quote_request
     end
 

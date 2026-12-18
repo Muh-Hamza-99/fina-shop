@@ -1,3 +1,4 @@
+<%= turbo_stream_from Current.store, :quote_requests %>
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
 
 <nav class="mb-4 flex flex-wrap gap-2 text-sm" aria-label="<%= t(".filters") %>">

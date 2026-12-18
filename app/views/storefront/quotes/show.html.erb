@@ -1,5 +1,6 @@
 <% content_for :title, "#{@quote_request.reference_code} | #{Current.store.name}" %>
 <% quote = @quote_request %>
+<%= turbo_stream_from quote %>
 <% expired = quote.quoted? && quote.expires_at&.past? %>
 
 <div class="mx-auto max-w-3xl">
