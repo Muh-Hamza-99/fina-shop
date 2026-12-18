@@ -4,13 +4,18 @@
     <%= render "layouts/head" %>
   </head>
 
-  <body class="bg-glow min-h-screen">
+  <body class="bg-glow min-h-screen" style="<%= Current.store.theme.css_variables %>"
+        <%= tag.attributes(data: { controller: "theme-preview", theme_preview_origin_value: admin_origin }) if theme_preview? %>>
     <%= render "shared/toasts" %>
 
     <div class="mx-auto max-w-6xl px-5">
       <header class="sticky top-3 z-20 mt-3 flex print:hidden flex-wrap items-center gap-x-6 gap-y-2 rounded-[28px] border border-lime-line bg-white/90 px-4 py-3 shadow-soft backdrop-blur">
         <%= link_to storefront_root_path, class: "flex min-w-0 items-center gap-3" do %>
-          <span class="avatar size-10 rounded-xl" aria-hidden="true"><%= Current.store.name.first %></span>
+          <% if Current.store.logo.attached? %>
+            <%= image_tag Current.store.logo, alt: "", class: "size-10 rounded-xl object-contain", id: "store_logo" %>
+          <% else %>
+            <span class="avatar size-10 rounded-xl" aria-hidden="true"><%= Current.store.name.first %></span>
+          <% end %>
           <span class="truncate font-display text-lg font-bold"><%= Current.store.name %></span>
         <% end %>
         <nav aria-label="<%= t("storefront.layout.categories") %>" class="hidden flex-1 gap-5 overflow-x-auto text-sm font-medium md:flex">

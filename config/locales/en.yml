@@ -49,6 +49,8 @@ en:
         description_en: Store Description (English)
         district: District
         email: Email
+        hero_image: Banner image
+        logo: Logo
         name_ar: Store Name (Arabic)
         name_en: Store Name (English)
         phone: Phone Number
@@ -58,6 +60,9 @@ en:
         show_stock_default: Show Stock
         street: Street
         subdomain: Store URL
+        theme_accent_color: Main color
+        theme_brand_color: Link color
+        theme_template: Template
         unified_number_700: Unified Number 700
         vat_number: Tax Number (VAT)
         website: Website
@@ -122,6 +127,12 @@ en:
               taken: Another product in your store already uses this SKU
         store:
           attributes:
+            hero_image:
+              invalid_type: must be a PNG, JPG or WebP image
+              too_large: must be 5MB or smaller
+            logo:
+              invalid_type: must be a PNG, JPG or WebP image
+              too_large: must be 5MB or smaller
             subdomain:
               exclusion: This store URL is not available. Please choose another.
               invalid: Must contain only lowercase English letters, numbers, and hyphens
@@ -669,8 +680,32 @@ en:
         saved: Store information saved successfully
     themes:
       show:
+        accent_color: Main color
+        brand_color: Link color
+        colors_hint: The main color is used for buttons and highlights; pick a light
+          shade so dark text stays readable.
+        hero: Home page banner
+        hero_hint: Leave empty to show your store name and description.
+        hero_image: Banner image
+        hero_subtitle_ar: Subheading (Arabic)
+        hero_subtitle_en: Subheading (English)
+        hero_title_ar: Headline (Arabic)
+        hero_title_en: Headline (English)
+        images: Logo and banner
+        images_hint: PNG, JPG or WebP, up to 5MB. A wide banner (about 1600×600) works
+          best.
+        logo: Store logo
+        preview: Live preview of your store
+        remove: Remove
+        save: Save Theme
+        style: Style
         subtitle: Customize your store's look and feel
+        template: Template
         title: Customize Theme
+      templates:
+        classic: Classic
+      update:
+        saved: Theme saved
     whatsapp_simulators:
       show:
         conversations: Conversations

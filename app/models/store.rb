@@ -18,6 +18,9 @@ class Store < ApplicationRecord
   has_many :page_visits, dependent: :delete_all
   has_many :catalog_imports, dependent: :destroy
 
+  has_one_attached :logo
+  has_one_attached :hero_image
+
   enum :subscription_status, %w[trialing active past_due canceled].index_by(&:itself), validate: true
 
   normalizes :subdomain, :custom_domain, with: ->(value) { value.strip.downcase.presence }
@@ -52,6 +55,8 @@ class Store < ApplicationRecord
   validates :unified_number_700, format: { with: /\A7\d{9}\z/ }, allow_nil: true
 
   validate :zatca_requires_identity, if: :zatca_enabled?
+  validate { theme.tap(&:validate).errors.each { |error| errors.add(:"theme_#{error.attribute}", error.type) } }
+  validate :theme_images_are_valid
 
   before_validation :start_trial, on: :create
 
@@ -70,6 +75,12 @@ class Store < ApplicationRecord
     return if value.blank?
 
     value.match?(%r{\Ahttps?://}i) ? value : "https://#{value}"
+  end
+
+  def theme = StoreTheme.new(theme_config)
+
+  def theme=(attributes)
+    self.theme_config = StoreTheme.new(theme_config.merge(attributes.to_h.stringify_keys)).to_config
   end
 
   def name(locale = I18n.locale)
@@ -103,6 +114,14 @@ class Store < ApplicationRecord
     def custom_domain_not_fina_shop
       if custom_domain&.then { |domain| domain == "fina.shop" || domain.end_with?(".fina.shop") }
         errors.add(:custom_domain, :exclusion)
+      end
+    end
+
+    def theme_images_are_valid
+      { logo: logo, hero_image: hero_image }.each do |name, image|
+        next unless image.attached?
+        errors.add(name, :invalid_type) unless image.content_type.in?(Product::IMAGE_TYPES)
+        errors.add(name, :too_large) if image.byte_size > Product::MAX_IMAGE_SIZE
       end
     end
 end

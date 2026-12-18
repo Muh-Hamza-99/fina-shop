@@ -8,6 +8,7 @@ module VisitTracking
   private
     def track_visit(product: nil)
       return unless request.get? && response.successful?
+      return if theme_preview?
       return if request.user_agent.blank? || request.user_agent.match?(BOT_PATTERN)
 
       Analytics::RecordVisitJob.perform_later(store_id: Current.store.id, product_id: product&.id, path: request.path,

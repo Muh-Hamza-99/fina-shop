@@ -49,6 +49,8 @@ ar:
         description_en: وصف المتجر (إنجليزي)
         district: الحي
         email: البريد الإلكتروني
+        hero_image: صورة البانر
+        logo: الشعار
         name_ar: اسم المتجر (عربي)
         name_en: اسم المتجر (إنجليزي)
         phone: رقم الهاتف
@@ -58,6 +60,9 @@ ar:
         show_stock_default: إظهار المخزون
         street: الشارع
         subdomain: رابط المتجر
+        theme_accent_color: اللون الرئيسي
+        theme_brand_color: لون الروابط
+        theme_template: القالب
         unified_number_700: الرقم الموحد 700
         vat_number: الرقم الضريبي (VAT)
         website: الموقع الإلكتروني
@@ -121,6 +126,12 @@ ar:
               taken: يوجد منتج آخر في متجرك بنفس رمز SKU
         store:
           attributes:
+            hero_image:
+              invalid_type: يجب أن تكون صورة PNG أو JPG أو WebP
+              too_large: يجب ألا تتجاوز 5MB
+            logo:
+              invalid_type: يجب أن يكون صورة PNG أو JPG أو WebP
+              too_large: يجب ألا يتجاوز 5MB
             subdomain:
               exclusion: عنوان المتجر هذا غير متاح. يرجى اختيار عنوان آخر.
               invalid: يجب أن يحتوي على أحرف إنجليزية صغيرة وأرقام وشرطات فقط (بدون
@@ -719,8 +730,32 @@ ar:
         saved: تم حفظ معلومات المتجر بنجاح
     themes:
       show:
+        accent_color: اللون الرئيسي
+        brand_color: لون الروابط
+        colors_hint: يُستخدم اللون الرئيسي للأزرار والعناصر البارزة؛ اختر درجة فاتحة
+          ليبقى النص الداكن واضحاً.
+        hero: بانر الصفحة الرئيسية
+        hero_hint: اتركه فارغاً لعرض اسم متجرك ووصفه.
+        hero_image: صورة البانر
+        hero_subtitle_ar: العنوان الفرعي (عربي)
+        hero_subtitle_en: العنوان الفرعي (إنجليزي)
+        hero_title_ar: العنوان (عربي)
+        hero_title_en: العنوان (إنجليزي)
+        images: الشعار والبانر
+        images_hint: PNG أو JPG أو WebP، حتى 5MB. البانر العريض (حوالي 1600×600) هو
+          الأفضل.
+        logo: شعار المتجر
+        preview: معاينة مباشرة لمتجرك
+        remove: إزالة
+        save: حفظ التصميم
+        style: التصميم
         subtitle: خصّص شكل متجرك بما يناسب هويتك
+        template: القالب
         title: تخصيص المظهر
+      templates:
+        classic: كلاسيكي
+      update:
+        saved: تم حفظ التصميم
     whatsapp_simulators:
       show:
         conversations: المحادثات

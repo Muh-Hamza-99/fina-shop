@@ -82,7 +82,7 @@
 40. ✅ **AI copy & tier suggestions.** "Write with AI" box on the product form: `Catalog::CopySuggester` drafts Arabic/English descriptions and 2–3 volume tiers (dropped unless above MOQ, below the base price and falling). One click copies descriptions or replaces the tier rows (price preview refreshes).
 
 ## Milestone 9 — Themes & Shops UX
-41. **Theme config + customizer.** `theme_config` jsonb schema (template, colors, logo, hero banner ar/en, featured products); live preview iframe. *Test:* config validation; system test change color → preview updates.
+41. ✅ **Theme config + customizer.** `StoreTheme` (ActiveModel over `theme_config`: template, main/link colors as validated hex, bilingual hero headline/subheading) maps onto the storefront's design tokens; logo and banner are Store attachments. Admin "Customize Theme" page with a live storefront iframe: unsaved changes go over `postMessage` (origin-checked both ways; preview responses allow framing only by the admin origin and skip analytics).
 42. **2 more templates.** Partials switched by `theme_config.template`. *Test:* render test per template.
 43. **Reorder.** Clone accepted quote / paid order into new cart at current tier pricing. *Test:* service test.
 44. **Custom domains.** Admin field + DNS instructions; resolver already supports it. *Test:* integration test.

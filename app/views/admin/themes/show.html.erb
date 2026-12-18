@@ -1,1 +1,73 @@
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+<% store_origin = "#{request.protocol}#{Hosts.store_host(@store)}#{request.port_string}" %>
+<% theme = @store.theme %>
+
+<%= form_with model: @store, url: admin_theme_path, method: :patch, class: "grid items-start gap-4 lg:grid-cols-[minmax(0,22rem)_1fr]",
+      data: { controller: "theme-customizer", theme_customizer_origin_value: store_origin, action: "input->theme-customizer#update" } do |form| %>
+  <div class="grid gap-4">
+    <% if @store.errors.any? %>
+      <div class="panel p-4 text-sm text-red-600" id="theme_errors">
+        <% @store.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
+      </div>
+    <% end %>
+
+    <%= form.fields_for :theme, theme do |theme_form| %>
+      <section class="panel p-6">
+        <h2 class="font-display text-xl"><%= t(".style") %></h2>
+        <div class="my-4">
+          <%= theme_form.label :template, t(".template"), class: "text-sm" %>
+          <%= theme_form.select :template, StoreTheme::TEMPLATES.map { |template| [ t("admin.themes.templates.#{template}"), template ] }, {}, class: "form-input" %>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <%= theme_form.label :accent_color, t(".accent_color"), class: "text-sm" %>
+            <%= theme_form.color_field :accent_color, class: "mt-1 h-11 w-full cursor-pointer rounded-xl border border-line bg-white p-1" %>
+          </div>
+          <div>
+            <%= theme_form.label :brand_color, t(".brand_color"), class: "text-sm" %>
+            <%= theme_form.color_field :brand_color, class: "mt-1 h-11 w-full cursor-pointer rounded-xl border border-line bg-white p-1" %>
+          </div>
+        </div>
+        <p class="mt-2 text-sm text-muted"><%= t(".colors_hint") %></p>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="font-display text-xl"><%= t(".hero") %></h2>
+        <% { hero_title_ar: [ t(".hero_title_ar"), "rtl" ], hero_title_en: [ t(".hero_title_en"), "ltr" ],
+             hero_subtitle_ar: [ t(".hero_subtitle_ar"), "rtl" ], hero_subtitle_en: [ t(".hero_subtitle_en"), "ltr" ] }.each do |field, (label, dir)| %>
+          <div class="my-3">
+            <%= theme_form.label field, label, class: "text-sm" %>
+            <%= theme_form.text_field field, dir: dir, class: "form-input" %>
+          </div>
+        <% end %>
+        <p class="text-sm text-muted"><%= t(".hero_hint") %></p>
+      </section>
+    <% end %>
+
+    <section class="panel p-6">
+      <h2 class="font-display text-xl"><%= t(".images") %></h2>
+      <% { logo: t(".logo"), hero_image: t(".hero_image") }.each do |field, label| %>
+        <div class="my-4">
+          <%= form.label field, label, class: "text-sm" %>
+          <% if @store.public_send(field).attached? && !@store.attachment_changes.key?(field.to_s) %>
+            <div class="mt-1 flex items-center gap-3">
+              <%= image_tag @store.public_send(field), alt: "", class: "size-14 rounded-xl bg-mist object-contain" %>
+              <label class="flex items-center gap-2 text-sm"><%= check_box_tag "store[remove_#{field}]", "1", false, id: "remove_#{field}" %> <%= t(".remove") %></label>
+            </div>
+          <% end %>
+          <%= form.file_field field, accept: Product::IMAGE_TYPES.join(","), class: "form-input mt-1" %>
+        </div>
+      <% end %>
+      <p class="text-sm text-muted"><%= t(".images_hint") %></p>
+    </section>
+
+    <%= form.submit t(".save"), class: "btn-primary justify-self-start" %>
+  </div>
+
+  <section class="panel sticky top-4 overflow-hidden p-2">
+    <p class="px-3 py-2 text-sm text-muted"><%= t(".preview") %></p>
+    <iframe src="<%= storefront_root_url(host: Hosts.store_host(@store), theme_preview: 1, locale: I18n.locale, v: @store.updated_at.to_i) %>"
+            title="<%= t(".preview") %>" data-theme-customizer-target="frame" id="theme_preview"
+            class="h-[78vh] w-full rounded-[14px] border border-line bg-white"></iframe>
+  </section>
+<% end %>

@@ -32,7 +32,7 @@ Rails.application.routes.draw do
       end
       resources :customers, only: :index
       resource :analytics, only: :show
-      resource :theme, only: :show
+      resource :theme, only: %i[show update]
       resource :store_settings, only: %i[show update]
       resource :onboarding, only: %i[show update]
       resource :billing, only: :show
