@@ -476,6 +476,7 @@ ar:
       categories: التصنيفات
       customers: العملاء
       dashboard: لوحة التحكم
+      pos_sync: مزامنة Fina POS
       products: المنتجات
       quote_requests: طلبات الأسعار
       store_settings: إعدادات المتجر
@@ -532,6 +533,58 @@ ar:
         title: نسيت كلمة المرور؟
       update:
         password_changed: يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.
+    pos_syncs:
+      retry_dead:
+        retrying:
+          few: إعادة محاولة %{count} أحداث
+          many: إعادة محاولة %{count} حدثاً
+          one: إعادة محاولة حدث واحد
+          other: إعادة محاولة %{count} حدث
+          two: إعادة محاولة حدثين
+          zero: إعادة محاولة %{count} حدث
+      show:
+        attempts:
+          few: "%{count} محاولات"
+          many: "%{count} محاولة"
+          one: محاولة واحدة
+          other: "%{count} محاولة"
+          two: محاولتان
+          zero: "%{count} محاولة"
+        dead_count:
+          few: "%{count} حالات فشل"
+          many: "%{count} حالة فشل"
+          one: فشل واحد
+          other: "%{count} حالة فشل"
+          two: فشلان
+          zero: "%{count} فشل"
+        enabled: المزامنة مع Fina POS
+        endpoint: رابط نقطة البيع
+        endpoint_hint: اتركه فارغاً لاستخدام محاكي نقطة البيع المدمج.
+        events: سجل المزامنة
+        no_events: لم تتم مزامنة شيء بعد. تظهر هنا تغييرات المخزون والطلبات المدفوعة.
+        quantity: الكمية
+        retry_dead: إعادة المحاولة
+        save: حفظ
+        secret: 'مفتاح التوقيع (مشترك مع نقطة البيع):'
+        send_count: إرسال الجرد
+        settings: الاتصال
+        simulator: محاكي نقطة البيع
+        simulator_hint: 'تظاهر بأن نقطة البيع جردت المخزون: تُضبط كمية المنتج على
+          هذا الرقم.'
+        simulator_offline: محاكاة انقطاع نقطة البيع (يفشل الإرسال ويُعاد)
+        sku: SKU أو رمز نقطة البيع
+        statuses:
+          dead: فشل
+          delivered: تم التسليم
+          pending: جاري الإرسال
+          received: مستلم
+        subtitle: حافظ على تطابق المخزون والمبيعات مع نقطة بيع Fina في متجرك.
+        title: مزامنة Fina POS
+      stock_count:
+        unknown: لا يوجد منتج بالرمز %{sku}
+        updated: تم ضبط مخزون %{sku} على %{quantity} من نقطة البيع
+      update:
+        saved: تم حفظ إعدادات المزامنة
     product_suggestions:
       create:
         failed: تعذر الحصول على اقتراح الآن. حاول بعد قليل.
@@ -562,6 +615,8 @@ ar:
         create: إضافة المنتج
         description_ar: الوصف التفصيلي (عربي)
         description_en: الوصف التفصيلي (إنجليزي)
+        external_pos_sku: رمز المنتج في نقطة البيع
+        external_pos_sku_hint: فقط إذا كان Fina POS يستخدم رمزاً مختلفاً عن SKU.
         featured: منتج مميز
         featured_hint: ظهور في الصفحة الرئيسية
         hidden: مخفي

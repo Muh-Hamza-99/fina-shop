@@ -35,6 +35,7 @@ module Payments
       if result.newly_paid
         Quotes::Broadcaster.changed(@transaction.order.quote_request) if @transaction.order.quote_request
         Whatsapp::NotifyPaymentJob.perform_later(@transaction.order)
+        publish_to_pos(@transaction.order)
       end
       result
     end
@@ -61,6 +62,11 @@ module Payments
           Inventory::AdjustService.call(product: item.product, set_to: 0, reason: "order_paid")
           order.update!(metadata: order.metadata.merge("stock_short" => true))
         end
+      end
+
+      def publish_to_pos(order)
+        PosSync::EventPublisher.publish(order.store, "order.paid", number: order.number, total_halalas: order.total_halalas,
+          method: @transaction.method_type, items: order.items.map { |item| { sku: item.product&.external_pos_sku.presence || item.sku_snapshot, quantity: item.quantity } })
       end
 
       def fail!(error)

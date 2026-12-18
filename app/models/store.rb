@@ -17,6 +17,9 @@ class Store < ApplicationRecord
   has_many :payment_transactions, dependent: :delete_all
   has_many :page_visits, dependent: :delete_all
   has_many :catalog_imports, dependent: :destroy
+  has_many :pos_sync_events, dependent: :delete_all
+
+  has_secure_token :pos_secret
 
   has_one_attached :logo
   has_one_attached :hero_image

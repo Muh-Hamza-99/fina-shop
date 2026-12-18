@@ -45,7 +45,7 @@ class Admin::ProductsController < Admin::BaseController
 
     # images[] holds the signed ids of photos to keep plus any new uploads, so unticking a photo removes it.
     def product_params
-      params.expect(product: [ :sku, :name_ar, :name_en, :description_ar, :description_en, :category_id, :base_price,
+      params.expect(product: [ :sku, :external_pos_sku, :name_ar, :name_en, :description_ar, :description_en, :category_id, :base_price,
                                :min_order_qty, :show_price, :featured, :status, images: [],
                                price_tiers_attributes: [ [ :id, :min_quantity, :unit_price, :_destroy ] ] ])
     end

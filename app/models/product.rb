@@ -23,8 +23,10 @@ class Product < ApplicationRecord
   enum :status, %w[draft needs_review active].index_by(&:itself), validate: true
 
   normalizes :sku, with: ->(sku) { sku.strip.upcase.presence }
+  normalizes :external_pos_sku, with: ->(sku) { sku.strip.presence }
   normalizes :name_ar, :name_en, with: ->(value) { value.squish.presence }
 
+  validates :external_pos_sku, uniqueness: { scope: :store_id }, length: { maximum: 64 }, allow_nil: true
   validates :sku, presence: true, uniqueness: { scope: :store_id }, length: { maximum: 64 }
   validates :name_ar, presence: true
   validates :base_price_halalas, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true

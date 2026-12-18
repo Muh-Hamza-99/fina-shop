@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   get "webhooks/whatsapp", to: "webhooks/whatsapp#verify"
   post "webhooks/whatsapp", to: "webhooks/whatsapp#create"
   post "webhooks/payments/:provider", to: "webhooks/payments#create", as: :payments_webhook
+  post "webhooks/pos", to: "webhooks/pos#create", as: :pos_webhook
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
@@ -39,6 +40,10 @@ Rails.application.routes.draw do
       resource :analytics, only: :show
       resource :theme, only: %i[show update]
       resource :store_settings, only: %i[show update]
+      resource :pos_sync, only: %i[show update] do
+        post :stock_count, on: :member
+        post :retry_dead, on: :member
+      end
       resources :orders, only: [] do
         post :fulfill, to: "order_actions#fulfill"
         post :cancel, to: "order_actions#cancel"

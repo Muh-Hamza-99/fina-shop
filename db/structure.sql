@@ -483,6 +483,46 @@ ALTER SEQUENCE public.phone_otps_id_seq OWNED BY public.phone_otps.id;
 
 
 --
+-- Name: pos_sync_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.pos_sync_events (
+    id bigint NOT NULL,
+    store_id bigint NOT NULL,
+    direction character varying DEFAULT 'outbound'::character varying NOT NULL,
+    event_type character varying NOT NULL,
+    payload jsonb DEFAULT '{}'::jsonb NOT NULL,
+    status character varying DEFAULT 'pending'::character varying NOT NULL,
+    attempts integer DEFAULT 0 NOT NULL,
+    last_error text,
+    delivered_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+ALTER TABLE ONLY public.pos_sync_events FORCE ROW LEVEL SECURITY;
+
+
+--
+-- Name: pos_sync_events_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.pos_sync_events_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: pos_sync_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.pos_sync_events_id_seq OWNED BY public.pos_sync_events.id;
+
+
+--
 -- Name: price_tiers; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -538,6 +578,7 @@ CREATE TABLE public.products (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     stock_qty integer DEFAULT 0 NOT NULL,
+    external_pos_sku character varying,
     CONSTRAINT products_moq_positive CHECK ((min_order_qty >= 1)),
     CONSTRAINT products_price_not_negative CHECK ((base_price_halalas >= 0)),
     CONSTRAINT products_stock_not_negative CHECK ((stock_qty >= 0))
@@ -798,7 +839,6 @@ CREATE TABLE public.stores (
     zatca_enabled boolean DEFAULT false NOT NULL,
     show_prices_default boolean DEFAULT true NOT NULL,
     show_stock_default boolean DEFAULT false NOT NULL,
-    pos_sync_enabled boolean DEFAULT false NOT NULL,
     fina_merchant_id character varying,
     subscription_status character varying DEFAULT 'trialing'::character varying NOT NULL,
     trial_ends_at timestamp(6) without time zone,
@@ -813,7 +853,11 @@ CREATE TABLE public.stores (
     accept_cod boolean DEFAULT false NOT NULL,
     bank_name character varying,
     bank_account_name character varying,
-    iban character varying
+    iban character varying,
+    pos_sync_enabled boolean DEFAULT false NOT NULL,
+    pos_endpoint_url character varying,
+    pos_secret character varying,
+    pos_simulator_offline boolean DEFAULT false NOT NULL
 );
 
 
@@ -1034,6 +1078,13 @@ ALTER TABLE ONLY public.phone_otps ALTER COLUMN id SET DEFAULT nextval('public.p
 
 
 --
+-- Name: pos_sync_events id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pos_sync_events ALTER COLUMN id SET DEFAULT nextval('public.pos_sync_events_id_seq'::regclass);
+
+
+--
 -- Name: price_tiers id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1212,6 +1263,14 @@ ALTER TABLE ONLY public.payment_transactions
 
 ALTER TABLE ONLY public.phone_otps
     ADD CONSTRAINT phone_otps_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: pos_sync_events pos_sync_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pos_sync_events
+    ADD CONSTRAINT pos_sync_events_pkey PRIMARY KEY (id);
 
 
 --
@@ -1515,6 +1574,20 @@ CREATE INDEX index_phone_otps_on_store_id_and_phone_and_created_at ON public.pho
 
 
 --
+-- Name: index_pos_sync_events_on_store_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_pos_sync_events_on_store_id ON public.pos_sync_events USING btree (store_id);
+
+
+--
+-- Name: index_pos_sync_events_on_store_id_and_status_and_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_pos_sync_events_on_store_id_and_status_and_created_at ON public.pos_sync_events USING btree (store_id, status, created_at);
+
+
+--
 -- Name: index_price_tiers_on_product_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1533,6 +1606,13 @@ CREATE INDEX index_products_on_category_id ON public.products USING btree (categ
 --
 
 CREATE INDEX index_products_on_store_id ON public.products USING btree (store_id);
+
+
+--
+-- Name: index_products_on_store_id_and_external_pos_sku; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_products_on_store_id_and_external_pos_sku ON public.products USING btree (store_id, external_pos_sku) WHERE (external_pos_sku IS NOT NULL);
 
 
 --
@@ -1957,6 +2037,14 @@ ALTER TABLE ONLY public.quote_items
 
 
 --
+-- Name: pos_sync_events fk_rails_d7ad433134; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pos_sync_events
+    ADD CONSTRAINT fk_rails_d7ad433134 FOREIGN KEY (store_id) REFERENCES public.stores(id);
+
+
+--
 -- Name: stock_adjustments fk_rails_e091517d78; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2047,6 +2135,12 @@ ALTER TABLE public.payment_transactions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.phone_otps ENABLE ROW LEVEL SECURITY;
 
 --
+-- Name: pos_sync_events; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.pos_sync_events ENABLE ROW LEVEL SECURITY;
+
+--
 -- Name: products; Type: ROW SECURITY; Schema: public; Owner: -
 --
 
@@ -2114,6 +2208,13 @@ CREATE POLICY tenant_isolation ON public.phone_otps USING (((NULLIF(current_sett
 
 
 --
+-- Name: pos_sync_events tenant_isolation; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY tenant_isolation ON public.pos_sync_events USING (((NULLIF(current_setting('app.current_store_id'::text, true), ''::text) IS NULL) OR (store_id = (NULLIF(current_setting('app.current_store_id'::text, true), ''::text))::bigint))) WITH CHECK (((NULLIF(current_setting('app.current_store_id'::text, true), ''::text) IS NULL) OR (store_id = (NULLIF(current_setting('app.current_store_id'::text, true), ''::text))::bigint)));
+
+
+--
 -- Name: products tenant_isolation; Type: POLICY; Schema: public; Owner: -
 --
 
@@ -2167,6 +2268,7 @@ ALTER TABLE public.whatsapp_messages ENABLE ROW LEVEL SECURITY;
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261218233449'),
 ('20261218233205'),
 ('20261218232540'),
 ('20261218232128'),

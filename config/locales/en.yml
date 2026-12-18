@@ -431,6 +431,7 @@ en:
       categories: Categories
       customers: Customers
       dashboard: Dashboard
+      pos_sync: Fina POS sync
       products: Products
       quote_requests: Quote Requests
       store_settings: Store Settings
@@ -488,6 +489,46 @@ en:
         title: Forgot password?
       update:
         password_changed: You can now sign in with your new password.
+    pos_syncs:
+      retry_dead:
+        retrying:
+          one: Retrying %{count} event
+          other: Retrying %{count} events
+      show:
+        attempts:
+          one: "%{count} attempt"
+          other: "%{count} attempts"
+        dead_count:
+          one: "%{count} failed"
+          other: "%{count} failed"
+        enabled: Sync with Fina POS
+        endpoint: POS endpoint
+        endpoint_hint: Leave empty to use the built-in POS simulator.
+        events: Sync log
+        no_events: Nothing synced yet. Stock changes and paid orders appear here.
+        quantity: Quantity
+        retry_dead: Retry failed
+        save: Save
+        secret: 'Signing secret (shared with your POS):'
+        send_count: Send stock count
+        settings: Connection
+        simulator: POS simulator
+        simulator_hint: 'Pretend the POS counted stock: the product''s quantity is
+          set to this number.'
+        simulator_offline: Simulate the POS being offline (deliveries fail and retry)
+        sku: SKU or POS code
+        statuses:
+          dead: Failed
+          delivered: Delivered
+          pending: Sending
+          received: Received
+        subtitle: Keep stock and sales in step with your shop's Fina POS.
+        title: Fina POS sync
+      stock_count:
+        unknown: No product with code %{sku}
+        updated: "%{sku} stock set to %{quantity} from the POS"
+      update:
+        saved: POS sync settings saved
     product_suggestions:
       create:
         failed: Couldn't get a suggestion right now. Try again in a moment.
@@ -518,6 +559,8 @@ en:
         create: Add Product
         description_ar: Detailed Description (Arabic)
         description_en: Detailed Description (English)
+        external_pos_sku: POS product code
+        external_pos_sku_hint: Only if Fina POS uses a different code than the SKU.
         featured: Featured Product
         featured_hint: Show on homepage
         hidden: Hidden

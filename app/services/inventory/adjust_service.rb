@@ -24,8 +24,14 @@ module Inventory
 
         # update_columns: stock moves must not be blocked by unrelated product validations.
         @product.update_columns(stock_qty: quantity_after, updated_at: Time.current)
-        @product.stock_adjustments.create!(store: @product.store, user: @user, reason: @reason,
+        adjustment = @product.stock_adjustments.create!(store: @product.store, user: @user, reason: @reason,
           delta: quantity_after - current, quantity_after: quantity_after)
+        # Tell the POS, unless the POS is where the change came from.
+        unless @reason == "pos_sync"
+          PosSync::EventPublisher.publish(@product.store, "inventory.adjusted", sku: @product.external_pos_sku.presence || @product.sku,
+            quantity: quantity_after, delta: adjustment.delta, reason: @reason)
+        end
+        adjustment
       end
     end
   end

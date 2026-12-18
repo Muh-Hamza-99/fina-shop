@@ -130,6 +130,12 @@
       <% end %>
     </div>
 
+    <% if Current.store.pos_sync_enabled? %>
+      <%= render "admin/shared/field", form: form, field: :external_pos_sku, label: t(".external_pos_sku"), hint: t(".external_pos_sku_hint") do %>
+        <%= form.text_field :external_pos_sku, dir: "ltr", class: "form-input max-w-xs" %>
+      <% end %>
+    <% end %>
+
     <div class="my-5 flex items-start gap-3">
       <%= form.check_box :featured, class: "mt-1" %>
       <div>
