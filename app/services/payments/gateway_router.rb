@@ -1,13 +1,13 @@
 module Payments
-  # Picks the adapter for a payment method. Real providers are used once their credentials are
-  # configured (Rails credentials under payments.<provider>); otherwise the demo adapter simulates them.
+  # Picks the adapter for a payment method. Real providers are used once their secret key is
+  # configured (see Payments.setting); otherwise the demo adapter simulates them.
   class GatewayRouter
     PROVIDERS = {
       "fina_pay" => "fina_pay", "mada" => "moyasar", "apple_pay" => "moyasar", "stc_pay" => "moyasar", "tabby" => "tabby"
     }.freeze
     ONLINE_METHODS = PROVIDERS.keys.freeze
     # Provider checkout pages we may send buyers to (plus our own relative paths).
-    CHECKOUT_HOSTS = %w[checkout.moyasar.com api.moyasar.com checkout.tabby.ai checkout.tabby.sa].freeze
+    CHECKOUT_HOSTS = %w[checkout.moyasar.com api.moyasar.com moyasar.com checkout.tabby.ai checkout.tabby.sa].freeze
 
     def self.safe_checkout_url?(url)
       uri = URI.parse(url.to_s)
@@ -22,8 +22,13 @@ module Payments
       configured?(provider) && adapter ? adapter.new : DemoAdapter.new
     end
 
+    # The adapter that created a transaction (for returns and webhooks).
+    def self.adapter_named(provider)
+      provider == "demo" ? DemoAdapter.new : "Payments::#{provider.camelize}Adapter".constantize.new
+    end
+
     def self.configured?(provider)
-      Rails.application.credentials.dig(:payments, provider.to_sym).present?
+      Payments.setting(provider, :secret_key).present?
     end
   end
 end

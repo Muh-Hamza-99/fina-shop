@@ -12,10 +12,13 @@ class Storefront::CheckoutsController < Storefront::BaseController
     adapter = Payments::GatewayRouter.adapter_for(method_type)
     transaction = @order.payment_transactions.create!(store: Current.store, provider: adapter.provider, method_type: method_type,
       amount_halalas: @order.total_halalas)
-    adapter.create_checkout(transaction, return_url: storefront_quote_url(@quote_request.public_token))
+    adapter.create_checkout(transaction, return_url: storefront_payment_return_url(transaction.idempotency_key))
     raise ActionController::BadRequest, "unexpected checkout url" unless Payments::GatewayRouter.safe_checkout_url?(transaction.checkout_url)
 
     redirect_to transaction.checkout_url, allow_other_host: true
+  rescue Payments::Http::Error => error
+    Rails.logger.error("Checkout failed: #{error.message}")
+    redirect_to storefront_quote_checkout_path(@quote_request.public_token), alert: t(".provider_unavailable")
   end
 
   private

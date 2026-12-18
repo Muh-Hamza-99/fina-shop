@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   # Provider webhooks answer on any host.
   get "webhooks/whatsapp", to: "webhooks/whatsapp#verify"
   post "webhooks/whatsapp", to: "webhooks/whatsapp#create"
+  post "webhooks/payments/:provider", to: "webhooks/payments#create", as: :payments_webhook
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
@@ -78,6 +79,8 @@ Rails.application.routes.draw do
         resource :receipt, only: :show
       end
       resources :demo_payments, path: "pay/demo", param: :external_id, only: %i[show update]
+      get "pay/return/:key", to: "payment_returns#show", as: :payment_return
+      get ".well-known/apple-developer-merchantid-domain-association", to: "apple_pay_domains#show"
     end
   end
 end

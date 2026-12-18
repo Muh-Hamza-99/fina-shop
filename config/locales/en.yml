@@ -1018,6 +1018,8 @@ en:
     checkouts:
       create:
         choose_method: Choose a payment method.
+        provider_unavailable: The payment service isn't responding. Please try again
+          or choose another method.
       show:
         back: Back to quotation
         choose: Choose how to pay
@@ -1081,6 +1083,12 @@ en:
       quick_order: Quick order
       sign_in: Sign in
       whatsapp: WhatsApp
+    payment_returns:
+      show:
+        checking: We're confirming your payment. This page will update shortly.
+        declined: The payment didn't go through. You can try again.
+        not_completed: The payment wasn't completed.
+        paid: Payment received. Thank you!
     products:
       show:
         add_to_quote: Add to Quote
