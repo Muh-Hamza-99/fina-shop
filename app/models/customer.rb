@@ -14,6 +14,8 @@ class Customer < ApplicationRecord
   normalizes :vat_number, with: ->(value) { value.gsub(/\s/, "").presence }
 
   validates :phone, presence: true, format: { with: PhoneNumber::E164 }, uniqueness: { scope: :store_id }
+  NET_TERMS = [ 15, 30, 60 ].freeze
+  validates :net_terms_days, inclusion: { in: NET_TERMS }, allow_nil: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_nil: true
   validates :vat_number, format: { with: /\A3\d{13}3\z/ }, allow_nil: true
 

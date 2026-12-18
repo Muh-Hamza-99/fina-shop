@@ -28,6 +28,27 @@
     <% end %>
   </section>
 
+  <section class="panel p-6" id="offline_payment_settings">
+    <h2 class="font-display text-xl"><%= t(".offline_payments") %></h2>
+    <p class="mt-1 text-sm text-muted"><%= t(".offline_payments_hint") %></p>
+    <div class="mt-4 grid gap-3">
+      <label class="flex items-center gap-3"><%= form.check_box :accept_bank_transfer %> <span class="font-medium"><%= t(".accept_bank_transfer") %></span></label>
+      <label class="flex items-center gap-3"><%= form.check_box :accept_cod %> <span class="font-medium"><%= t(".accept_cod") %></span></label>
+    </div>
+    <div class="mt-2 grid gap-x-4 sm:grid-cols-3">
+      <%= render "admin/shared/field", form: form, field: :bank_name, label: Store.human_attribute_name(:bank_name) do %>
+        <%= form.text_field :bank_name, class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :bank_account_name, label: Store.human_attribute_name(:bank_account_name) do %>
+        <%= form.text_field :bank_account_name, class: "form-input" %>
+      <% end %>
+      <%= render "admin/shared/field", form: form, field: :iban, label: "IBAN" do %>
+        <%= form.text_field :iban, dir: "ltr", placeholder: "SA00 0000 0000 0000 0000 0000", class: "form-input" %>
+      <% end %>
+    </div>
+    <p class="text-sm text-muted"><%= t(".net_terms_hint") %></p>
+  </section>
+
   <section class="panel p-6" id="custom_domain_settings">
     <h2 class="font-display text-xl"><%= t(".custom_domain") %></h2>
     <p class="mt-1 text-sm text-muted"><%= t(".custom_domain_hint", store_host: Hosts.store_host(@store)) %></p>

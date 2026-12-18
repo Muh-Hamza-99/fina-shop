@@ -1,0 +1,49 @@
+<% content_for :title, "#{t("payments.methods.#{@transaction.method_type}")} | #{Current.store.name}" %>
+<% store = Current.store %>
+
+<div class="mx-auto max-w-xl" id="offline_payment">
+  <%= link_to storefront_quote_path(@quote_request.public_token), class: "text-sm text-muted hover:text-ink" do %><span class="flip-rtl">‹</span> <%= t(".back") %><% end %>
+  <h1 class="mt-3 text-4xl"><%= t("payments.methods.#{@transaction.method_type}") %></h1>
+  <p class="mt-2 text-muted"><%= t(".order", number: @order.number) %></p>
+
+  <div class="panel mt-6 flex items-center justify-between p-5">
+    <span class="text-muted"><%= t(".amount") %></span>
+    <span class="font-display text-2xl font-bold"><%= sar(@transaction.amount_halalas) %></span>
+  </div>
+
+  <% if @order.paid? %>
+    <div class="panel mt-4 p-5 font-medium"><%= t(".confirmed") %></div>
+  <% elsif @transaction.method_type == "bank_transfer" %>
+    <section class="panel mt-4 p-5">
+      <p class="font-medium"><%= t(".transfer_to") %></p>
+      <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+        <dt class="text-muted"><%= t(".bank") %></dt><dd><%= store.bank_name %></dd>
+        <dt class="text-muted"><%= t(".account_name") %></dt><dd><%= store.bank_account_name %></dd>
+        <dt class="text-muted">IBAN</dt><dd class="font-mono" dir="ltr" id="iban"><%= store.iban.scan(/.{1,4}/).join(" ") %></dd>
+        <dt class="text-muted"><%= t(".reference") %></dt><dd class="font-mono" dir="ltr"><%= @order.number %></dd>
+      </dl>
+      <p class="mt-3 text-sm text-muted"><%= t(".reference_hint") %></p>
+    </section>
+
+    <section class="panel mt-4 p-5">
+      <% if @transaction.receipt.attached? && @transaction.receipt.persisted? %>
+        <p class="font-medium" id="receipt_status"><%= t(".receipt_received") %></p>
+        <p class="mt-1 text-sm text-muted"><%= t(".receipt_review") %></p>
+      <% else %>
+        <%= form_with model: @transaction, url: storefront_offline_payment_path(@transaction.idempotency_key), method: :patch do |form| %>
+          <%= form.label :receipt, t(".upload_receipt"), class: "font-medium" %>
+          <p class="text-sm text-muted"><%= t(".upload_hint") %></p>
+          <%= form.file_field :receipt, required: true, accept: "image/png,image/jpeg,image/webp,application/pdf", class: "form-input" %>
+          <% @transaction.errors.full_messages_for(:receipt).each do |message| %><p class="mt-1 text-sm text-red-600"><%= message %></p><% end %>
+          <%= form.submit t(".send_receipt"), class: "btn-primary mt-4" %>
+        <% end %>
+      <% end %>
+    </section>
+  <% elsif @transaction.method_type == "cod" %>
+    <p class="panel mt-4 p-5"><%= t(".cod_instructions") %></p>
+  <% else %>
+    <p class="panel mt-4 p-5" id="net_terms_due"><%= t(".net_terms_instructions", date: l(@transaction.due_on, format: :long)) %></p>
+  <% end %>
+
+  <%= link_to t(".change_method"), storefront_quote_checkout_path(@quote_request.public_token), class: "link-subtle mt-6 inline-block text-sm" unless @order.paid? %>
+</div>

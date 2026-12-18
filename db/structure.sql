@@ -254,7 +254,8 @@ CREATE TABLE public.customers (
     address jsonb DEFAULT '{}'::jsonb NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
-    email character varying
+    email character varying,
+    net_terms_days integer
 );
 
 ALTER TABLE ONLY public.customers FORCE ROW LEVEL SECURITY;
@@ -807,7 +808,12 @@ CREATE TABLE public.stores (
     quote_sequence integer DEFAULT 0 NOT NULL,
     order_sequence integer DEFAULT 0 NOT NULL,
     onboarding_completed_at timestamp(6) without time zone,
-    whatsapp_phone_number_id character varying
+    whatsapp_phone_number_id character varying,
+    accept_bank_transfer boolean DEFAULT false NOT NULL,
+    accept_cod boolean DEFAULT false NOT NULL,
+    bank_name character varying,
+    bank_account_name character varying,
+    iban character varying
 );
 
 
@@ -2161,6 +2167,7 @@ ALTER TABLE public.whatsapp_messages ENABLE ROW LEVEL SECURITY;
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261218233205'),
 ('20261218232540'),
 ('20261218232128'),
 ('20261218231906'),

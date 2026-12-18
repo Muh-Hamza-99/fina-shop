@@ -1,3 +1,4 @@
+<% net_terms_options = [ [ t(".pay_upfront"), "" ] ] + Customer::NET_TERMS.map { |days| [ t(".net_days", days: days), days ] } %>
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
 
 <%= form_with url: admin_customers_path, method: :get, class: "mb-4 flex flex-wrap items-center gap-3" do |form| %>
@@ -16,6 +17,7 @@
           <th class="px-5 py-3 text-start font-medium"><%= t(".request_count") %></th>
           <th class="px-5 py-3 text-start font-medium"><%= t(".last_request") %></th>
           <th class="px-5 py-3 text-start font-medium"><%= t(".joined") %></th>
+          <th class="px-5 py-3 text-start font-medium"><%= t(".net_terms") %></th>
         </tr>
       </thead>
       <tbody class="divide-y divide-line">
@@ -38,6 +40,12 @@
             <td class="px-5 py-3"><%= stats ? stats[:count] : 0 %></td>
             <td class="px-5 py-3 text-muted"><%= stats ? l(stats[:last].to_date, format: :long) : "—" %></td>
             <td class="px-5 py-3 text-muted"><%= l(customer.created_at.to_date, format: :long) %></td>
+            <td class="px-5 py-3">
+              <%= form_with model: customer, url: admin_customer_path(customer), method: :patch, data: { controller: "auto-submit" } do |form| %>
+                <%= form.select :net_terms_days, net_terms_options, {}, class: "form-input mt-0 w-36 py-2",
+                      data: { action: "change->auto-submit#submit" }, aria: { label: t(".net_terms") } %>
+              <% end %>
+            </td>
           </tr>
         <% end %>
       </tbody>

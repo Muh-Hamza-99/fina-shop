@@ -31,6 +31,25 @@
   </div>
 </div>
 
+<% if (order = @quote_request.order) && order.pending_payment? && (offline = order.payment_transactions.awaiting_offline.order(:created_at).last) %>
+  <section class="panel mb-4 flex flex-wrap items-center gap-4 border border-lime-strong p-5" id="offline_payment">
+    <div class="min-w-0 flex-1">
+      <p class="font-medium"><%= t(".offline_awaiting", method: t("payments.methods.#{offline.method_type}"), amount: sar(offline.amount_halalas)) %></p>
+      <p class="text-sm text-muted">
+        <% if offline.method_type == "bank_transfer" %>
+          <%= offline.receipt.attached? ? link_to(t(".view_receipt"), rails_blob_path(offline.receipt, disposition: "inline"), target: "_blank", rel: "noopener", class: "link-subtle") : t(".no_receipt_yet") %>
+        <% elsif offline.method_type == "net_terms" %>
+          <%= t(".net_terms_due", date: l(offline.due_on, format: :long)) %>
+        <% else %>
+          <%= t(".cod_note") %>
+        <% end %>
+      </p>
+    </div>
+    <%= button_to t(".confirm_payment"), admin_order_confirm_payment_path(order), class: "btn-primary", id: "confirm_payment",
+          form: { data: { turbo_confirm: t(".confirm_payment_confirm", amount: sar(offline.amount_halalas)) } } %>
+  </section>
+<% end %>
+
 <div class="grid gap-4 xl:grid-cols-[1fr_22rem]">
   <div class="grid gap-4">
     <% if editable %>

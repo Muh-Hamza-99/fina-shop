@@ -18,6 +18,15 @@ class Admin::OrderActionsController < Admin::BaseController
     redirect_to admin_quote_request_path(@order.quote_request), alert: t(".refund_failed")
   end
 
+  # The merchant received the bank transfer / cash / net-terms payment.
+  def confirm_payment
+    transaction = @order.payment_transactions.awaiting_offline.order(:created_at).last or raise ActiveRecord::RecordNotFound
+    transaction.update!(metadata: transaction.metadata.merge("confirmed_by" => Current.user.id))
+    Payments::SettleOrderService.call(transaction, verdict: { status: "paid", amount_halalas: transaction.amount_halalas, currency: "SAR",
+      raw: { confirmed_by: Current.user.email_address, confirmed_at: Time.current.iso8601 } })
+    redirect_to admin_quote_request_path(@order.quote_request), notice: t(".confirmed")
+  end
+
   private
     def set_order
       @order = Current.store.orders.find_by!(number: params[:order_id])

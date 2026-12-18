@@ -6,6 +6,10 @@ class Storefront::CheckoutsController < Storefront::BaseController
   end
 
   def create
+    if params[:method_type].in?(Current.store.offline_methods_for(@order.customer))
+      return redirect_to storefront_offline_payment_path(start_offline_payment(params[:method_type]).idempotency_key)
+    end
+
     method_type = params[:method_type].presence_in(Payments::GatewayRouter::ONLINE_METHODS) or
       return redirect_to(storefront_quote_checkout_path(@quote_request.public_token), alert: t(".choose_method"))
 
@@ -22,6 +26,16 @@ class Storefront::CheckoutsController < Storefront::BaseController
   end
 
   private
+    # One open offline arrangement per order: choosing again replaces it.
+    def start_offline_payment(method_type)
+      PaymentTransaction.transaction do
+        @order.payment_transactions.awaiting_offline.update_all(status: "canceled", updated_at: Time.current)
+        due_on = (@order.customer.net_terms_days.days.from_now.to_date.iso8601 if method_type == "net_terms")
+        @order.payment_transactions.create!(store: Current.store, provider: "offline", method_type: method_type, status: "requires_action",
+          amount_halalas: @order.total_halalas, metadata: { due_on: due_on }.compact)
+      end
+    end
+
     def set_order
       @quote_request = Current.store.quote_requests.find_by!(public_token: params[:quote_token])
       @order = @quote_request.order or raise ActiveRecord::RecordNotFound

@@ -21,6 +21,8 @@ en:
         region: Region
         street: Street
         vat_number: Tax Number (VAT)
+      payment_transaction:
+        receipt: Receipt
       price_tier:
         min_quantity: From quantity
         unit_price: Unit price
@@ -41,6 +43,8 @@ en:
         sku: Product Code (SKU)
         status: Status
       store:
+        bank_account_name: Account name
+        bank_name: Bank
         building_number: Building Number
         city: City
         country_code: Country
@@ -51,6 +55,7 @@ en:
         district: District
         email: Email
         hero_image: Banner image
+        iban: IBAN
         logo: Logo
         name_ar: Store Name (Arabic)
         name_en: Store Name (English)
@@ -89,6 +94,11 @@ en:
             phone:
               invalid: Enter a valid mobile number
               taken: This phone number is already registered with this store
+        payment_transaction:
+          attributes:
+            receipt:
+              invalid_type: must be an image or PDF
+              too_large: must be 10MB or smaller
         price_tier:
           attributes:
             min_quantity:
@@ -318,12 +328,17 @@ en:
         empty_title: No Customers
         joined: Customer since
         last_request: Last Request
+        net_days: Net %{days}
+        net_terms: Payment terms
+        pay_upfront: Pay up front
         request_count: Request Count
         search: Search
         search_placeholder: Search by name, phone or company...
         subtitle: Customers will appear here when you receive quote requests
         title: Customers
         vat_number: Tax Number (VAT)
+      update:
+        saved: Payment terms updated for %{name}
     dashboards:
       show:
         accepted_count:
@@ -449,6 +464,8 @@ en:
         canceled: Order canceled
         refund_failed: The refund didn't go through, so the order wasn't canceled.
           Try again shortly.
+      confirm_payment:
+        confirmed: Payment confirmed
       fulfill:
         capture_failed: Couldn't collect the Tabby payment. Try again shortly.
         fulfilled: Order marked fulfilled
@@ -610,6 +627,10 @@ en:
         cancel_paid_confirm: Cancel this order and refund the buyer? Stock will be
           added back.
         city: City
+        cod_note: Collect on delivery.
+        confirm_payment: Confirm payment received
+        confirm_payment_confirm: Confirm you received %{amount}? The order becomes
+          paid and stock is deducted.
         customer_info: Customer Info
         customer_notes: Customer Notes
         discount: Discount (SAR) - Optional
@@ -618,6 +639,9 @@ en:
         mark_fulfilled: Mark fulfilled
         message: Message to Customer (Optional)
         message_placeholder: Any notes or details to send with the quote...
+        net_terms_due: Due %{date}
+        no_receipt_yet: No receipt uploaded yet.
+        offline_awaiting: 'Awaiting %{method}: %{amount}'
         order: Order %{number}
         phone: Phone
         preview: Preview totals
@@ -642,6 +666,7 @@ en:
         valid_until_date: Valid until %{date}
         vat: VAT
         vat_number: Tax Number (VAT)
+        view_receipt: View transfer receipt
         whatsapp: WhatsApp
     quotes:
       create:
@@ -687,6 +712,8 @@ en:
         title: Create New Account
     store_settings:
       show:
+        accept_bank_transfer: Accept bank transfer
+        accept_cod: Accept cash on delivery
         activate_e_invoicing: Activate E-Invoicing
         contact_info: Contact Information
         custom_domain: Custom domain
@@ -706,6 +733,11 @@ en:
         e_invoicing_hint: Activate e-invoicing compliant with the Zakat, Tax and Customs
           Authority
         national_address: National Address
+        net_terms_hint: Net terms (pay later) are granted per buyer on the Customers
+          page.
+        offline_payments: Bank transfer and cash
+        offline_payments_hint: Let buyers pay outside the online checkout. You confirm
+          each payment yourself.
         save: Save Changes
         store_info: Store Information
         subtitle: Manage your store information and settings
@@ -930,8 +962,11 @@ en:
   payments:
     method_hints:
       apple_pay: Pay with Face ID or Touch ID
+      bank_transfer: Transfer to the store's bank account and upload the receipt
+      cod: Pay when your order is delivered
       fina_pay: Cards, mada, Apple Pay and trade financing in one checkout
       mada: Saudi debit cards with 3-D Secure
+      net_terms: 'Your approved credit: pay within %{days} days'
       stc_pay: Pay from your STC Pay wallet
       tabby: Split into 4 interest-free payments
     methods:
@@ -940,6 +975,7 @@ en:
       cod: Cash on Delivery
       fina_pay: Fina Pay
       mada: mada
+      net_terms: Pay later (net terms)
       stc_pay: STC Pay
       tabby: Tabby
   quote_requests:
@@ -1036,6 +1072,8 @@ en:
       show:
         back: Back to quotation
         choose: Choose how to pay
+        offline_hint: For bank transfer, cash on delivery or net terms, the store
+          confirms your payment.
         order: Order %{number}
         pay: Pay %{total}
         recommended: Recommended
@@ -1096,6 +1134,30 @@ en:
       quick_order: Quick order
       sign_in: Sign in
       whatsapp: WhatsApp
+    offline_payments:
+      show:
+        account_name: Account name
+        amount: Amount to pay
+        back: Back to quotation
+        bank: Bank
+        change_method: Choose a different payment method
+        cod_instructions: Your order is confirmed for cash on delivery. Please have
+          the exact amount ready; the store will confirm when it's paid.
+        confirmed: Payment confirmed by the store. Thank you!
+        net_terms_instructions: Your order is confirmed on your credit terms. Please
+          pay by %{date}.
+        order: Order %{number}
+        receipt_received: Receipt received
+        receipt_review: The store will confirm your payment once the transfer arrives.
+        reference: Reference
+        reference_hint: Put the order number in the transfer reference so the store
+          can match it.
+        send_receipt: Send receipt
+        transfer_to: 'Transfer the exact amount to:'
+        upload_hint: A screenshot or PDF from your banking app.
+        upload_receipt: Upload your transfer receipt
+      update:
+        receipt_uploaded: Receipt sent to the store
     payment_returns:
       show:
         checking: We're confirming your payment. This page will update shortly.

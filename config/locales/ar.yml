@@ -21,6 +21,8 @@ ar:
         region: المنطقة
         street: الشارع
         vat_number: الرقم الضريبي (VAT)
+      payment_transaction:
+        receipt: الإيصال
       price_tier:
         min_quantity: من كمية
         unit_price: سعر الوحدة
@@ -41,6 +43,8 @@ ar:
         sku: رمز المنتج (SKU)
         status: الحالة
       store:
+        bank_account_name: اسم الحساب
+        bank_name: البنك
         building_number: رقم المبنى
         city: المدينة
         country_code: الدولة
@@ -51,6 +55,7 @@ ar:
         district: الحي
         email: البريد الإلكتروني
         hero_image: صورة البانر
+        iban: الآيبان
         logo: الشعار
         name_ar: اسم المتجر (عربي)
         name_en: اسم المتجر (إنجليزي)
@@ -89,6 +94,11 @@ ar:
             phone:
               invalid: أدخل رقم جوال صحيح
               taken: رقم الجوال هذا مسجل بالفعل في هذا المتجر
+        payment_transaction:
+          attributes:
+            receipt:
+              invalid_type: يجب أن يكون صورة أو PDF
+              too_large: يجب ألا يتجاوز 10MB
         price_tier:
           attributes:
             min_quantity:
@@ -346,12 +356,17 @@ ar:
         empty_title: ما فيه عملاء حتى الآن
         joined: عميل منذ
         last_request: آخر طلب
+        net_days: آجل %{days} يوماً
+        net_terms: شروط الدفع
+        pay_upfront: دفع مسبق
         request_count: عدد الطلبات
         search: بحث
         search_placeholder: ابحث بالاسم أو رقم الجوال أو اسم الشركة
         subtitle: بيظهر العملاء هنا عند استلام طلبات التسعير
         title: العملاء
         vat_number: الرقم الضريبي (VAT)
+      update:
+        saved: تم تحديث شروط الدفع لـ %{name}
     dashboards:
       show:
         accepted_count:
@@ -493,6 +508,8 @@ ar:
       cancel:
         canceled: تم إلغاء الطلب
         refund_failed: لم يتم الاسترداد، لذلك لم يُلغَ الطلب. حاول بعد قليل.
+      confirm_payment:
+        confirmed: تم تأكيد الدفعة
       fulfill:
         capture_failed: تعذر تحصيل دفعة تابي. حاول بعد قليل.
         fulfilled: تم تحديد الطلب كمُسلَّم
@@ -655,6 +672,10 @@ ar:
         cancel_paid_confirm: إلغاء هذا الطلب واسترداد المبلغ للمشتري؟ ستُعاد الكميات
           إلى المخزون.
         city: المدينة
+        cod_note: يُحصّل عند التسليم.
+        confirm_payment: تأكيد استلام الدفعة
+        confirm_payment_confirm: تأكيد استلام %{amount}؟ سيصبح الطلب مدفوعاً ويُخصم
+          المخزون.
         customer_info: معلومات العميل
         customer_notes: ملاحظات العميل
         discount: الخصم (ر.س) - اختياري
@@ -663,6 +684,9 @@ ar:
         mark_fulfilled: تم التسليم
         message: رسالة للعميل (اختياري)
         message_placeholder: أي ملاحظات أو تفاصيل تريد إرسالها للعميل مع عرض السعر...
+        net_terms_due: مستحق في %{date}
+        no_receipt_yet: لم يُرفع إيصال بعد.
+        offline_awaiting: 'بانتظار %{method}: %{amount}'
         order: الطلب %{number}
         phone: الجوال
         preview: معاينة الإجمالي
@@ -691,6 +715,7 @@ ar:
         valid_until_date: صالح حتى %{date}
         vat: ضريبة القيمة المضافة
         vat_number: الرقم الضريبي (VAT)
+        view_receipt: عرض إيصال التحويل
         whatsapp: واتساب
     quotes:
       create:
@@ -736,6 +761,8 @@ ar:
         title: إنشاء حساب جديد
     store_settings:
       show:
+        accept_bank_transfer: قبول التحويل البنكي
+        accept_cod: قبول الدفع عند الاستلام
         activate_e_invoicing: تفعيل الفوترة الإلكترونية
         contact_info: معلومات التواصل
         custom_domain: النطاق الخاص
@@ -753,6 +780,10 @@ ar:
         e_invoicing_hint: فعّل نظام الفوترة الإلكترونية المتوافق مع هيئة الزكاة والضريبة
           والجمارك
         national_address: العنوان الوطني
+        net_terms_hint: يُمنح الدفع الآجل لكل مشترٍ من صفحة العملاء.
+        offline_payments: التحويل البنكي والدفع النقدي
+        offline_payments_hint: اسمح للمشترين بالدفع خارج الدفع الإلكتروني. تؤكد كل
+          دفعة بنفسك.
         save: حفظ التغييرات
         store_info: معلومات المتجر
         subtitle: إدارة معلومات وإعدادات متجرك
@@ -972,8 +1003,11 @@ ar:
   payments:
     method_hints:
       apple_pay: ادفع باستخدام Face ID أو Touch ID
+      bank_transfer: حوّل إلى الحساب البنكي للمتجر وارفع الإيصال
+      cod: ادفع عند استلام طلبك
       fina_pay: البطاقات ومدى وApple Pay وتمويل التجارة في صفحة دفع واحدة
       mada: بطاقات مدى السعودية مع التحقق ثلاثي الأبعاد
+      net_terms: 'رصيدك المعتمد: الدفع خلال %{days} يوماً'
       stc_pay: ادفع من محفظة STC Pay
       tabby: قسّمها على 4 دفعات بدون فوائد
     methods:
@@ -982,6 +1016,7 @@ ar:
       cod: الدفع عند الاستلام
       fina_pay: فينا باي
       mada: مدى
+      net_terms: الدفع الآجل
       stc_pay: STC Pay
       tabby: تابي
   quote_requests:
@@ -1084,6 +1119,8 @@ ar:
       show:
         back: العودة لعرض السعر
         choose: اختر طريقة الدفع
+        offline_hint: في التحويل البنكي أو الدفع عند الاستلام أو الدفع الآجل، يؤكد
+          المتجر دفعتك.
         order: الطلب %{number}
         pay: ادفع %{total}
         recommended: موصى به
@@ -1143,6 +1180,29 @@ ar:
       quick_order: طلب سريع
       sign_in: تسجيل الدخول
       whatsapp: واتساب
+    offline_payments:
+      show:
+        account_name: اسم الحساب
+        amount: المبلغ المطلوب
+        back: العودة إلى عرض السعر
+        bank: البنك
+        change_method: اختر طريقة دفع أخرى
+        cod_instructions: تم تأكيد طلبك للدفع عند الاستلام. يرجى تجهيز المبلغ؛ وسيؤكد
+          المتجر عند الدفع.
+        confirmed: أكد المتجر استلام الدفعة. شكراً لك!
+        net_terms_instructions: تم تأكيد طلبك وفق شروط الدفع الآجل. يرجى السداد قبل
+          %{date}.
+        order: الطلب %{number}
+        receipt_received: تم استلام الإيصال
+        receipt_review: سيؤكد المتجر دفعتك عند وصول التحويل.
+        reference: المرجع
+        reference_hint: اكتب رقم الطلب في مرجع التحويل ليتمكن المتجر من مطابقته.
+        send_receipt: إرسال الإيصال
+        transfer_to: 'حوّل المبلغ نفسه إلى:'
+        upload_hint: لقطة شاشة أو ملف PDF من تطبيق البنك.
+        upload_receipt: ارفع إيصال التحويل
+      update:
+        receipt_uploaded: تم إرسال الإيصال إلى المتجر
     payment_returns:
       show:
         checking: نقوم بتأكيد دفعتك. سيتم تحديث هذه الصفحة قريباً.

@@ -35,13 +35,14 @@ Rails.application.routes.draw do
       resources :quote_requests, only: %i[index show] do
         resource :quote, only: :create
       end
-      resources :customers, only: :index
+      resources :customers, only: %i[index update]
       resource :analytics, only: :show
       resource :theme, only: %i[show update]
       resource :store_settings, only: %i[show update]
       resources :orders, only: [] do
         post :fulfill, to: "order_actions#fulfill"
         post :cancel, to: "order_actions#cancel"
+        post :confirm_payment, to: "order_actions#confirm_payment"
       end
       resource :domain_check, only: :show
       resource :onboarding, only: %i[show update]
@@ -84,6 +85,7 @@ Rails.application.routes.draw do
       end
       resources :demo_payments, path: "pay/demo", param: :external_id, only: %i[show update]
       get "pay/return/:key", to: "payment_returns#show", as: :payment_return
+      resources :offline_payments, path: "pay/offline", param: :key, only: %i[show update]
       get ".well-known/apple-developer-merchantid-domain-association", to: "apple_pay_domains#show"
     end
   end
