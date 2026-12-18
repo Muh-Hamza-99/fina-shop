@@ -9,6 +9,17 @@ class Storefront::QuoteRequestsController < Storefront::BaseController
     @quote_request = Current.customer.quote_requests.includes(:items).find_by!(reference_code: params[:id])
   end
 
+  def reorder
+    quote_request = Current.customer.quote_requests.includes(:items).find_by!(reference_code: params[:id])
+    result = Quotes::ReorderService.call(quote_request: quote_request, cart: quote_cart)
+
+    if result.skipped.any?
+      redirect_to storefront_cart_path, alert: t(".partly_added", count: result.added, products: result.skipped.to_sentence)
+    else
+      redirect_to storefront_cart_path, notice: t(".added")
+    end
+  end
+
   def create
     result = Quotes::SubmitService.call(store: Current.store, customer: Current.customer, cart: quote_cart,
       buyer_notes: params[:buyer_notes])

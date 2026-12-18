@@ -1078,6 +1078,12 @@ en:
           one: "%{count} product"
           other: "%{count} products"
         title: My requests
+      reorder:
+        added: Added to your quote at today's prices. Review and send.
+        partly_added:
+          one: "%{count} product added at today's prices. No longer available: %{products}."
+          other: "%{count} products added at today's prices. No longer available:
+            %{products}."
       show:
         back: My requests
         estimate: Your estimate was %{total} including VAT. The store's quotation
@@ -1087,6 +1093,7 @@ en:
         next_steps_title: Your request was sent
         product: Product
         quantity: Quantity
+        reorder: Order again
         requested_price: Price when requested
         sent_on: Sent %{date}
         view_quotation: View quotation

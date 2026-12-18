@@ -60,7 +60,9 @@ Rails.application.routes.draw do
       resource :session, only: %i[new create destroy], controller: "customer_sessions"
       resource :session_code, path: "session/code", only: %i[new create], controller: "customer_session_codes"
       resource :account, only: %i[show update]
-      resources :quote_requests, path: "requests", only: %i[index show create]
+      resources :quote_requests, path: "requests", only: %i[index show create] do
+        post :reorder, on: :member
+      end
       resources :quotes, param: :token, only: :show do
         member do
           post :accept

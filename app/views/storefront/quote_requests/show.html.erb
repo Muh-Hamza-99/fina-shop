@@ -11,6 +11,9 @@
     </div>
     <div class="flex items-center gap-3">
       <%= quote_status_badge(@quote_request) %>
+      <% if @quote_request.status.in?(Quotes::ReorderService::REORDERABLE) %>
+        <%= button_to t(".reorder"), reorder_storefront_quote_request_path(@quote_request), class: "btn btn-sm", id: "reorder" %>
+      <% end %>
       <% unless @quote_request.submitted? || @quote_request.viewed? %>
         <%= link_to t(".view_quotation"), storefront_quote_path(@quote_request.public_token), class: "btn-primary" %>
       <% end %>

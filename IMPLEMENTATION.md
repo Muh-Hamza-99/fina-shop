@@ -84,7 +84,7 @@
 ## Milestone 9 — Themes & Shops UX
 41. ✅ **Theme config + customizer.** `StoreTheme` (ActiveModel over `theme_config`: template, main/link colors as validated hex, bilingual hero headline/subheading) maps onto the storefront's design tokens; logo and banner are Store attachments. Admin "Customize Theme" page with a live storefront iframe: unsaved changes go over `postMessage` (origin-checked both ways; preview responses allow framing only by the admin origin and skip analytics).
 42. ✅ **2 more templates.** `bold` (dark full-width banner, big type, category tiles) and `minimal` (type-led header, text category index, flat cards) alongside `classic`; home partial, page background and product card style switch on `theme.template`.
-43. **Reorder.** Clone accepted quote / paid order into new cart at current tier pricing. *Test:* service test.
+43. ✅ **Reorder.** "Order again" on an accepted quote or paid order: `Quotes::ReorderService` puts its products back in the quote cart (quoted quantity, at least today's MOQ), priced at current tiers; products no longer on sale are skipped and named.
 44. **Custom domains.** Admin field + DNS instructions; resolver already supports it. *Test:* integration test.
 45. **Postgres RLS.** Policies on tenant tables using `SET app.current_store_id` per request (around_action), app user non-superuser. *Test:* raw SQL cross-tenant read returns nothing.
 
