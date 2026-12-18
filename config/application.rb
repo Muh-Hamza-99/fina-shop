@@ -40,6 +40,10 @@ module FinaShop
     # How WhatsApp messages are sent (see app/services/whatsapp.rb).
     config.x.whatsapp_channel = "Whatsapp::DemoChannel"
 
+    # AI catalog import and copy suggestions (see app/services/ai.rb).
+    config.x.ai_client = "Ai::ClaudeClient"
+    config.x.ai_model = ENV.fetch("AI_MODEL", "claude-opus-5-5")
+
     # Public demo store (see app/lib/demo.rb and db/seeds/demo.rb).
     config.x.demo_mode = ENV.fetch("DEMO_MODE", "true") != "false"
     config.x.demo_store_subdomain = ENV.fetch("DEMO_STORE", "elshohail")

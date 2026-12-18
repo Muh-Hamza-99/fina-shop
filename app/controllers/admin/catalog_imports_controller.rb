@@ -2,13 +2,13 @@ class Admin::CatalogImportsController < Admin::BaseController
   before_action :set_import, only: %i[show publish]
 
   def new
-    @catalog_import = Current.store.catalog_imports.new
+    @catalog_import = Current.store.catalog_imports.new(source_kind: params[:source].presence_in(CatalogImport.source_kinds.keys) || "file")
   end
 
   def create
-    @catalog_import = Current.store.catalog_imports.new(source_kind: "file", file: params.dig(:catalog_import, :file), user: Current.user)
+    @catalog_import = Current.store.catalog_imports.new(import_params.merge(user: Current.user))
     if @catalog_import.save
-      Catalog::ParseImportJob.perform_later(@catalog_import)
+      (@catalog_import.source_file? ? Catalog::ParseImportJob : Catalog::AiImportJob).perform_later(@catalog_import)
       redirect_to admin_catalog_import_path(@catalog_import)
     else
       render :new, status: :unprocessable_entity
@@ -27,6 +27,12 @@ class Admin::CatalogImportsController < Admin::BaseController
   end
 
   private
+    def import_params
+      permitted = params.expect(catalog_import: %i[source_kind file source_text])
+      permitted[:source_kind] = "file" unless permitted[:source_kind].in?(CatalogImport.source_kinds.keys)
+      permitted
+    end
+
     def set_import
       @catalog_import = Current.store.catalog_imports.find(params[:id])
     end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_221351) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_225311) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -51,6 +51,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_221351) do
     t.string "status", default: "needs_review", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "low_confidence", default: false, null: false
     t.index ["catalog_import_id"], name: "index_catalog_import_rows_on_catalog_import_id"
     t.index ["product_id"], name: "index_catalog_import_rows_on_product_id"
   end

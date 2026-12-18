@@ -1,13 +1,36 @@
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+<% kind = @catalog_import.source_kind %>
+
+<nav class="mb-4 flex flex-wrap gap-2">
+  <% { "file" => t(".tabs.file"), "text" => t(".tabs.text"), "url" => t(".tabs.url") }.each do |source, label| %>
+    <%= link_to label, new_admin_catalog_import_path(source: source),
+          class: [ "rounded-full px-4 py-2 text-sm font-medium", kind == source ? "bg-ink text-white" : "bg-white" ] %>
+  <% end %>
+</nav>
 
 <%= form_with model: [ :admin, @catalog_import ], class: "panel max-w-2xl p-6" do |form| %>
-  <%= render "admin/shared/field", form: form, field: :file, label: t(".file"), hint: t(".file_hint") do %>
-    <%= form.file_field :file, required: true, accept: ".csv,.xlsx,.xls", class: "form-input" %>
+  <%= form.hidden_field :source_kind %>
+  <% if kind == "file" %>
+    <%= render "admin/shared/field", form: form, field: :file, label: t(".file"), hint: t(".file_hint") do %>
+      <%= form.file_field :file, required: true, accept: ".csv,.xlsx,.xls", class: "form-input" %>
+    <% end %>
+    <div class="mt-2 rounded-xl bg-mist p-4 text-sm text-muted">
+      <p class="font-medium text-ink"><%= t(".columns_title") %></p>
+      <p class="mt-1" dir="ltr">sku, name_ar, name_en, price, min_order_qty, category, stock, description_ar, description_en</p>
+      <p class="mt-1"><%= t(".columns_hint") %></p>
+    </div>
+    <%= form.submit t(".upload"), class: "btn-primary mt-5" %>
+  <% else %>
+    <% if kind == "url" %>
+      <%= render "admin/shared/field", form: form, field: :source_text, label: t(".url"), hint: t(".url_hint") do %>
+        <%= form.url_field :source_text, required: true, dir: "ltr", placeholder: "https://", class: "form-input" %>
+      <% end %>
+    <% else %>
+      <%= render "admin/shared/field", form: form, field: :source_text, label: t(".text"), hint: t(".text_hint") do %>
+        <%= form.text_area :source_text, required: true, rows: 12, dir: "auto", class: "form-input" %>
+      <% end %>
+    <% end %>
+    <p class="mt-2 rounded-xl bg-mist p-4 text-sm text-muted"><%= t(".ai_hint") %></p>
+    <%= form.submit t(".extract"), class: "btn-primary mt-5" %>
   <% end %>
-  <div class="mt-2 rounded-xl bg-mist p-4 text-sm text-muted">
-    <p class="font-medium text-ink"><%= t(".columns_title") %></p>
-    <p class="mt-1" dir="ltr">sku, name_ar, name_en, price, min_order_qty, category, stock, description_ar, description_en</p>
-    <p class="mt-1"><%= t(".columns_hint") %></p>
-  </div>
-  <%= form.submit t(".upload"), class: "btn-primary mt-5" %>
 <% end %>

@@ -3,7 +3,7 @@
 class CatalogImportRow < ApplicationRecord
   FIELDS = %w[sku name_ar name_en description_ar description_en price min_order_qty category stock].freeze
   BLOCKING = %w[name_required sku_required invalid_price invalid_quantity].freeze
-  WARNINGS = %w[missing_price missing_category].freeze
+  WARNINGS = %w[missing_price missing_category low_confidence].freeze
 
   belongs_to :catalog_import, inverse_of: :rows
   belongs_to :product, optional: true
@@ -31,6 +31,7 @@ class CatalogImportRow < ApplicationRecord
       found << (value(:price).blank? ? "missing_price" : ("invalid_price" unless price_halalas&.positive?))
       found << "invalid_quantity" if %i[min_order_qty stock].any? { |field| value(field).present? && !value(field).match?(/\A\d+\z/) }
       found << "missing_category" if value(:category).blank?
+      found << "low_confidence" if low_confidence?
       self.issues = found.compact
       self.status = issues.empty? ? "ready" : "needs_review" unless published?
     end

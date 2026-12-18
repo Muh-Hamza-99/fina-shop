@@ -6,7 +6,7 @@ class Admin::CatalogImportRowsController < Admin::BaseController
   end
 
   def update
-    @row.update!(data: @row.data.merge(params.expect(row: CatalogImportRow::FIELDS)))
+    @row.update!(data: @row.data.merge(params.expect(row: CatalogImportRow::FIELDS)), low_confidence: false)
     render partial: "admin/catalog_imports/row", locals: { row: @row }
   end
 

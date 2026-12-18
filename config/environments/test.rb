@@ -7,6 +7,7 @@ Rails.application.configure do
   # Integration tests default to www.example.com, which is the apex host.
   config.x.root_domain = "example.com"
   config.x.otp_deliverer = "Otp::TestDeliverer"
+  config.x.ai_client = "Ai::StubClient"
 
   # Settings specified here will take precedence over those in config/application.rb.
 

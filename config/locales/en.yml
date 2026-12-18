@@ -195,15 +195,27 @@ en:
         save: Save
     catalog_imports:
       new:
+        ai_hint: AI reads the products, fills in Arabic and English names and flags
+          anything it isn't sure about. Nothing is published until you review it.
         columns_hint: Arabic or English headers work too (e.g. اسم المنتج, السعر).
           Products with an existing SKU are updated instead of duplicated.
         columns_title: Recognized columns
+        extract: Extract products
         file: Excel (.xlsx, .xls) or CSV
         file_hint: First row must be the column headers.
         subtitle: Upload a spreadsheet of your products and review it before anything
           goes live.
+        tabs:
+          file: Spreadsheet
+          text: Paste text
+          url: From a website
+        text: Product list
+        text_hint: Paste a price list, a WhatsApp message or any text with your products.
         title: Import products
         upload: Upload and review
+        url: Page link
+        url_hint: A public page listing your products, like a price list or a supplier
+          catalog.
       publish:
         published:
           one: "%{count} product published"
@@ -672,6 +684,7 @@ en:
     issues:
       invalid_price: Price isn't a valid amount
       invalid_quantity: MOQ and stock must be whole numbers
+      low_confidence: 'AI wasn''t sure: check this row'
       missing_category: No category
       missing_price: No price
       name_required: Product name is required
