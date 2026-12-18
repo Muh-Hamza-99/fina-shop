@@ -6,6 +6,7 @@ class Admin::BaseController < ApplicationController
   layout "admin"
 
   before_action :set_current_store
+  include TenantIsolation
 
   private
     def set_current_store

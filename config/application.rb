@@ -31,6 +31,9 @@ module FinaShop
 
     # Root domain for host routing (see Hosts): apex = marketing/signup,
     # app.<root> = merchant admin, <slug>.<root> = storefronts.
+    # structure.sql keeps the row-level security policies (schema.rb can't express them).
+    config.active_record.schema_format = :sql
+
     config.x.root_domain = ENV.fetch("ROOT_DOMAIN", "fina.shop")
     # Merchants point their own domain here with a CNAME (see Domains::DnsCheck).
     config.x.custom_domain_target = ENV.fetch("CUSTOM_DOMAIN_TARGET", "stores.fina.shop")
