@@ -4,6 +4,7 @@ class Order < ApplicationRecord
   belongs_to :customer
   belongs_to :quote_request, optional: true
   has_many :items, -> { order(:position, :id) }, class_name: "OrderItem", inverse_of: :order, dependent: :delete_all
+  has_many :payment_transactions, dependent: :destroy
 
   enum :status, %w[pending_payment paid fulfilled canceled].index_by(&:itself), validate: true
 

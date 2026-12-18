@@ -14,6 +14,7 @@ class Store < ApplicationRecord
   has_many :customers, dependent: :destroy
   has_many :phone_otps, dependent: :delete_all
   has_many :whatsapp_messages, dependent: :delete_all
+  has_many :payment_transactions, dependent: :delete_all
 
   enum :subscription_status, %w[trialing active past_due canceled].index_by(&:itself), validate: true
 

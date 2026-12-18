@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_215309) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_215634) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -106,6 +106,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_215309) do
     t.index ["store_id", "number"], name: "index_orders_on_store_id_and_number", unique: true
     t.index ["store_id", "status", "created_at"], name: "index_orders_on_store_id_and_status_and_created_at"
     t.index ["store_id"], name: "index_orders_on_store_id"
+  end
+
+  create_table "payment_transactions", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "order_id", null: false
+    t.string "provider", null: false
+    t.string "method_type", null: false
+    t.string "external_id"
+    t.string "status", default: "initiated", null: false
+    t.bigint "amount_halalas", null: false
+    t.string "currency", default: "SAR", null: false
+    t.string "checkout_url"
+    t.string "idempotency_key", null: false
+    t.jsonb "metadata", default: {}, null: false
+    t.jsonb "raw_response", default: {}, null: false
+    t.datetime "paid_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["idempotency_key"], name: "index_payment_transactions_on_idempotency_key", unique: true
+    t.index ["order_id"], name: "index_payment_transactions_on_order_id"
+    t.index ["provider", "external_id"], name: "index_payment_transactions_on_provider_and_external_id", unique: true
+    t.index ["store_id"], name: "index_payment_transactions_on_store_id"
   end
 
   create_table "phone_otps", force: :cascade do |t|
@@ -316,6 +338,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_215309) do
   add_foreign_key "orders", "customers"
   add_foreign_key "orders", "quote_requests"
   add_foreign_key "orders", "stores"
+  add_foreign_key "payment_transactions", "orders"
+  add_foreign_key "payment_transactions", "stores"
   add_foreign_key "phone_otps", "stores"
   add_foreign_key "price_tiers", "products", on_delete: :cascade
   add_foreign_key "products", "categories", on_delete: :nullify
