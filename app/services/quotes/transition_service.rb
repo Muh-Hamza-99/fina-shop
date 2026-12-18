@@ -37,6 +37,7 @@ module Quotes
         Order.from_quote!(@quote_request) if @event == :accept
       end
       Broadcaster.changed(@quote_request)
+      Whatsapp::NotifyQuoteJob.perform_later(@quote_request) if @event == :quote
       @quote_request
     end
 

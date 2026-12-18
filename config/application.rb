@@ -36,5 +36,8 @@ module FinaShop
     # How buyer sign-in codes are sent (see app/services/otp.rb). Development also shows the code on screen.
     config.x.otp_deliverer = "Otp::LogDeliverer"
     config.x.show_otp_codes = false
+
+    # How WhatsApp messages are sent (see app/services/whatsapp.rb).
+    config.x.whatsapp_channel = "Whatsapp::DemoChannel"
   end
 end

@@ -60,7 +60,7 @@
 26. ✅ **Expiry sweep.** `Quotes::ExpireJob` expires `quoted` requests past `expires_at` through the transition service (system actor, logged, broadcast); scheduled every 15 minutes in `config/recurring.yml` (production).
 
 ## Milestone 5 — WhatsApp (simulator first)
-27. **`whatsapp_messages` + channel abstraction.** `Whatsapp::Channel` interface; `Whatsapp::DemoAdapter` stores outbound messages locally. `Whatsapp::NotifyJob` enqueued on quote `quoted` with interactive buttons payload (Accept/Reject/Request Revision, button ids embed quote token). *Test:* job test creates outbound message with 3 buttons.
+27. ✅ **`whatsapp_messages` + channel abstraction.** `whatsapp_messages` (store, quote_request, unique `wa_message_id`, direction, phone, delivery_status, message_kind, body, raw_payload). `Whatsapp.channel` from `config.x.whatsapp_channel` (`Whatsapp::DemoChannel` for now). Sending a quote enqueues `Whatsapp::NotifyQuoteJob`, which stores and delivers a Cloud API interactive message (bilingual body + link, buttons `accept:/reject:/revise:<token>`).
 28. **Demo WhatsApp simulator panel.** Admin `app.fina.shop/demo/whatsapp`: phone-styled thread (Turbo Stream), clickable buttons post simulated inbound payload through the **same** `Whatsapp::InboundProcessor` used by real webhooks → TransitionService. *Test:* system test click "Accept Quote" → quote accepted, dashboard updates.
 
 ## Milestone 6 — Payments (demo) & ZATCA → **end-to-end demo complete**
