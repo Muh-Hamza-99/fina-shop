@@ -25,6 +25,14 @@ module Payments
         pending: invoice["status"].in?(%w[initiated]) }
     end
 
+    # Refunds each paid payment on the invoice in full.
+    def refund(transaction)
+      invoice = Http.request(:get, "#{API}/invoices/#{transaction.external_id}", basic_auth: auth)
+      Array(invoice["payments"]).select { |payment| payment["status"] == "paid" }.each do |payment|
+        Http.request(:post, "#{API}/payments/#{payment["id"]}/refund", basic_auth: auth, body: { amount: payment["amount"] })
+      end
+    end
+
     private
       def auth = [ Payments.setting(:moyasar, :secret_key), "" ]
   end

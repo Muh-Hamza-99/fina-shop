@@ -489,6 +489,13 @@ ar:
         title: إعداد متجرك
       update:
         completed: متجرك جاهز. شارك رابط متجرك مع عملائك!
+    order_actions:
+      cancel:
+        canceled: تم إلغاء الطلب
+        refund_failed: لم يتم الاسترداد، لذلك لم يُلغَ الطلب. حاول بعد قليل.
+      fulfill:
+        capture_failed: تعذر تحصيل دفعة تابي. حاول بعد قليل.
+        fulfilled: تم تحديد الطلب كمُسلَّم
     passwords:
       create:
         reset_link_sent: إذا كان البريد الإلكتروني مسجلاً، ستتلقى رابط إعادة تعيين
@@ -643,12 +650,17 @@ ar:
         total: الإجمالي
       show:
         back: العودة للقائمة
+        cancel_confirm: إلغاء هذا الطلب؟
+        cancel_order: إلغاء الطلب
+        cancel_paid_confirm: إلغاء هذا الطلب واسترداد المبلغ للمشتري؟ ستُعاد الكميات
+          إلى المخزون.
         city: المدينة
         customer_info: معلومات العميل
         customer_notes: ملاحظات العميل
         discount: الخصم (ر.س) - اختياري
         discount_label: الخصم
         line_total: الإجمالي
+        mark_fulfilled: تم التسليم
         message: رسالة للعميل (اختياري)
         message_placeholder: أي ملاحظات أو تفاصيل تريد إرسالها للعميل مع عرض السعر...
         order: الطلب %{number}

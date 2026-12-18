@@ -444,6 +444,14 @@ en:
         title: Set up your store
       update:
         completed: Your store is ready. Share your storefront link with buyers!
+    order_actions:
+      cancel:
+        canceled: Order canceled
+        refund_failed: The refund didn't go through, so the order wasn't canceled.
+          Try again shortly.
+      fulfill:
+        capture_failed: Couldn't collect the Tabby payment. Try again shortly.
+        fulfilled: Order marked fulfilled
     passwords:
       create:
         reset_link_sent: If the email is registered, you'll receive a password reset
@@ -597,12 +605,17 @@ en:
         total: Total
       show:
         back: Back to list
+        cancel_confirm: Cancel this order?
+        cancel_order: Cancel order
+        cancel_paid_confirm: Cancel this order and refund the buyer? Stock will be
+          added back.
         city: City
         customer_info: Customer Info
         customer_notes: Customer Notes
         discount: Discount (SAR) - Optional
         discount_label: Discount
         line_total: Total
+        mark_fulfilled: Mark fulfilled
         message: Message to Customer (Optional)
         message_placeholder: Any notes or details to send with the quote...
         order: Order %{number}

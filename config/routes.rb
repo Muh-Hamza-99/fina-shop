@@ -39,6 +39,10 @@ Rails.application.routes.draw do
       resource :analytics, only: :show
       resource :theme, only: %i[show update]
       resource :store_settings, only: %i[show update]
+      resources :orders, only: [] do
+        post :fulfill, to: "order_actions#fulfill"
+        post :cancel, to: "order_actions#cancel"
+      end
       resource :domain_check, only: :show
       resource :onboarding, only: %i[show update]
       resource :billing, only: :show

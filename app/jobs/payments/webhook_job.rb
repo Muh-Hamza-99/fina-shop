@@ -19,6 +19,7 @@ module Payments
       def external_id(event)
         case event.provider
         when "moyasar" then event.payload.dig("data", "invoice_id")
+        when "tabby" then event.payload["id"]
         end
       end
   end

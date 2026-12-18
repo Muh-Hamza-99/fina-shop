@@ -15,9 +15,16 @@
     <% if (order = @quote_request.order) %>
       <span class="chip" id="order_number"><%= t(".order", number: order.number) %></span>
       <%= badge t("orders.statuses.#{order.status}"), order.paid? ? :positive : :warning %>
-      <% if order.paid? %>
+      <% if order.paid? || order.fulfilled? %>
         <%= link_to t(".receipt"), storefront_quote_receipt_url(@quote_request.public_token, host: Hosts.store_host(Current.store)),
               target: "_blank", rel: "noopener", class: "link-subtle text-sm" %>
+      <% end %>
+      <% if order.paid? %>
+        <%= button_to t(".mark_fulfilled"), admin_order_fulfill_path(order), class: "btn btn-sm", id: "fulfill_order" %>
+      <% end %>
+      <% if order.paid? || order.pending_payment? %>
+        <%= button_to t(".cancel_order"), admin_order_cancel_path(order), class: "link-subtle text-sm text-red-600", id: "cancel_order",
+              form: { data: { turbo_confirm: order.paid? ? t(".cancel_paid_confirm") : t(".cancel_confirm") } } %>
       <% end %>
     <% end %>
     <%= quote_status_badge(@quote_request) %>
