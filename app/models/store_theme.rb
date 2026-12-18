@@ -4,7 +4,7 @@ class StoreTheme
   include ActiveModel::Model
   include ActiveModel::Attributes
 
-  TEMPLATES = %w[classic].freeze
+  TEMPLATES = %w[classic bold minimal].freeze
   HEX = /\A#\h{6}\z/
 
   attribute :template, :string, default: "classic"

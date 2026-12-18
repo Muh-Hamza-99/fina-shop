@@ -82,7 +82,7 @@
   }
   .btn-lime {
     @apply border-lime-strong bg-lime;
-    box-shadow: 0 0 0 5px rgb(227 255 143 / 0.45), var(--shadow-soft);
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-lime) 45%, transparent), var(--shadow-soft);
   }
   .btn-dark {
     @apply border-[#2A2C30] bg-black text-white;
@@ -93,7 +93,7 @@
   /* Primary action in forms and admin screens. */
   .btn-primary {
     @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full border border-lime-strong bg-lime px-5 py-2.5 text-sm font-medium text-ink transition-transform hover:-translate-y-px;
-    box-shadow: 0 0 0 4px rgb(227 255 143 / 0.45), var(--shadow-soft);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-lime) 45%, transparent), var(--shadow-soft);
   }
 
   .chip {

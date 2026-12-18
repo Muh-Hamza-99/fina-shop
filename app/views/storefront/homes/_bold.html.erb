@@ -1,0 +1,42 @@
+<%# locals: (theme:, featured:, products:) -%>
+<%# Bold: a dark full-width banner, big left-aligned type and large category tiles. %>
+<% subtitle = theme.hero_subtitle || Current.store.description %>
+<section class="relative overflow-hidden rounded-[28px] bg-navy px-8 py-16 text-white md:px-14 md:py-24" id="store_hero" data-template="bold">
+  <% if Current.store.hero_image.attached? %>
+    <%= image_tag Current.store.hero_image, alt: "", class: "absolute inset-0 size-full object-cover opacity-40" %>
+  <% end %>
+  <div class="relative max-w-3xl">
+    <span class="inline-block h-1.5 w-16 rounded-full bg-lime"></span>
+    <h1 class="mt-6 text-5xl leading-[1.05] md:text-7xl" data-theme-preview-target="heroTitle" data-fallback="<%= Current.store.name %>">
+      <%= theme.hero_title || Current.store.name %>
+    </h1>
+    <p class="mt-6 max-w-xl text-lg text-navy-text" data-theme-preview-target="heroSubtitle" data-fallback="<%= Current.store.description %>"
+       <%= "hidden" if subtitle.blank? %>><%= subtitle %></p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#all_products" class="btn btn-lime"><%= t(".browse") %></a>
+      <%= link_to t("storefront.layout.quick_order"), storefront_quick_order_path, class: "btn border-white/30 bg-white/10 text-white" %>
+    </div>
+  </div>
+</section>
+
+<% if visible_categories.any? %>
+  <section class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+    <% visible_categories.each do |category| %>
+      <%= link_to storefront_category_path(category), class: "group flex min-h-28 items-end rounded-[20px] bg-lime p-5 transition hover:bg-lime-strong" do %>
+        <span class="font-display text-xl font-bold text-ink"><%= category.name %></span>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>
+
+<% if featured.any? %>
+  <section class="mt-14">
+    <h2 class="mb-5 text-3xl"><%= t("storefront.homes.show.featured") %></h2>
+    <%= render "storefront/shared/product_grid", products: featured %>
+  </section>
+<% end %>
+
+<section class="mt-14" id="all_products">
+  <h2 class="mb-5 text-3xl"><%= t("storefront.homes.show.all_products") %></h2>
+  <%= render "storefront/shared/product_grid", products: products %>
+</section>

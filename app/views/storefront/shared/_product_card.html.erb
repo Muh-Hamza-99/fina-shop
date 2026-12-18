@@ -1,5 +1,9 @@
 <%# locals: (product:) -%>
-<%= link_to storefront_product_path(product), class: "group flex flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-soft transition hover:-translate-y-0.5", id: dom_id(product, :card) do %>
+<% card_style = {
+     "bold" => "rounded-[20px] border-2 border-ink bg-white",
+     "minimal" => "rounded-xl border border-line bg-white"
+   }.fetch(Current.store.theme.template, "rounded-[24px] border border-line bg-white shadow-soft") %>
+<%= link_to storefront_product_path(product), class: "group flex flex-col overflow-hidden transition hover:-translate-y-0.5 #{card_style}", id: dom_id(product, :card) do %>
   <% if (image = product.images.first) %>
     <%= image_tag image, alt: product.name, class: "aspect-square w-full bg-mist object-cover" %>
   <% else %>

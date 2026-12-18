@@ -703,7 +703,9 @@ en:
         template: Template
         title: Customize Theme
       templates:
+        bold: Bold
         classic: Classic
+        minimal: Minimal
       update:
         saved: Theme saved
     whatsapp_simulators:
@@ -1024,6 +1026,8 @@ en:
         declined: The payment was declined. Try again or choose another method.
         paid: Payment received. Thank you!
     homes:
+      bold:
+        browse: Browse products
       show:
         all_products: All Products
         eyebrow: Wholesale store

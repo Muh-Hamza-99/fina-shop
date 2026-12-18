@@ -4,7 +4,7 @@
     <%= render "layouts/head" %>
   </head>
 
-  <body class="bg-glow min-h-screen" style="<%= Current.store.theme.css_variables %>"
+  <body class="min-h-screen <%= { "bold" => "bg-canvas", "minimal" => "bg-white" }.fetch(Current.store.theme.template, "bg-glow") %>" style="<%= Current.store.theme.css_variables %>"
         <%= tag.attributes(data: { controller: "theme-preview", theme_preview_origin_value: admin_origin }) if theme_preview? %>>
     <%= render "shared/toasts" %>
 

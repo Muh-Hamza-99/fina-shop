@@ -753,7 +753,9 @@ ar:
         template: القالب
         title: تخصيص المظهر
       templates:
+        bold: جريء
         classic: كلاسيكي
+        minimal: بسيط
       update:
         saved: تم حفظ التصميم
     whatsapp_simulators:
@@ -1076,6 +1078,8 @@ ar:
         declined: تم رفض الدفعة. حاول مرة أخرى أو اختر طريقة أخرى.
         paid: تم استلام الدفعة. شكراً لك!
     homes:
+      bold:
+        browse: تصفح المنتجات
       show:
         all_products: جميع المنتجات
         eyebrow: متجر جملة

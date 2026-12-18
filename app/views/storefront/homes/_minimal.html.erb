@@ -1,0 +1,33 @@
+<%# locals: (theme:, featured:, products:) -%>
+<%# Minimal: quiet type-led header, categories as a text index, products first. %>
+<% subtitle = theme.hero_subtitle || Current.store.description %>
+<section class="grid gap-8 border-b border-line pb-10 md:grid-cols-[1fr_auto] md:items-end" id="store_hero" data-template="minimal">
+  <div>
+    <h1 class="text-3xl md:text-4xl" data-theme-preview-target="heroTitle" data-fallback="<%= Current.store.name %>"><%= theme.hero_title || Current.store.name %></h1>
+    <p class="mt-3 max-w-xl text-muted" data-theme-preview-target="heroSubtitle" data-fallback="<%= Current.store.description %>"
+       <%= "hidden" if subtitle.blank? %>><%= subtitle %></p>
+  </div>
+  <% if Current.store.hero_image.attached? %>
+    <%= image_tag Current.store.hero_image, alt: "", class: "h-32 w-full rounded-xl object-cover md:w-72" %>
+  <% end %>
+</section>
+
+<% if visible_categories.any? %>
+  <nav class="flex flex-wrap gap-x-6 gap-y-2 border-b border-line py-4 text-sm" aria-label="<%= t("storefront.layout.categories") %>">
+    <% visible_categories.each do |category| %>
+      <%= link_to category.name, storefront_category_path(category), class: "text-muted underline-offset-4 hover:text-indigo hover:underline" %>
+    <% end %>
+  </nav>
+<% end %>
+
+<% if featured.any? %>
+  <section class="mt-10">
+    <h2 class="mb-4 text-xl"><%= t("storefront.homes.show.featured") %></h2>
+    <%= render "storefront/shared/product_grid", products: featured %>
+  </section>
+<% end %>
+
+<section class="mt-10">
+  <h2 class="mb-4 text-xl"><%= t("storefront.homes.show.all_products") %></h2>
+  <%= render "storefront/shared/product_grid", products: products %>
+</section>
