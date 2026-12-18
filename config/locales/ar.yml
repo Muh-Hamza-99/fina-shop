@@ -813,7 +813,43 @@ ar:
         quantity: الكمية
         requested_price: السعر عند الطلب
         sent_on: أُرسل %{date}
+        view_quotation: عرض السعر
         your_notes: ملاحظاتك
+    quotes:
+      accept:
+        accepted: تم قبول عرض السعر.
+      not_available: لم يعد بالإمكان تعديل عرض السعر هذا.
+      reject:
+        rejected: تم رفض عرض السعر.
+      revise:
+        revision_requested: تم إرسال طلب التعديل إلى المتجر.
+      show:
+        accept: قبول عرض السعر
+        accept_confirm: هل تريد قبول عرض السعر هذا بمبلغ %{total}؟
+        awaiting_quote: يقوم المتجر بإعداد عرض السعر. سنخبرك عندما يكون جاهزاً.
+        discount: الخصم
+        eyebrow: عرض سعر
+        for_customer: مُعد لـ %{name}
+        line_total: الإجمالي
+        message_from: رسالة من %{store}
+        product: المنتج
+        quantity: الكمية
+        reject: رفض عرض السعر
+        reject_label: رفض عرض السعر
+        reject_placeholder: السبب (اختياري)
+        revise: إرسال الطلب
+        revise_label: طلب تعديل
+        revise_placeholder: أخبر المتجر بما تريد تعديله (الكميات، السعر، التوصيل…)
+        shipping: تكلفة الشحن
+        state_accepted: لقد قبلت عرض السعر هذا.
+        state_expired: انتهت صلاحية عرض السعر هذا. أرسل طلباً جديداً للحصول على أسعار
+          محدثة.
+        state_rejected: لقد رفضت عرض السعر هذا.
+        subtotal: المجموع الفرعي
+        total: الإجمالي
+        unit_price: سعر الوحدة
+        valid_until: عرض السعر هذا صالح حتى %{date}.
+        vat: ضريبة القيمة المضافة (15%)
     shared:
       cart_count:
         quote: طلب التسعير

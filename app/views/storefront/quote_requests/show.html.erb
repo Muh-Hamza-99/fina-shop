@@ -8,7 +8,12 @@
       <h1 class="text-4xl"><bdi dir="ltr"><%= @quote_request.reference_code %></bdi></h1>
       <p class="mt-1 text-muted"><%= t(".sent_on", date: l(@quote_request.created_at, format: :long)) %></p>
     </div>
-    <%= quote_status_badge(@quote_request) %>
+    <div class="flex items-center gap-3">
+      <%= quote_status_badge(@quote_request) %>
+      <% unless @quote_request.submitted? || @quote_request.viewed? %>
+        <%= link_to t(".view_quotation"), storefront_quote_path(@quote_request.public_token), class: "btn-primary" %>
+      <% end %>
+    </div>
   </div>
 
   <% if @quote_request.submitted? %>

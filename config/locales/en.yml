@@ -788,7 +788,45 @@ en:
         quantity: Quantity
         requested_price: Price when requested
         sent_on: Sent %{date}
+        view_quotation: View quotation
         your_notes: Your notes
+    quotes:
+      accept:
+        accepted: Quotation accepted.
+      not_available: This quotation can't be changed anymore.
+      reject:
+        rejected: Quotation declined.
+      revise:
+        revision_requested: Your change request was sent to the store.
+      show:
+        accept: Accept quotation
+        accept_confirm: Accept this quotation for %{total}?
+        awaiting_quote: The store is preparing your quotation. We'll let you know
+          when it's ready.
+        discount: Discount
+        eyebrow: Quotation
+        for_customer: Prepared for %{name}
+        line_total: Total
+        message_from: Message from %{store}
+        product: Product
+        quantity: Quantity
+        reject: Reject quotation
+        reject_label: Decline quotation
+        reject_placeholder: Reason (optional)
+        revise: Send request
+        revise_label: Request changes
+        revise_placeholder: Tell the store what you'd like changed (quantities, price,
+          delivery…)
+        shipping: Shipping
+        state_accepted: You accepted this quotation.
+        state_expired: This quotation has expired. Send a new request to get updated
+          prices.
+        state_rejected: You declined this quotation.
+        subtotal: Subtotal
+        total: Total
+        unit_price: Unit price
+        valid_until: This quotation is valid until %{date}.
+        vat: VAT (15%)
     shared:
       cart_count:
         quote: Quote

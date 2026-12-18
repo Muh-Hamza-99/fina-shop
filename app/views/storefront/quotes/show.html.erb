@@ -1,0 +1,83 @@
+<% content_for :title, "#{@quote_request.reference_code} | #{Current.store.name}" %>
+<% quote = @quote_request %>
+<% expired = quote.quoted? && quote.expires_at&.past? %>
+
+<div class="mx-auto max-w-3xl">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <span class="eyebrow"><%= t(".eyebrow") %></span>
+      <h1 class="mt-3 text-4xl"><bdi dir="ltr"><%= quote.reference_code %></bdi></h1>
+      <p class="mt-1 text-muted"><%= t(".for_customer", name: quote.customer.display_name) %></p>
+    </div>
+    <%= quote_status_badge(quote) %>
+  </div>
+
+  <% if quote.submitted? || quote.viewed? || quote.revised? %>
+    <div class="panel mt-6 p-6" id="quote_state"><p class="font-medium"><%= t(".awaiting_quote") %></p></div>
+  <% else %>
+    <section class="mt-6 overflow-hidden rounded-[24px] bg-white">
+      <table class="w-full text-sm" id="quote_lines">
+        <thead class="border-b border-line text-muted">
+          <tr>
+            <th class="px-5 py-3 text-start font-medium"><%= t(".product") %></th>
+            <th class="px-5 py-3 text-start font-medium"><%= t(".quantity") %></th>
+            <th class="px-5 py-3 text-start font-medium"><%= t(".unit_price") %></th>
+            <th class="px-5 py-3 text-end font-medium"><%= t(".line_total") %></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          <% quote.items.each do |item| %>
+            <tr>
+              <td class="px-5 py-3"><p class="font-medium"><%= item.name %></p><p class="text-xs text-muted"><bdi dir="ltr"><%= item.sku_snapshot %></bdi></p></td>
+              <td class="px-5 py-3"><%= number_with_delimiter(item.quoted_qty) %></td>
+              <td class="px-5 py-3"><%= sar(item.quoted_unit_price_halalas) %></td>
+              <td class="px-5 py-3 text-end font-semibold"><%= sar(item.line_total_halalas) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <dl class="grid gap-1.5 border-t border-line p-5 text-sm">
+        <div class="flex justify-between"><dt class="text-muted"><%= t(".subtotal") %></dt><dd><%= sar(quote.subtotal_halalas) %></dd></div>
+        <% if quote.discount_halalas.positive? %><div class="flex justify-between"><dt class="text-muted"><%= t(".discount") %></dt><dd>−<%= sar(quote.discount_halalas) %></dd></div><% end %>
+        <% if quote.shipping_halalas.positive? %><div class="flex justify-between"><dt class="text-muted"><%= t(".shipping") %></dt><dd><%= sar(quote.shipping_halalas) %></dd></div><% end %>
+        <div class="flex justify-between"><dt class="text-muted"><%= t(".vat") %></dt><dd><%= sar(quote.vat_halalas) %></dd></div>
+        <div class="flex justify-between border-t border-line pt-2 font-display text-xl font-bold"><dt><%= t(".total") %></dt><dd id="quote_total"><%= sar(quote.total_halalas) %></dd></div>
+      </dl>
+    </section>
+
+    <% if quote.merchant_notes.present? %>
+      <div class="panel mt-4 p-5">
+        <p class="text-sm font-medium"><%= t(".message_from", store: Current.store.name) %></p>
+        <p class="mt-1 whitespace-pre-line text-muted"><%= quote.merchant_notes %></p>
+      </div>
+    <% end %>
+
+    <% if quote.quoted? && !expired %>
+      <% if quote.expires_at %><p class="mt-4 text-sm text-muted"><%= t(".valid_until", date: l(quote.expires_at.to_date, format: :long)) %></p><% end %>
+      <div class="mt-6 grid gap-4 md:grid-cols-2" id="quote_actions">
+        <div class="panel p-5 md:col-span-2">
+          <%= button_to t(".accept"), accept_storefront_quote_path(quote.public_token), class: "btn btn-lime w-full",
+                form: { data: { turbo_confirm: t(".accept_confirm", total: sar(quote.total_halalas)) } } %>
+        </div>
+        <%= form_with url: revise_storefront_quote_path(quote.public_token), class: "panel p-5" do |form| %>
+          <%= form.label :note, t(".revise_label"), class: "font-medium" %>
+          <%= form.text_area :note, rows: 3, required: true, placeholder: t(".revise_placeholder"), class: "form-input" %>
+          <%= form.submit t(".revise"), class: "btn btn-sm mt-3" %>
+        <% end %>
+        <%= form_with url: reject_storefront_quote_path(quote.public_token), class: "panel p-5" do |form| %>
+          <%= form.label :reason, t(".reject_label"), class: "font-medium" %>
+          <%= form.text_area :reason, rows: 3, placeholder: t(".reject_placeholder"), class: "form-input" %>
+          <%= form.submit t(".reject"), class: "btn btn-sm mt-3 text-red-600" %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="panel mt-6 p-5" id="quote_state">
+        <p class="font-medium">
+          <% if expired || quote.expired? %><%= t(".state_expired") %>
+          <% elsif quote.accepted? || quote.converted_to_order? %><%= t(".state_accepted") %>
+          <% elsif quote.rejected? %><%= t(".state_rejected") %><% end %>
+        </p>
+      </div>
+    <% end %>
+  <% end %>
+</div>
