@@ -8,6 +8,7 @@ Rails.application.configure do
   config.x.root_domain = "example.com"
   config.x.otp_deliverer = "Otp::TestDeliverer"
   config.x.ai_client = "Ai::StubClient"
+  config.x.pdf_renderer = "Pdf::StubRenderer"
 
   # Settings specified here will take precedence over those in config/application.rb.
 

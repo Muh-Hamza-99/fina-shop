@@ -1,0 +1,4 @@
+<%= t(".body", locale: :ar, number: @order.number, total: Halalas.format(@order.total_halalas, locale: :ar)) %>
+<%= t(".body", locale: :en, number: @order.number, total: Halalas.format(@order.total_halalas, locale: :en)) %>
+
+<%= @link %>

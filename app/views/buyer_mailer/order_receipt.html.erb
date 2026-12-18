@@ -1,0 +1,4 @@
+<% total_ar, total_en = Halalas.format(@order.total_halalas, locale: :ar), Halalas.format(@order.total_halalas, locale: :en) %>
+<p style="margin:0 0 8px;"><%= t(".body", locale: :ar, number: @order.number, total: total_ar) %></p>
+<p dir="ltr" style="margin:0 0 20px;color:#5A6072;text-align:left;"><%= t(".body", locale: :en, number: @order.number, total: total_en) %></p>
+<p style="margin:0;"><a href="<%= @link %>" style="display:inline-block;background:#E3FF8F;color:#0E1116;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;"><%= t(".cta", locale: :ar) %> · <%= t(".cta", locale: :en) %></a></p>

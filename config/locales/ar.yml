@@ -14,6 +14,7 @@ ar:
         city: المدينة
         company_name: الشركة
         district: الحي
+        email: البريد الإلكتروني
         name: الاسم الكامل
         phone: رقم الجوال
         postal_code: الرمز البريدي
@@ -791,6 +792,17 @@ ar:
         title: محاكي واتساب
         viewing_as: تعرض كـ %{name}
   app_name: FinaShop
+  buyer_mailer:
+    order_receipt:
+      body: شكراً لك، استلمنا دفعتك للطلب %{number} (%{total}). الفاتورة الضريبية
+        مرفقة.
+      cta: عرض الفاتورة
+      subject: الفاتورة الضريبية للطلب %{number}
+    quote_ready:
+      body: 'عرض السعر %{reference} جاهز. الإجمالي: %{total} شامل الضريبة. ملف PDF
+        مرفق.'
+      cta: عرض عرض السعر
+      subject: عرض السعر %{reference}
   catalog_imports:
     fields:
       category: التصنيف
@@ -996,6 +1008,8 @@ ar:
         company_name: الشركة
         details: بياناتك
         details_hint: تُحفظ مع طلبات التسعير ليعرف المتجر من يشتري.
+        email: البريد الإلكتروني
+        email_hint: اختياري. سنرسل لك عروض الأسعار والفواتير بالبريد أيضاً.
         my_requests: طلباتي
         name: الاسم الكامل
         save: حفظ التغييرات

@@ -5,7 +5,7 @@ class Storefront::AccountsController < Storefront::BaseController
   end
 
   def update
-    if Current.customer.update(params.expect(customer: %i[ name company_name vat_number city ]))
+    if Current.customer.update(params.expect(customer: %i[ name company_name email vat_number city ]))
       redirect_to storefront_account_path, notice: t(".updated")
     else
       render :show, status: :unprocessable_entity

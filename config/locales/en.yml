@@ -14,6 +14,7 @@ en:
         city: City
         company_name: Company
         district: District
+        email: Email
         name: Full Name
         phone: Phone Number
         postal_code: Postal Code
@@ -745,6 +746,17 @@ en:
         title: WhatsApp simulator
         viewing_as: Viewing as %{name}
   app_name: FinaShop
+  buyer_mailer:
+    order_receipt:
+      body: Thank you, we received your payment for order %{number} (%{total}). Your
+        tax invoice is attached.
+      cta: View invoice
+      subject: Tax invoice for order %{number}
+    quote_ready:
+      body: 'Your quotation %{reference} is ready. Total: %{total} incl. VAT. The
+        PDF is attached.'
+      cta: View quotation
+      subject: Quotation %{reference}
   catalog_imports:
     fields:
       category: Category
@@ -953,6 +965,8 @@ en:
         company_name: Company
         details: Your details
         details_hint: Saved with your quote requests so the store knows who's buying.
+        email: Email
+        email_hint: Optional. We'll also email your quotations and invoices.
         my_requests: My requests
         name: Full Name
         save: Save Changes

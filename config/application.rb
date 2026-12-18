@@ -45,6 +45,11 @@ module FinaShop
     # How WhatsApp messages are sent (see app/services/whatsapp.rb).
     config.x.whatsapp_channel = ENV["WHATSAPP_CHANNEL"] == "cloud" ? "Whatsapp::CloudApiClient" : "Whatsapp::DemoChannel"
 
+    # Sender for all email (store emails show the store name and reply to the store).
+    config.x.mail_from = ENV.fetch("MAIL_FROM", "no-reply@fina.shop")
+    # Renders quote and invoice PDFs (see app/services/pdf.rb).
+    config.x.pdf_renderer = "Pdf::ChromeRenderer"
+
     # AI catalog import and copy suggestions (see app/services/ai.rb).
     config.x.ai_client = "Ai::ClaudeClient"
     config.x.ai_model = ENV.fetch("AI_MODEL", "claude-opus-5-5")

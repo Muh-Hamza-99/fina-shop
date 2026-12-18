@@ -10,9 +10,11 @@ class Customer < ApplicationRecord
 
   normalizes :phone, with: ->(value) { PhoneNumber.normalize(value) }
   normalizes :name, :company_name, with: ->(value) { value.squish.presence }
+  normalizes :email, with: ->(value) { value.strip.downcase.presence }
   normalizes :vat_number, with: ->(value) { value.gsub(/\s/, "").presence }
 
   validates :phone, presence: true, format: { with: PhoneNumber::E164 }, uniqueness: { scope: :store_id }
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_nil: true
   validates :vat_number, format: { with: /\A3\d{13}3\z/ }, allow_nil: true
 
   scope :search, ->(query) {

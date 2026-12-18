@@ -1,0 +1,4 @@
+<%= t(".body", locale: :ar, reference: @quote_request.reference_code, total: Halalas.format(@quote_request.total_halalas, locale: :ar)) %>
+<%= t(".body", locale: :en, reference: @quote_request.reference_code, total: Halalas.format(@quote_request.total_halalas, locale: :en)) %>
+
+<%= @link %>

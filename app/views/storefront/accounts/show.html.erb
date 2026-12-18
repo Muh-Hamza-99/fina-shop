@@ -23,6 +23,9 @@
       <%= render "admin/shared/field", form: form, field: :company_name, label: t(".company_name") do %>
         <%= form.text_field :company_name, autocomplete: "organization", class: "form-input" %>
       <% end %>
+      <%= render "admin/shared/field", form: form, field: :email, label: t(".email"), hint: t(".email_hint") do %>
+        <%= form.email_field :email, autocomplete: "email", dir: "ltr", class: "form-input" %>
+      <% end %>
       <%= render "admin/shared/field", form: form, field: :vat_number, label: t(".vat_number") do %>
         <%= form.text_field :vat_number, inputmode: "numeric", dir: "ltr", class: "form-input" %>
       <% end %>

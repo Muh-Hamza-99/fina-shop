@@ -11,6 +11,7 @@ module Whatsapp
         phone: quote_request.customer.phone, message_kind: "interactive", body: message.body, raw_payload: message.payload)
       Whatsapp.channel.deliver(record)
       Whatsapp::Broadcaster.changed(record)
+      BuyerMailer.with(quote_request: quote_request).quote_ready.deliver_later if quote_request.customer.email.present?
     end
   end
 end

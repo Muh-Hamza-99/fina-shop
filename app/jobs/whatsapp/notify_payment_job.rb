@@ -17,6 +17,7 @@ module Whatsapp
             Halalas.format(order.total_halalas, locale: :ar), link) })
       Whatsapp.channel.deliver(record)
       Whatsapp::Broadcaster.changed(record)
+      BuyerMailer.with(order: order).order_receipt.deliver_later if order.customer.email.present?
     end
   end
 end
