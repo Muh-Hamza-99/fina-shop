@@ -805,7 +805,8 @@ CREATE TABLE public.stores (
     updated_at timestamp(6) without time zone NOT NULL,
     quote_sequence integer DEFAULT 0 NOT NULL,
     order_sequence integer DEFAULT 0 NOT NULL,
-    onboarding_completed_at timestamp(6) without time zone
+    onboarding_completed_at timestamp(6) without time zone,
+    whatsapp_phone_number_id character varying
 );
 
 
@@ -863,6 +864,41 @@ CREATE SEQUENCE public.users_id_seq
 --
 
 ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
+
+
+--
+-- Name: webhook_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.webhook_events (
+    id bigint NOT NULL,
+    provider character varying NOT NULL,
+    external_id character varying NOT NULL,
+    payload jsonb DEFAULT '{}'::jsonb NOT NULL,
+    processed_at timestamp(6) without time zone,
+    error text,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: webhook_events_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.webhook_events_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: webhook_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.webhook_events_id_seq OWNED BY public.webhook_events.id;
 
 
 --
@@ -1051,6 +1087,13 @@ ALTER TABLE ONLY public.stores ALTER COLUMN id SET DEFAULT nextval('public.store
 --
 
 ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_id_seq'::regclass);
+
+
+--
+-- Name: webhook_events id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.webhook_events ALTER COLUMN id SET DEFAULT nextval('public.webhook_events_id_seq'::regclass);
 
 
 --
@@ -1250,6 +1293,14 @@ ALTER TABLE ONLY public.price_tiers
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT users_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: webhook_events webhook_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.webhook_events
+    ADD CONSTRAINT webhook_events_pkey PRIMARY KEY (id);
 
 
 --
@@ -1611,6 +1662,13 @@ CREATE UNIQUE INDEX index_stores_on_subdomain ON public.stores USING btree (subd
 
 
 --
+-- Name: index_stores_on_whatsapp_phone_number_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_stores_on_whatsapp_phone_number_id ON public.stores USING btree (whatsapp_phone_number_id);
+
+
+--
 -- Name: index_users_on_email_address; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1622,6 +1680,13 @@ CREATE UNIQUE INDEX index_users_on_email_address ON public.users USING btree (em
 --
 
 CREATE INDEX index_users_on_store_id ON public.users USING btree (store_id);
+
+
+--
+-- Name: index_webhook_events_on_provider_and_external_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_webhook_events_on_provider_and_external_id ON public.webhook_events USING btree (provider, external_id);
 
 
 --
@@ -2095,6 +2160,7 @@ ALTER TABLE public.whatsapp_messages ENABLE ROW LEVEL SECURITY;
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261218232128'),
 ('20261218231906'),
 ('20261218225311'),
 ('20261218221351'),

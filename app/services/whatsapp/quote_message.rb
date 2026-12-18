@@ -10,7 +10,6 @@ module Whatsapp
 
     def body
       quote, store = @quote_request, @quote_request.store
-      link = Rails.application.routes.url_helpers.storefront_quote_url(quote.public_token, host: Hosts.store_host(store))
       [
         "#{store.name(:ar)}: عرض السعر #{quote.reference_code} جاهز.",
         "الإجمالي: #{Halalas.format(quote.total_halalas, locale: :ar)} شامل الضريبة.",
@@ -23,14 +22,25 @@ module Whatsapp
     end
 
     def payload
-      {
-        messaging_product: "whatsapp", to: @quote_request.customer.phone.delete("+"), type: "interactive",
-        interactive: {
-          type: "button",
-          body: { text: body },
-          action: { buttons: BUTTONS.map { |action, title| { type: "reply", reply: { id: "#{action}:#{@quote_request.public_token}", title: title } } } }
-        }
-      }
+      quote, store = @quote_request, @quote_request.store
+      interactive.merge(fallback_template: Template.payload(quote.customer.phone, "quote_ready", store.name(:ar), quote.reference_code,
+        Halalas.format(quote.total_halalas, locale: :ar), link))
     end
+
+    private
+      def link
+        Rails.application.routes.url_helpers.storefront_quote_url(@quote_request.public_token, host: Hosts.store_host(@quote_request.store))
+      end
+
+      def interactive
+        {
+          messaging_product: "whatsapp", to: @quote_request.customer.phone.delete("+"), type: "interactive",
+          interactive: {
+            type: "button",
+            body: { text: body },
+            action: { buttons: BUTTONS.map { |action, title| { type: "reply", reply: { id: "#{action}:#{@quote_request.public_token}", title: title } } } }
+          }
+        }
+      end
   end
 end

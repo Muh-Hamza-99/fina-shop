@@ -43,7 +43,7 @@ module FinaShop
     config.x.show_otp_codes = false
 
     # How WhatsApp messages are sent (see app/services/whatsapp.rb).
-    config.x.whatsapp_channel = "Whatsapp::DemoChannel"
+    config.x.whatsapp_channel = ENV["WHATSAPP_CHANNEL"] == "cloud" ? "Whatsapp::CloudApiClient" : "Whatsapp::DemoChannel"
 
     # AI catalog import and copy suggestions (see app/services/ai.rb).
     config.x.ai_client = "Ai::ClaudeClient"

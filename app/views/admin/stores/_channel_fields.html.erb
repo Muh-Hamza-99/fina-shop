@@ -1,4 +1,4 @@
-<%# locals: (form:) -%>
+<%# locals: (form:, cloud_api: false) -%>
 <div class="grid gap-x-4 sm:grid-cols-2">
   <%= render "admin/shared/field", form: form, field: :email, label: Store.human_attribute_name(:email) do %>
     <%= form.email_field :email, dir: "ltr", class: "form-input" %>
@@ -11,6 +11,12 @@
   <% end %>
   <%= render "admin/shared/field", form: form, field: :whatsapp_phone, label: Store.human_attribute_name(:whatsapp_phone) do %>
     <%= form.telephone_field :whatsapp_phone, dir: "ltr", class: "form-input" %>
+  <% end %>
+  <% if cloud_api %>
+    <%= render "admin/shared/field", form: form, field: :whatsapp_phone_number_id, label: Store.human_attribute_name(:whatsapp_phone_number_id),
+          hint: t("admin.stores.channel_fields.whatsapp_phone_number_id_hint") do %>
+      <%= form.text_field :whatsapp_phone_number_id, dir: "ltr", inputmode: "numeric", class: "form-input" %>
+    <% end %>
   <% end %>
 </div>
 <div class="mt-2 grid gap-3">

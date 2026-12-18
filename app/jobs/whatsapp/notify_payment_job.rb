@@ -12,7 +12,9 @@ module Whatsapp
                I18n.t("whatsapp.payment_received", locale: :en, number: order.number, total: Halalas.format(order.total_halalas, locale: :en)),
                "", link ].join("\n")
       record = store.whatsapp_messages.create!(quote_request: quote_request, direction: "outbound", phone: order.customer.phone,
-        message_kind: "text", body: body, raw_payload: { messaging_product: "whatsapp", to: order.customer.phone.delete("+"), type: "text", text: { body: body } })
+        message_kind: "text", body: body, raw_payload: { messaging_product: "whatsapp", to: order.customer.phone.delete("+"), type: "text", text: { body: body },
+          fallback_template: Template.payload(order.customer.phone, "payment_received", store.name(:ar), order.number,
+            Halalas.format(order.total_halalas, locale: :ar), link) })
       Whatsapp.channel.deliver(record)
       Whatsapp::Broadcaster.changed(record)
     end

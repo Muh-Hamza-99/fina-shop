@@ -23,6 +23,7 @@ class Store < ApplicationRecord
 
   enum :subscription_status, %w[trialing active past_due canceled].index_by(&:itself), validate: true
 
+  normalizes :whatsapp_phone_number_id, with: ->(value) { value.strip.presence }
   normalizes :subdomain, with: ->(value) { value.strip.downcase.presence }
   # Accepts what merchants paste: "https://Shop.Example.com/" -> "shop.example.com".
   normalizes :custom_domain, with: ->(value) { value.strip.downcase.sub(%r{\Ahttps?://}, "").sub(%r{[/?#].*\z}, "").delete_suffix(".").presence }
@@ -38,6 +39,7 @@ class Store < ApplicationRecord
   validates :subdomain, presence: true, uniqueness: true,
     format: { with: /\A[a-z0-9](?:[a-z0-9-]{1,30})[a-z0-9]\z/ },
     exclusion: { in: RESERVED_SUBDOMAINS }
+  validates :whatsapp_phone_number_id, uniqueness: true, format: { with: /\A\d+\z/ }, allow_nil: true
   validates :custom_domain, uniqueness: true, allow_nil: true,
     format: { with: /\A(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\z/ }
   validate :custom_domain_not_fina_shop

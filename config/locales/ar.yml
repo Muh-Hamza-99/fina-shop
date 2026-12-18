@@ -67,6 +67,7 @@ ar:
         vat_number: الرقم الضريبي (VAT)
         website: الموقع الإلكتروني
         whatsapp_phone: واتساب
+        whatsapp_phone_number_id: معرّف رقم الهاتف في WhatsApp Cloud API
       user:
         email_address: البريد الإلكتروني
         name: الاسم الكامل
@@ -745,6 +746,10 @@ ar:
         title: إعدادات المتجر
       update:
         saved: تم حفظ معلومات المتجر بنجاح
+    stores:
+      channel_fields:
+        whatsapp_phone_number_id_hint: من Meta Business Manager ← WhatsApp ← إعداد
+          API. اتركه فارغاً لمواصلة استخدام محاكي واتساب.
     themes:
       show:
         accent_color: اللون الرئيسي

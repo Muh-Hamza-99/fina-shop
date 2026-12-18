@@ -83,3 +83,5 @@ group :test do
 end
 
 gem "anthropic", "~> 2.23"
+
+gem "webmock", "~> 5.1", group: :test

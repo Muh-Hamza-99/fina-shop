@@ -67,6 +67,7 @@ en:
         vat_number: Tax Number (VAT)
         website: Website
         whatsapp_phone: WhatsApp
+        whatsapp_phone_number_id: WhatsApp Cloud API phone number ID
       user:
         email_address: Email
         name: Full Name
@@ -697,6 +698,10 @@ en:
         title: Store Settings
       update:
         saved: Store information saved successfully
+    stores:
+      channel_fields:
+        whatsapp_phone_number_id_hint: From Meta Business Manager → WhatsApp → API
+          setup. Leave empty to keep using the WhatsApp simulator.
     themes:
       show:
         accent_color: Main color
