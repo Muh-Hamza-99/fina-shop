@@ -20,3 +20,5 @@ ignore_unused:
   - "payments.methods.*"
   - "payments.method_hints.*"
   - "orders.statuses.*"
+  - "catalog_imports.issues.*"
+  - "catalog_imports.fields.*"

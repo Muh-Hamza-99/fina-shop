@@ -189,6 +189,49 @@ en:
       show:
         subtitle: Manage your subscription plan and billing details
         title: Billing & Subscription
+    catalog_import_rows:
+      edit:
+        cancel: Cancel
+        save: Save
+    catalog_imports:
+      new:
+        columns_hint: Arabic or English headers work too (e.g. اسم المنتج, السعر).
+          Products with an existing SKU are updated instead of duplicated.
+        columns_title: Recognized columns
+        file: Excel (.xlsx, .xls) or CSV
+        file_hint: First row must be the column headers.
+        subtitle: Upload a spreadsheet of your products and review it before anything
+          goes live.
+        title: Import products
+        upload: Upload and review
+      publish:
+        published:
+          one: "%{count} product published"
+          other: "%{count} products published"
+      row:
+        fix: Fix
+        needs_review: Needs Review
+        published: Published
+        ready: Ready
+        stock: "%{count} in stock"
+      show:
+        all:
+          one: All (%{count})
+          other: All (%{count})
+        failed: We couldn't read this file.
+        from_text: Imported from text
+        from_url: Imported from a website
+        needs_review:
+          one: Needs review (%{count})
+          other: Needs review (%{count})
+        processing: Reading your file… this page updates when it's ready.
+        publish: Publish products
+        publish_confirm: Publish all rows without blocking issues?
+        publish_hint: Rows with a missing price or category are published as "Needs
+          Review" products so nothing incomplete goes live. Fix red rows to publish
+          them.
+        summary: "%{ready} ready · %{published} published"
+        title: Review import
     categories:
       category:
         add_subcategory: Subcategory
@@ -444,6 +487,7 @@ en:
         empty_description: Start by adding products to display in your store
         empty_title: No products
         filter: Search
+        import: Import
         price: Price
         product: Product
         search_placeholder: Search by name or SKU...
@@ -614,6 +658,24 @@ en:
         title: WhatsApp simulator
         viewing_as: Viewing as %{name}
   app_name: FinaShop
+  catalog_imports:
+    fields:
+      category: Category
+      description_ar: Description (Arabic)
+      description_en: Description (English)
+      min_order_qty: Minimum Order Quantity
+      name_ar: Product Name (Arabic)
+      name_en: Product Name (English)
+      price: Price (SAR)
+      sku: SKU
+      stock: Available Quantity
+    issues:
+      invalid_price: Price isn't a valid amount
+      invalid_quantity: MOQ and stock must be whole numbers
+      missing_category: No category
+      missing_price: No price
+      name_required: Product name is required
+      sku_required: SKU is required
   currency:
     sar: "⃁"
   home:

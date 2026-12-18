@@ -28,7 +28,7 @@
       <p class="mt-1 text-sm text-muted"><%= t(".catalog_hint") %></p>
       <div class="mt-4 flex flex-wrap gap-3">
         <%= link_to t(".add_product"), new_admin_product_path, class: "btn btn-sm", target: "_blank" %>
-        <%= link_to t(".import_products"), admin_products_path, class: "btn btn-sm", target: "_blank" %>
+        <%= link_to t(".import_products"), new_admin_catalog_import_path, class: "btn btn-sm", target: "_blank" %>
       </div>
     </section>
   <% when "channels" %>

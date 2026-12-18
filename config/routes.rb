@@ -22,6 +22,10 @@ Rails.application.routes.draw do
       end
       resources :categories, except: :show
       resource :inventory, only: %i[show update]
+      resources :catalog_imports, only: %i[new create show] do
+        post :publish, on: :member
+      end
+      resources :catalog_import_rows, only: %i[edit update]
       resources :quote_requests, only: %i[index show] do
         resource :quote, only: :create
       end

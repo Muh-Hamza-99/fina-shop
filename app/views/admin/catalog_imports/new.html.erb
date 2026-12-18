@@ -1,0 +1,13 @@
+<%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+
+<%= form_with model: [ :admin, @catalog_import ], class: "panel max-w-2xl p-6" do |form| %>
+  <%= render "admin/shared/field", form: form, field: :file, label: t(".file"), hint: t(".file_hint") do %>
+    <%= form.file_field :file, required: true, accept: ".csv,.xlsx,.xls", class: "form-input" %>
+  <% end %>
+  <div class="mt-2 rounded-xl bg-mist p-4 text-sm text-muted">
+    <p class="font-medium text-ink"><%= t(".columns_title") %></p>
+    <p class="mt-1" dir="ltr">sku, name_ar, name_en, price, min_order_qty, category, stock, description_ar, description_en</p>
+    <p class="mt-1"><%= t(".columns_hint") %></p>
+  </div>
+  <%= form.submit t(".upload"), class: "btn-primary mt-5" %>
+<% end %>

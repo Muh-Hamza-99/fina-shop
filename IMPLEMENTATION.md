@@ -77,7 +77,7 @@
 
 ## Milestone 8 — Onboarding & AI Import
 37. ✅ **Onboarding wizard (3 steps).** `app.fina.shop/onboarding`: business & KSA identity (names, descriptions, 700/CR/VAT, national address), catalog (add or import products), channels (contact, WhatsApp, price/stock defaults) → `stores.onboarding_completed_at`. Signup lands in the wizard; dashboard banner until done. Store Settings page edits the same fields plus ZATCA e-invoicing, which requires the VAT number and complete national address (model validation).
-38. **CSV/Excel import (no AI).** `catalog_imports` + rows; `roo` parse → rows validated → Needs Review drawer → publish. *Test:* fixture CSV with missing price lands in Needs Review.
+38. ✅ **CSV/Excel import (no AI).** `catalog_imports` + `catalog_import_rows` (data jsonb, issues, ready/needs_review/published). `Catalog::ParseImportJob` reads CSV/XLSX (`roo`) with English or Arabic headers. Blocking issues (no name/SKU, bad price or quantities) hold a row; warnings (no price/category) publish it as a needs-review product. Review page with filter and inline row fixes (Turbo Frames); `Catalog::Publisher` upserts by SKU, creates missing categories, sets stock.
 39. **`Catalog::AiImportJob`.** Claude API (`anthropic` gem, model `claude-sonnet-5-5`, structured JSON output) for URL/text/CSV normalization into same row format; confidence flags → Needs Review. Behind an adapter so tests use a stub. *Test:* job test with stubbed client response.
 40. **AI copy & tier suggestions.** Button on product form → bilingual description + tier suggestion (Turbo Frame). *Test:* stubbed service test.
 

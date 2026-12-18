@@ -1,0 +1,28 @@
+<%= turbo_stream_from @catalog_import %>
+<%= render "admin/shared/page_header", title: t(".title"), subtitle: @catalog_import.source_file? ? @catalog_import.file.filename.to_s : (@catalog_import.source_url? ? t(".from_url") : t(".from_text")) %>
+<% import = @catalog_import %>
+
+<% if import.pending? || import.processing? %>
+  <div class="panel p-10 text-center" id="import_processing"><p class="font-medium"><%= t(".processing") %></p></div>
+<% elsif import.failed? %>
+  <div class="panel border border-red-200 p-6 text-red-700" id="import_failed"><%= t(".failed") %> <span class="text-sm text-muted"><%= import.error %></span></div>
+<% else %>
+  <% rows = import.rows %>
+  <% counts = { ready: rows.count(&:ready?), needs_review: rows.count(&:needs_review?), published: rows.count(&:published?) } %>
+  <div class="mb-4 flex flex-wrap items-center gap-3">
+    <%= link_to t(".all", count: rows.size), admin_catalog_import_path(import), class: [ "rounded-full px-4 py-2 text-sm font-medium", @filter == "all" ? "bg-ink text-white" : "bg-white" ] %>
+    <%= link_to t(".needs_review", count: counts[:needs_review]), admin_catalog_import_path(import, filter: "needs_review"),
+          class: [ "rounded-full px-4 py-2 text-sm font-medium", @filter == "needs_review" ? "bg-ink text-white" : "bg-white" ] %>
+    <span class="text-sm text-muted"><%= t(".summary", ready: counts[:ready], published: counts[:published]) %></span>
+    <% unless import.completed? %>
+      <%= button_to t(".publish"), publish_admin_catalog_import_path(import), class: "btn-primary ms-auto",
+            form: { data: { turbo_confirm: t(".publish_confirm") } } %>
+    <% end %>
+  </div>
+  <p class="mb-3 text-sm text-muted"><%= t(".publish_hint") %></p>
+  <div class="grid gap-2" id="import_rows">
+    <% @rows.each do |row| %>
+      <%= render "admin/catalog_imports/row", row: row %>
+    <% end %>
+  </div>
+<% end %>

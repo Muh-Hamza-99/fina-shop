@@ -1,6 +1,6 @@
 <nav aria-label="<%= t("admin.layout.navigation") %>" class="flex gap-1.5 overflow-x-auto px-4 pb-4 text-[15px] md:flex-1 md:flex-col md:overflow-y-auto">
   <%= admin_nav_link t("admin.nav.dashboard"), admin_root_path, section: "dashboards" %>
-  <%= admin_nav_link t("admin.nav.products"), admin_products_path, section: %w[products inventories] %>
+  <%= admin_nav_link t("admin.nav.products"), admin_products_path, section: %w[products inventories catalog_imports catalog_import_rows] %>
   <%= admin_nav_link t("admin.nav.categories"), admin_categories_path, section: "categories" %>
   <%= admin_nav_link t("admin.nav.quote_requests"), admin_quote_requests_path, section: %w[quote_requests quotes] %>
   <%= admin_nav_link t("admin.nav.customers"), admin_customers_path, section: "customers" %>

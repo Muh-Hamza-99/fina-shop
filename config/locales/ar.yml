@@ -196,6 +196,59 @@ ar:
       show:
         subtitle: إدارة باقتك وتفاصيل الفواتير
         title: الفواتير والباقات
+    catalog_import_rows:
+      edit:
+        cancel: إلغاء
+        save: حفظ
+    catalog_imports:
+      new:
+        columns_hint: تعمل العناوين بالعربية أو الإنجليزية (مثل اسم المنتج، السعر).
+          يتم تحديث المنتجات ذات رمز SKU الموجود بدلاً من تكرارها.
+        columns_title: الأعمدة المعروفة
+        file: Excel (.xlsx, .xls) أو CSV
+        file_hint: يجب أن يحتوي الصف الأول على عناوين الأعمدة.
+        subtitle: ارفع ملف منتجاتك وراجعه قبل نشر أي شيء.
+        title: استيراد المنتجات
+        upload: رفع ومراجعة
+      publish:
+        published:
+          few: تم نشر %{count} منتجات
+          many: تم نشر %{count} منتجاً
+          one: تم نشر منتج واحد
+          other: تم نشر %{count} منتج
+          two: تم نشر منتجين
+          zero: تم نشر %{count} منتج
+      row:
+        fix: تصحيح
+        needs_review: تحتاج مراجعة
+        published: منشور
+        ready: جاهز
+        stock: "%{count} في المخزون"
+      show:
+        all:
+          few: الكل (%{count})
+          many: الكل (%{count})
+          one: الكل (%{count})
+          other: الكل (%{count})
+          two: الكل (%{count})
+          zero: الكل (%{count})
+        failed: تعذرت قراءة هذا الملف.
+        from_text: مستورد من نص
+        from_url: مستورد من موقع
+        needs_review:
+          few: تحتاج مراجعة (%{count})
+          many: تحتاج مراجعة (%{count})
+          one: تحتاج مراجعة (%{count})
+          other: تحتاج مراجعة (%{count})
+          two: تحتاج مراجعة (%{count})
+          zero: تحتاج مراجعة (%{count})
+        processing: جاري قراءة الملف… ستتحدث هذه الصفحة عند الانتهاء.
+        publish: نشر المنتجات
+        publish_confirm: نشر جميع الصفوف التي لا تحتوي على مشاكل مانعة؟
+        publish_hint: تُنشر الصفوف التي ينقصها السعر أو التصنيف كمنتجات "تحتاج مراجعة"
+          حتى لا يظهر شيء ناقص. صحّح الصفوف الحمراء لنشرها.
+        summary: "%{ready} جاهز · %{published} منشور"
+        title: مراجعة الاستيراد
     categories:
       category:
         add_subcategory: تصنيف فرعي
@@ -479,6 +532,7 @@ ar:
         empty_description: ابدأ بإضافة منتجاتك لعرضها على عملائك
         empty_title: ما فيه منتجات حتى الآن
         filter: بحث
+        import: استيراد
         price: السعر
         product: المنتج
         search_placeholder: ابحث باسم المنتج أو رمز SKU
@@ -653,6 +707,24 @@ ar:
         title: محاكي واتساب
         viewing_as: تعرض كـ %{name}
   app_name: FinaShop
+  catalog_imports:
+    fields:
+      category: التصنيف
+      description_ar: الوصف (عربي)
+      description_en: الوصف (إنجليزي)
+      min_order_qty: الحد الأدنى للطلب
+      name_ar: اسم المنتج (عربي)
+      name_en: اسم المنتج (إنجليزي)
+      price: السعر (ر.س)
+      sku: رمز المنتج (SKU)
+      stock: الكمية المتوفرة
+    issues:
+      invalid_price: السعر غير صالح
+      invalid_quantity: يجب أن يكون الحد الأدنى والمخزون أرقاماً صحيحة
+      missing_category: بدون تصنيف
+      missing_price: بدون سعر
+      name_required: اسم المنتج مطلوب
+      sku_required: رمز SKU مطلوب
   currency:
     sar: "⃁"
   home:

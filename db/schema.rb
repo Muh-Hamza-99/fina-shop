@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_221140) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_221351) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_221140) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "catalog_import_rows", force: :cascade do |t|
+    t.bigint "catalog_import_id", null: false
+    t.bigint "product_id"
+    t.integer "position", default: 0, null: false
+    t.jsonb "data", default: {}, null: false
+    t.jsonb "issues", default: [], null: false
+    t.string "status", default: "needs_review", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["catalog_import_id"], name: "index_catalog_import_rows_on_catalog_import_id"
+    t.index ["product_id"], name: "index_catalog_import_rows_on_product_id"
+  end
+
+  create_table "catalog_imports", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "user_id"
+    t.string "source_kind", default: "file", null: false
+    t.text "source_text"
+    t.string "status", default: "pending", null: false
+    t.text "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["store_id"], name: "index_catalog_imports_on_store_id"
+    t.index ["user_id"], name: "index_catalog_imports_on_user_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -343,6 +369,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_221140) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "catalog_import_rows", "catalog_imports", on_delete: :cascade
+  add_foreign_key "catalog_import_rows", "products", on_delete: :nullify
+  add_foreign_key "catalog_imports", "stores"
+  add_foreign_key "catalog_imports", "users", on_delete: :nullify
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "categories", "stores"
   add_foreign_key "customers", "stores"

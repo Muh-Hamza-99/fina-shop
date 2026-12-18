@@ -1,0 +1,14 @@
+<%= turbo_frame_tag @row do %>
+  <%= form_with model: @row, scope: :row, url: admin_catalog_import_row_path(@row), method: :patch, class: "panel grid gap-x-4 p-4 sm:grid-cols-3" do |form| %>
+    <% CatalogImportRow::FIELDS.each do |field| %>
+      <div class="my-2">
+        <%= form.label field, t("catalog_imports.fields.#{field}"), class: "text-sm" %>
+        <%= form.text_field field, value: @row.value(field), dir: (field.in?(%w[name_ar description_ar category]) ? "auto" : "ltr"), class: "form-input" %>
+      </div>
+    <% end %>
+    <div class="flex items-end gap-3 sm:col-span-3">
+      <%= form.submit t(".save"), class: "btn-primary" %>
+      <%= link_to t(".cancel"), admin_catalog_import_path(@row.catalog_import), class: "link-subtle text-sm", data: { turbo_frame: "_top" } %>
+    </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,26 @@
+<%# locals: (row:) -%>
+<%= turbo_frame_tag row do %>
+  <div class="panel flex flex-wrap items-center gap-4 p-4 <%= "ring-2 ring-red-200" if row.blocked? %>">
+    <div class="min-w-0 flex-1">
+      <p class="font-medium"><%= row.value(:name_ar) || row.value(:name_en) || "—" %> <span class="text-xs text-muted"><bdi dir="ltr"><%= row.value(:sku) %></bdi></span></p>
+      <p class="text-sm text-muted">
+        <%= row.price_halalas ? sar(row.price_halalas) : "—" %> · <%= row.value(:category) || "—" %>
+        <% if row.value(:min_order_qty) %> · MOQ <%= row.value(:min_order_qty) %><% end %>
+        <% if row.value(:stock) %> · <%= t("admin.catalog_imports.row.stock", count: row.value(:stock)) %><% end %>
+      </p>
+      <% if row.issues.any? %>
+        <ul class="mt-1 flex flex-wrap gap-1">
+          <% row.issues.each do |issue| %>
+            <li><%= badge t("catalog_imports.issues.#{issue}"), CatalogImportRow::BLOCKING.include?(issue) ? :warning : :neutral %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+    <% if row.published? %>
+      <%= badge t("admin.catalog_imports.row.published"), :positive %>
+    <% else %>
+      <%= badge row.ready? ? t("admin.catalog_imports.row.ready") : t("admin.catalog_imports.row.needs_review"), row.ready? ? :positive : :warning %>
+      <%= link_to t("admin.catalog_imports.row.fix"), edit_admin_catalog_import_row_path(row), class: "link-subtle text-sm" %>
+    <% end %>
+  </div>
+<% end %>

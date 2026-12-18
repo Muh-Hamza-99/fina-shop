@@ -48,6 +48,9 @@ gem "rails-i18n", "~> 8.1"
 # Phone number parsing and E.164 normalization [https://github.com/daddyz/phonelib]
 gem "phonelib", "~> 0.11.0"
 
+# Reads Excel/CSV catalog imports [https://github.com/roo-rb/roo]
+gem "roo", "~> 4.0"
+
 # QR codes for ZATCA e-invoices [https://github.com/whomwah/rqrcode]
 gem "rqrcode", "~> 3.2"
 
