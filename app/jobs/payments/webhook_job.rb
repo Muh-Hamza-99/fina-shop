@@ -20,6 +20,7 @@ module Payments
         case event.provider
         when "moyasar" then event.payload.dig("data", "invoice_id")
         when "tabby" then event.payload["id"]
+        when "fina_pay" then event.payload.dig("data", "payment_link_id")
         end
       end
   end

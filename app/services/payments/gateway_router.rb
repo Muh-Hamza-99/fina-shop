@@ -7,13 +7,19 @@ module Payments
     }.freeze
     ONLINE_METHODS = PROVIDERS.keys.freeze
     # Provider checkout pages we may send buyers to (plus our own relative paths).
-    CHECKOUT_HOSTS = %w[checkout.moyasar.com api.moyasar.com moyasar.com checkout.tabby.ai checkout.tabby.sa].freeze
+    CHECKOUT_HOSTS = %w[checkout.moyasar.com api.moyasar.com moyasar.com checkout.tabby.ai checkout.tabby.sa pay.fina.sa].freeze
 
     def self.safe_checkout_url?(url)
       uri = URI.parse(url.to_s)
-      (uri.host.nil? && uri.path.start_with?("/") && !url.start_with?("//")) || (uri.scheme == "https" && CHECKOUT_HOSTS.include?(uri.host))
+      (uri.host.nil? && uri.path.start_with?("/") && !url.start_with?("//")) || (uri.scheme == "https" && checkout_hosts.include?(uri.host))
     rescue URI::InvalidURIError
       false
+    end
+
+    # Fina Pay's checkout lives on its API's domain, which is configurable until the spec is final.
+    def self.checkout_hosts
+      fina_pay = URI(FinaPayAdapter.base_url).host.to_s.sub(/\Aapi\./, "")
+      CHECKOUT_HOSTS + [ fina_pay, "checkout.#{fina_pay}" ]
     end
 
     def self.adapter_for(method_type)
