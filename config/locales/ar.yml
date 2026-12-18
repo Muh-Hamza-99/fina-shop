@@ -489,7 +489,15 @@ ar:
         title: نسيت كلمة المرور؟
       update:
         password_changed: يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.
+    product_suggestions:
+      create:
+        failed: تعذر الحصول على اقتراح الآن. حاول بعد قليل.
+        name_required: أضف اسم المنتج أولاً.
     products:
+      ai_suggestion:
+        tier: "%{quantity}+ وحدة · %{price}"
+        use_descriptions: استخدم الوصف
+        use_tiers: استخدم هذه الشرائح
       create:
         created: تم إضافة المنتج بنجاح
       destroy:
@@ -499,6 +507,12 @@ ar:
       form:
         add_images: إضافة صور
         add_tier: إضافة شريحة
+        ai_error: تعذر الحصول على اقتراح. حاول مرة أخرى.
+        ai_generate: اقترح
+        ai_hint: يكتب وصفاً بالعربية والإنجليزية ويقترح أسعار الكميات من الاسم والتصنيف
+          والسعر.
+        ai_loading: جاري الكتابة…
+        ai_title: اكتب بالذكاء الاصطناعي
         basic_info: المعلومات الأساسية
         cancel: إلغاء
         category: التصنيف

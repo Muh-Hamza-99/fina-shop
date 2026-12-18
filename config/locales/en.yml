@@ -444,7 +444,15 @@ en:
         title: Forgot password?
       update:
         password_changed: You can now sign in with your new password.
+    product_suggestions:
+      create:
+        failed: Couldn't get a suggestion right now. Try again in a moment.
+        name_required: Add the product name first.
     products:
+      ai_suggestion:
+        tier: "%{quantity}+ units · %{price}"
+        use_descriptions: Use descriptions
+        use_tiers: Use these tiers
       create:
         created: Product added successfully
       destroy:
@@ -454,6 +462,12 @@ en:
       form:
         add_images: Add images
         add_tier: Add tier
+        ai_error: Couldn't get a suggestion. Try again.
+        ai_generate: Suggest
+        ai_hint: Drafts Arabic and English descriptions and suggests volume prices
+          from the name, category and price.
+        ai_loading: Writing…
+        ai_title: Write with AI
         basic_info: Basic Information
         cancel: Cancel
         category: Category

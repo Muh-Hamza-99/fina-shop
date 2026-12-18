@@ -5,7 +5,8 @@
      [ t(".store_default", setting: Current.store.show_prices_default ? t(".shown") : t(".hidden")), "" ],
      [ t(".shown"), true ], [ t(".hidden"), false ]
    ] %>
-<%= form_with model: [ :admin, product ], class: "grid max-w-3xl gap-4" do |form| %>
+<%= form_with model: [ :admin, product ], class: "grid max-w-3xl gap-4",
+      data: { controller: "ai-suggest", ai_suggest_url_value: suggestion_admin_products_path, ai_suggest_error_value: t(".ai_error") } do |form| %>
   <section class="panel p-6">
     <h2 class="font-display text-xl"><%= t(".basic_info") %></h2>
 
@@ -30,6 +31,18 @@
     <%= render "admin/shared/field", form: form, field: :description_en, label: t(".description_en") do %>
       <%= form.text_area :description_en, rows: 4, dir: "ltr", class: "form-input" %>
     <% end %>
+
+    <div class="mt-2 rounded-xl bg-mist p-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="min-w-0 flex-1">
+          <p class="font-medium"><%= t(".ai_title") %></p>
+          <p class="text-sm text-muted"><%= t(".ai_hint") %></p>
+        </div>
+        <button type="button" class="btn btn-sm" data-action="ai-suggest#generate" data-ai-suggest-target="button"
+                data-loading-text="<%= t(".ai_loading") %>"><%= t(".ai_generate") %></button>
+      </div>
+      <div id="ai_suggestion"></div>
+    </div>
   </section>
 
   <%# Any edit in this panel (price, MOQ, tiers, preview quantity) refreshes the price preview. %>

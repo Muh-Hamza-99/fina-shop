@@ -1,0 +1,28 @@
+<%# locals: (suggestion:, error:) -%>
+<% if error %>
+  <p class="mt-3 text-sm text-red-600" id="ai_suggestion_error"><%= error %></p>
+<% else %>
+  <div class="mt-4 grid gap-3" id="ai_suggestion_result">
+    <div class="rounded-xl bg-white p-4">
+      <p class="text-sm" dir="rtl"><%= suggestion.description_ar %></p>
+      <p class="mt-2 text-sm text-muted" dir="ltr"><%= suggestion.description_en %></p>
+      <button type="button" class="btn btn-sm mt-3" data-action="ai-suggest#applyDescriptions"
+              data-ai-suggest-ar-param="<%= suggestion.description_ar %>" data-ai-suggest-en-param="<%= suggestion.description_en %>">
+        <%= t(".use_descriptions") %>
+      </button>
+    </div>
+    <% if suggestion.tiers.any? %>
+      <div class="rounded-xl bg-white p-4">
+        <ul class="flex flex-wrap gap-2 text-sm">
+          <% suggestion.tiers.each do |tier| %>
+            <li class="chip"><%= t(".tier", quantity: tier[:min_quantity], price: sar(Halalas.from_sar(tier[:unit_price]))) %></li>
+          <% end %>
+        </ul>
+        <% if suggestion.tier_note.present? %><p class="mt-2 text-sm text-muted" dir="auto"><%= suggestion.tier_note %></p><% end %>
+        <button type="button" class="btn btn-sm mt-3" data-action="ai-suggest#applyTiers" data-ai-suggest-tiers-param="<%= suggestion.tiers.to_json %>">
+          <%= t(".use_tiers") %>
+        </button>
+      </div>
+    <% end %>
+  </div>
+<% end %>
