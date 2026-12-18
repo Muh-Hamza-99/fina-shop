@@ -1,7 +1,10 @@
 require "test_helper"
 
 class Quotes::TransitionServiceTest < ActiveSupport::TestCase
-  setup { @quote = quote_requests(:nakhla_mixers) }
+  setup do
+    @quote = quote_requests(:nakhla_mixers)
+    quote_items(:nakhla_mixer).update!(quoted_qty: 6, quoted_unit_price_halalas: 420_000, line_total_halalas: 2_520_000)
+  end
 
   def transition(event, actor, **options)
     Quotes::TransitionService.call(@quote, event, actor: actor, **options)
@@ -20,6 +23,11 @@ class Quotes::TransitionServiceTest < ActiveSupport::TestCase
     assert @quote.reload.accepted?
     assert @quote.responded_at.present?
     assert_equal %w[view quote request_revision quote accept], @quote.events.pluck(:action)
+  end
+
+  test "can't send a quote with unpriced lines" do
+    quote_items(:nakhla_mixer).update!(quoted_unit_price_halalas: nil)
+    assert_raises(Quotes::InvalidTransition) { transition(:quote, "merchant") }
   end
 
   test "rejects transitions that the status or actor doesn't allow" do

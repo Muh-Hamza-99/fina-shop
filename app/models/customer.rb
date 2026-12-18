@@ -4,6 +4,7 @@ class Customer < ApplicationRecord
 
   belongs_to :store
   has_many :quote_requests, dependent: :restrict_with_error
+  has_many :orders, dependent: :restrict_with_error
 
   store_accessor :address, *ADDRESS_FIELDS
 

@@ -431,6 +431,7 @@ ar:
         line_total: الإجمالي
         message: رسالة للعميل (اختياري)
         message_placeholder: أي ملاحظات أو تفاصيل تريد إرسالها للعميل مع عرض السعر...
+        order: الطلب %{number}
         phone: الجوال
         preview: معاينة الإجمالي
         product: المنتج
@@ -832,6 +833,7 @@ ar:
         for_customer: مُعد لـ %{name}
         line_total: الإجمالي
         message_from: رسالة من %{store}
+        order_created_html: تم إنشاء الطلب %{number} بمبلغ %{total}. بانتظار الدفع.
         product: المنتج
         quantity: الكمية
         reject: رفض عرض السعر

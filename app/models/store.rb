@@ -8,7 +8,8 @@ class Store < ApplicationRecord
   has_many :users, dependent: :destroy
   has_many :categories, dependent: :delete_all
   has_many :products, dependent: :destroy
-  # Quote requests first: customers can't be deleted while they still have quotes.
+  # Orders and quote requests first: customers can't be deleted while they still have them.
+  has_many :orders, dependent: :destroy
   has_many :quote_requests, dependent: :destroy
   has_many :customers, dependent: :destroy
   has_many :phone_otps, dependent: :delete_all

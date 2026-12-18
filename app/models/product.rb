@@ -13,6 +13,7 @@ class Product < ApplicationRecord
   has_many :stock_adjustments, dependent: :delete_all
   # Quote items keep snapshots, so deleting a product just unlinks them (DB nullify).
   has_many :quote_items, dependent: nil
+  has_many :order_items, dependent: nil
   accepts_nested_attributes_for :price_tiers, allow_destroy: true,
     reject_if: ->(attributes) { attributes.values_at("min_quantity", "unit_price").all?(&:blank?) }
 

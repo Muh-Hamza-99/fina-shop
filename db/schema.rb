@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_205700) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_214856) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -69,6 +69,43 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_205700) do
     t.datetime "updated_at", null: false
     t.index ["store_id", "phone"], name: "index_customers_on_store_id_and_phone", unique: true
     t.index ["store_id"], name: "index_customers_on_store_id"
+  end
+
+  create_table "order_items", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.bigint "product_id"
+    t.integer "position", default: 0, null: false
+    t.string "sku_snapshot", null: false
+    t.string "name_ar_snapshot", null: false
+    t.string "name_en_snapshot"
+    t.integer "quantity", null: false
+    t.bigint "unit_price_halalas", null: false
+    t.bigint "line_total_halalas", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+    t.index ["product_id"], name: "index_order_items_on_product_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "customer_id", null: false
+    t.bigint "quote_request_id"
+    t.string "number", null: false
+    t.string "status", default: "pending_payment", null: false
+    t.bigint "subtotal_halalas", default: 0, null: false
+    t.bigint "discount_halalas", default: 0, null: false
+    t.bigint "shipping_halalas", default: 0, null: false
+    t.bigint "vat_halalas", default: 0, null: false
+    t.bigint "total_halalas", default: 0, null: false
+    t.datetime "paid_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_orders_on_customer_id"
+    t.index ["quote_request_id"], name: "index_orders_on_quote_request_id", unique: true
+    t.index ["store_id", "number"], name: "index_orders_on_store_id_and_number", unique: true
+    t.index ["store_id", "status", "created_at"], name: "index_orders_on_store_id_and_status_and_created_at"
+    t.index ["store_id"], name: "index_orders_on_store_id"
   end
 
   create_table "phone_otps", force: :cascade do |t|
@@ -234,6 +271,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_205700) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "quote_sequence", default: 0, null: false
+    t.integer "order_sequence", default: 0, null: false
     t.index ["custom_domain"], name: "index_stores_on_custom_domain", unique: true
     t.index ["subdomain"], name: "index_stores_on_subdomain", unique: true
   end
@@ -255,6 +293,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_205700) do
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "categories", "stores"
   add_foreign_key "customers", "stores"
+  add_foreign_key "order_items", "orders", on_delete: :cascade
+  add_foreign_key "order_items", "products", on_delete: :nullify
+  add_foreign_key "orders", "customers"
+  add_foreign_key "orders", "quote_requests"
+  add_foreign_key "orders", "stores"
   add_foreign_key "phone_otps", "stores"
   add_foreign_key "price_tiers", "products", on_delete: :cascade
   add_foreign_key "products", "categories", on_delete: :nullify

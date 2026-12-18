@@ -414,6 +414,7 @@ en:
         line_total: Total
         message: Message to Customer (Optional)
         message_placeholder: Any notes or details to send with the quote...
+        order: Order %{number}
         phone: Phone
         preview: Preview totals
         product: Product
@@ -808,6 +809,7 @@ en:
         for_customer: Prepared for %{name}
         line_total: Total
         message_from: Message from %{store}
+        order_created_html: Order %{number} was created for %{total}. Payment is pending.
         product: Product
         quantity: Quantity
         reject: Reject quotation

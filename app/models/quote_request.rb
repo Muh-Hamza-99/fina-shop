@@ -7,6 +7,7 @@ class QuoteRequest < ApplicationRecord
   belongs_to :customer
   has_many :items, -> { order(:position, :id) }, class_name: "QuoteItem", inverse_of: :quote_request, dependent: :delete_all
   has_many :events, -> { order(:created_at, :id) }, class_name: "QuoteEvent", inverse_of: :quote_request, dependent: :delete_all
+  has_one :order, dependent: :nullify
 
   has_secure_token :public_token, length: 32
 

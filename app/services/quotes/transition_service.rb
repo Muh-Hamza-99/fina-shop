@@ -1,5 +1,6 @@
 # The only way a quote request changes status. Each change runs under a row lock, checks the
 # current status, who is acting and (for accept) expiry, stamps timestamps and logs a QuoteEvent.
+# Accepting also creates the Order (pending payment).
 #
 #   Quotes::TransitionService.call(quote, :quote, actor: "merchant", user: Current.user,
 #     attributes: { expires_at: 7.days.from_now })
@@ -32,6 +33,8 @@ module Quotes
         stamp_times
         @quote_request.save!
         @quote_request.events.create!(actor_type: @actor, user: @user, action: @event.to_s, note: @note, metadata: @metadata)
+        # Accepting creates the order in the same transaction, so an accepted quote always has one.
+        Order.from_quote!(@quote_request) if @event == :accept
       end
       @quote_request
     end
@@ -42,6 +45,11 @@ module Quotes
         raise InvalidTransition, "#{@actor} can't #{@event}" unless @rule[:actors].include?(@actor)
         raise InvalidTransition, "can't #{@event} a #{status} quote" unless @rule[:from].include?(status)
         raise InvalidTransition, "quote expired" if @event == :accept && @quote_request.expires_at&.past?
+        raise InvalidTransition, "every line needs a quoted quantity and price" if @event == :quote && unpriced_items?
+      end
+
+      def unpriced_items?
+        @quote_request.items.reload.any? { |item| item.quoted_qty.nil? || item.quoted_unit_price_halalas.nil? || item.line_total_halalas.nil? }
       end
 
       def stamp_times

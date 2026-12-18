@@ -75,6 +75,9 @@
         <p class="font-medium">
           <% if expired || quote.expired? %><%= t(".state_expired") %>
           <% elsif quote.accepted? || quote.converted_to_order? %><%= t(".state_accepted") %>
+            <% if (order = quote.order) %>
+              <span class="mt-2 block text-sm text-muted" id="order_summary"><%= t(".order_created_html", number: tag.bdi(order.number, dir: "ltr"), total: sar(order.total_halalas)) %></span>
+            <% end %>
           <% elsif quote.rejected? %><%= t(".state_rejected") %><% end %>
         </p>
       </div>
