@@ -223,10 +223,40 @@ en:
         vat_number: Tax Number (VAT)
     dashboards:
       show:
+        accepted_count:
+          one: "%{count} accepted quote"
+          other: "%{count} accepted quotes"
+        accepted_value: Accepted Quotes Value
+        active: Active
+        activity: Recent activity
+        ago: "%{time} ago"
+        all_caught_up: You're all caught up.
+        compliance: Setup status
+        demo_mode: Demo mode
+        expires_in: expires in %{time}
+        expiring: Quotes expiring within 48 hours
+        fina_pay: Fina Pay
+        inactive: Inactive
+        kpis: Key figures
+        no_activity: Activity will appear here as buyers send requests.
+        not_connected: Not connected
+        open_requests: Open Quote Requests
+        pending_count:
+          one: "%{count} order awaiting payment"
+          other: "%{count} orders awaiting payment"
+        pending_payments: Pending Payments
+        pos_sync: Fina POS Sync
+        priority_actions: Needs your attention
+        products_breakdown: "%{active} active · %{other} draft or needs review"
+        requests_breakdown: "%{reply} need your reply · %{buyer} awaiting buyer"
+        revisions: Buyers asked for changes
+        subscription: Subscription
         title: Dashboard
+        total_products: Total Products
         trial_days_left: "%{days} days left in trial"
+        unquoted: Waiting for a quote
         welcome: Welcome to your store dashboard
-        your_store: Your store
+        zatca: ZATCA E-Invoicing
     demo_sessions:
       show:
         expired: That demo link expired. Open it again from the home page.

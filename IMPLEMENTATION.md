@@ -71,7 +71,7 @@
 33. ✅ **Demo seed + landing page.** `db/seeds/demo.rb` (idempotent, through the real services): `elshohail` store with full KSA identity, owner `demo@fina.shop` / `demo-password`, 3-level categories, 8 products with tiers/stock (one hidden price, one needs-review import), 4 buyers, quotes in all 8 states incl. WhatsApp threads, a pending order and a paid order with a ZATCA invoice. Landing page "Open demo store" signs into the demo admin via a 10-minute signed link (`Demo`, `DEMO_MODE`), plus a storefront link. System test runs the whole pitch end to end.
 
 ## Milestone 7 — Dashboard & Analytics
-34. **Dashboard KPIs + priority panel.** KPI strip, unquoted RFQs, revision requests, expiring quotes, compliance pills (Fina Pay/ZATCA/POS), live activity feed. Cached via Solid Cache keyed on store `updated_at`-style counters. *Test:* KPI query tests with fixtures; cache invalidates on new quote.
+34. ✅ **Dashboard KPIs + priority panel.** `Dashboard::Kpis` (products active vs draft/review, open requests needing reply vs awaiting buyer, accepted value, pending payments) cached under a key built from counts + latest updated_at of quotes, orders and products. Priority panel (unquoted, revision requests, quotes expiring within 48h), setup strip (Fina Pay live/demo, ZATCA readiness, POS sync, trial days left), live activity feed of quote events.
 35. **Visit tracking.** Lightweight `page_visits` (store, path, product_id, visitor_hash, day) written by async job. *Test:* job test; bots ignored.
 36. **Analytics page.** Funnel, quote→accept, quote→paid, avg quote value, median response time, by day/category. *Test:* query object unit tests with known fixtures.
 

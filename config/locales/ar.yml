@@ -234,10 +234,48 @@ ar:
         vat_number: الرقم الضريبي (VAT)
     dashboards:
       show:
+        accepted_count:
+          few: "%{count} عروض مقبولة"
+          many: "%{count} عرضاً مقبولاً"
+          one: عرض مقبول واحد
+          other: "%{count} عرض مقبول"
+          two: عرضان مقبولان
+          zero: "%{count} عرض مقبول"
+        accepted_value: قيمة العروض المقبولة
+        active: مفعّل
+        activity: آخر النشاطات
+        ago: منذ %{time}
+        all_caught_up: لا يوجد ما يحتاج انتباهك الآن.
+        compliance: حالة الإعداد
+        demo_mode: وضع تجريبي
+        expires_in: ينتهي خلال %{time}
+        expiring: عروض تنتهي خلال 48 ساعة
+        fina_pay: فينا باي
+        inactive: غير مفعّل
+        kpis: الأرقام الرئيسية
+        no_activity: ستظهر النشاطات هنا عندما يرسل العملاء طلباتهم.
+        not_connected: غير مربوط
+        open_requests: طلبات التسعير المفتوحة
+        pending_count:
+          few: "%{count} طلبات بانتظار الدفع"
+          many: "%{count} طلباً بانتظار الدفع"
+          one: طلب واحد بانتظار الدفع
+          other: "%{count} طلب بانتظار الدفع"
+          two: طلبان بانتظار الدفع
+          zero: "%{count} طلب بانتظار الدفع"
+        pending_payments: مدفوعات معلقة
+        pos_sync: ربط فينا POS
+        priority_actions: تحتاج انتباهك
+        products_breakdown: "%{active} شغّال · %{other} مسودة أو تحتاج مراجعة"
+        requests_breakdown: "%{reply} بانتظار ردك · %{buyer} بانتظار العميل"
+        revisions: طلب العملاء تعديلات
+        subscription: الاشتراك
         title: لوحة التحكم
+        total_products: إجمالي المنتجات
         trial_days_left: "%{days} أيام متبقية في التجربة"
+        unquoted: بانتظار التسعير
         welcome: حيّاك الله في لوحة تحكم متجرك
-        your_store: متجرك
+        zatca: الفوترة الإلكترونية (زاتكا)
     demo_sessions:
       show:
         expired: انتهت صلاحية رابط التجربة. افتحه مرة أخرى من الصفحة الرئيسية.

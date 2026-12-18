@@ -1,16 +1,81 @@
+<%= turbo_stream_from Current.store, :quote_requests %>
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".welcome") %>
+<% kpis = @kpis %>
+<% store = Current.store %>
 
-<div class="grid gap-4 lg:grid-cols-2">
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" id="kpis" aria-label="<%= t(".kpis") %>">
+  <%= link_to admin_products_path, class: "panel block hover:ring-2 hover:ring-lime-strong" do %>
+    <p class="text-sm text-muted"><%= t(".total_products") %></p>
+    <p class="mt-2 font-display text-3xl font-bold" id="kpi_products"><%= kpis[:products_total] %></p>
+    <p class="mt-1 text-sm text-muted"><%= t(".products_breakdown", active: kpis[:products_active], other: kpis[:products_needing_attention]) %></p>
+  <% end %>
+  <%= link_to admin_quote_requests_path(filter: "needs_reply"), class: "panel block hover:ring-2 hover:ring-lime-strong" do %>
+    <p class="text-sm text-muted"><%= t(".open_requests") %></p>
+    <p class="mt-2 font-display text-3xl font-bold" id="kpi_open_requests"><%= kpis[:requests_needs_reply] + kpis[:requests_awaiting_buyer] %></p>
+    <p class="mt-1 text-sm text-muted"><%= t(".requests_breakdown", reply: kpis[:requests_needs_reply], buyer: kpis[:requests_awaiting_buyer]) %></p>
+  <% end %>
   <div class="panel">
-    <b class="font-display text-xl font-bold"><%= t(".your_store") %></b>
-    <div class="mt-4 flex items-center gap-3.5">
-      <div class="avatar size-16 text-[26px]" aria-hidden="true"><%= Current.store.name.first %></div>
-      <div class="min-w-0">
-        <b class="block truncate font-display text-lg font-bold"><%= Current.store.name %></b>
-        <% if Current.store.trialing? && Current.store.trial_ends_at %>
-          <span class="chip mt-1.5" id="trial_status">● <%= t(".trial_days_left", days: [ (Current.store.trial_ends_at.to_date - Date.current).to_i, 0 ].max) %></span>
-        <% end %>
-      </div>
-    </div>
+    <p class="text-sm text-muted"><%= t(".accepted_value") %></p>
+    <p class="mt-2 font-display text-3xl font-bold" id="kpi_accepted_value"><%= sar(kpis[:accepted_value_halalas]) %></p>
+    <p class="mt-1 text-sm text-muted"><%= t(".accepted_count", count: kpis[:accepted_count]) %></p>
   </div>
+  <div class="panel">
+    <p class="text-sm text-muted"><%= t(".pending_payments") %></p>
+    <p class="mt-2 font-display text-3xl font-bold" id="kpi_pending_payments"><%= sar(kpis[:pending_payments_halalas]) %></p>
+    <p class="mt-1 text-sm text-muted"><%= t(".pending_count", count: kpis[:pending_payments_count]) %></p>
+  </div>
+</section>
+
+<section class="mt-4 flex flex-wrap gap-2" id="compliance" aria-label="<%= t(".compliance") %>">
+  <% fina_pay_live = Payments::GatewayRouter.configured?("fina_pay") %>
+  <% zatca_ready = store.zatca_enabled && store.vat_number.present? && store.national_address_complete? %>
+  <% [
+       [ t(".fina_pay"), fina_pay_live ? t(".active") : t(".demo_mode"), fina_pay_live ? :positive : :warning, admin_store_settings_path ],
+       [ t(".zatca"), zatca_ready ? t(".active") : t(".inactive"), zatca_ready ? :positive : :warning, admin_store_settings_path ],
+       [ t(".pos_sync"), store.pos_sync_enabled ? t(".active") : t(".not_connected"), store.pos_sync_enabled ? :positive : :neutral, admin_store_settings_path ],
+       ([ t(".subscription"), t(".trial_days_left", days: [ (store.trial_ends_at.to_date - Date.current).to_i, 0 ].max), :info, admin_billing_path ] if store.trialing? && store.trial_ends_at)
+     ].compact.each do |label, state, tone, path| %>
+    <%= link_to path, class: "flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium hover:ring-2 hover:ring-lime-strong" do %>
+      <%= label %> <%= badge state, tone %>
+    <% end %>
+  <% end %>
+</section>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-[1fr_24rem]">
+  <section class="panel" id="priority_actions">
+    <h2 class="font-display text-xl"><%= t(".priority_actions") %></h2>
+    <% if [ @unquoted, @revisions, @expiring ].all?(&:empty?) %>
+      <p class="mt-3 text-muted"><%= t(".all_caught_up") %></p>
+    <% end %>
+    <% [ [ t(".unquoted"), @unquoted ], [ t(".revisions"), @revisions ], [ t(".expiring"), @expiring ] ].each do |heading, requests| %>
+      <% next if requests.empty? %>
+      <h3 class="mt-4 text-sm font-semibold text-muted"><%= heading %></h3>
+      <ul class="mt-2 divide-y divide-line">
+        <% requests.each do |quote_request| %>
+          <li>
+            <%= link_to admin_quote_request_path(quote_request), class: "flex items-center gap-3 py-2.5 hover:text-indigo" do %>
+              <span class="font-medium"><bdi dir="ltr"><%= quote_request.reference_code %></bdi></span>
+              <span class="min-w-0 flex-1 truncate text-muted"><%= quote_request.customer.display_name %></span>
+              <span class="text-xs text-muted"><%= quote_request.expires_at && quote_request.quoted? ? t(".expires_in", time: distance_of_time_in_words_to_now(quote_request.expires_at)) : t(".ago", time: time_ago_in_words(quote_request.created_at)) %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <section class="panel" id="activity_feed">
+    <h2 class="font-display text-xl"><%= t(".activity") %></h2>
+    <ol class="mt-3 grid gap-3 text-sm">
+      <% @activity.each do |event| %>
+        <li class="border-s-2 border-lime-strong ps-3">
+          <%= link_to admin_quote_request_path(event.quote_request), class: "font-medium hover:text-indigo" do %>
+            <%= quote_event_label(event) %> · <bdi dir="ltr"><%= event.quote_request.reference_code %></bdi>
+          <% end %>
+          <p class="text-xs text-muted"><bdi><%= event.user&.name || (event.actor_type.in?(%w[buyer whatsapp]) ? event.quote_request.customer.display_name : t("quote_requests.actors.#{event.actor_type}")) %></bdi> · <%= t(".ago", time: time_ago_in_words(event.created_at)) %></p>
+        </li>
+      <% end %>
+    </ol>
+    <% if @activity.empty? %><p class="mt-3 text-muted"><%= t(".no_activity") %></p><% end %>
+  </section>
 </div>
