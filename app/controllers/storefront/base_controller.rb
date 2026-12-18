@@ -2,6 +2,7 @@
 class Storefront::BaseController < ApplicationController
   include StoreResolver
   include CustomerAuthentication
+  include VisitTracking
 
   layout "storefront"
 

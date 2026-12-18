@@ -26,13 +26,24 @@ module Dashboard
           accepted_value_halalas: @store.quote_requests.where(status: WON).sum(:total_halalas),
           accepted_count: requests.values_at(*WON).compact.sum,
           pending_payments_halalas: pending.sum(:total_halalas),
-          pending_payments_count: pending.count
+          pending_payments_count: pending.count,
+          **traffic
         }
       end
 
-      # Changes whenever a quote, order or product is created or updated.
+      # Last 30 days: page views, today's views, and the share of unique visitors who sent a request.
+      def traffic
+        visits = @store.page_visits.where(visited_on: 29.days.ago.to_date..)
+        visitors = visits.distinct.count(:visitor_hash)
+        requests = @store.quote_requests.where(created_at: 30.days.ago..).count
+        { views_30d: visits.count, views_today: visits.where(visited_on: Date.current).count,
+          conversion_rate: visitors.zero? ? 0.0 : (requests * 100.0 / visitors).round(1) }
+      end
+
+      # Changes whenever a quote, order or product is created or updated (traffic refreshes hourly).
       def cache_version
-        [ @store.quote_requests, @store.orders, @store.products ].map { |scope| [ scope.count, scope.maximum(:updated_at)&.to_f ] }
+        [ @store.quote_requests, @store.orders, @store.products ].map { |scope| [ scope.count, scope.maximum(:updated_at)&.to_f ] } +
+          [ Time.current.beginning_of_hour.to_i ]
       end
   end
 end

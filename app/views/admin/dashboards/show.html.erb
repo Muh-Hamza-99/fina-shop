@@ -26,6 +26,19 @@
   </div>
 </section>
 
+<section class="mt-4 grid gap-4 sm:grid-cols-2" id="traffic">
+  <div class="panel">
+    <p class="text-sm text-muted"><%= t(".monthly_views") %></p>
+    <p class="mt-2 font-display text-3xl font-bold" id="kpi_views"><%= number_with_delimiter(kpis[:views_30d]) %></p>
+    <p class="mt-1 text-sm text-muted"><%= t(".views_today", count: kpis[:views_today]) %></p>
+  </div>
+  <div class="panel">
+    <p class="text-sm text-muted"><%= t(".conversion_rate") %></p>
+    <p class="mt-2 font-display text-3xl font-bold" id="kpi_conversion"><%= number_to_percentage(kpis[:conversion_rate], precision: 1) %></p>
+    <p class="mt-1 text-sm text-muted"><%= t(".views_to_requests") %></p>
+  </div>
+</section>
+
 <section class="mt-4 flex flex-wrap gap-2" id="compliance" aria-label="<%= t(".compliance") %>">
   <% fina_pay_live = Payments::GatewayRouter.configured?("fina_pay") %>
   <% zatca_ready = store.zatca_enabled && store.vat_number.present? && store.national_address_complete? %>

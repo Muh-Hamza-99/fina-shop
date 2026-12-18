@@ -72,7 +72,7 @@
 
 ## Milestone 7 — Dashboard & Analytics
 34. ✅ **Dashboard KPIs + priority panel.** `Dashboard::Kpis` (products active vs draft/review, open requests needing reply vs awaiting buyer, accepted value, pending payments) cached under a key built from counts + latest updated_at of quotes, orders and products. Priority panel (unquoted, revision requests, quotes expiring within 48h), setup strip (Fina Pay live/demo, ZATCA readiness, POS sync, trial days left), live activity feed of quote events.
-35. **Visit tracking.** Lightweight `page_visits` (store, path, product_id, visitor_hash, day) written by async job. *Test:* job test; bots ignored.
+35. ✅ **Visit tracking.** `page_visits` (store, product, path, visitor_hash, visited_on) written by `Analytics::RecordVisitJob` from storefront home/category/product GETs (`VisitTracking`); bots skipped by user agent; visitors identified only by a daily-rotating salted HMAC of IP + UA. Dashboard adds Monthly Views (+ today) and Conversion Rate (requests / unique visitors, 30 days).
 36. **Analytics page.** Funnel, quote→accept, quote→paid, avg quote value, median response time, by day/category. *Test:* query object unit tests with known fixtures.
 
 ## Milestone 8 — Onboarding & AI Import

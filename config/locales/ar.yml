@@ -247,12 +247,14 @@ ar:
         ago: منذ %{time}
         all_caught_up: لا يوجد ما يحتاج انتباهك الآن.
         compliance: حالة الإعداد
+        conversion_rate: نسبة التحويل
         demo_mode: وضع تجريبي
         expires_in: ينتهي خلال %{time}
         expiring: عروض تنتهي خلال 48 ساعة
         fina_pay: فينا باي
         inactive: غير مفعّل
         kpis: الأرقام الرئيسية
+        monthly_views: مشاهدات الشهر
         no_activity: ستظهر النشاطات هنا عندما يرسل العملاء طلباتهم.
         not_connected: غير مربوط
         open_requests: طلبات التسعير المفتوحة
@@ -274,6 +276,14 @@ ar:
         total_products: إجمالي المنتجات
         trial_days_left: "%{days} أيام متبقية في التجربة"
         unquoted: بانتظار التسعير
+        views_to_requests: من المشاهدات إلى الطلبات
+        views_today:
+          few: "%{count} مشاهدات اليوم"
+          many: "%{count} مشاهدة اليوم"
+          one: مشاهدة واحدة اليوم
+          other: "%{count} مشاهدة اليوم"
+          two: مشاهدتان اليوم
+          zero: "%{count} مشاهدة اليوم"
         welcome: حيّاك الله في لوحة تحكم متجرك
         zatca: الفوترة الإلكترونية (زاتكا)
     demo_sessions:

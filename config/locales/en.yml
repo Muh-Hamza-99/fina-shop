@@ -232,12 +232,14 @@ en:
         ago: "%{time} ago"
         all_caught_up: You're all caught up.
         compliance: Setup status
+        conversion_rate: Conversion Rate
         demo_mode: Demo mode
         expires_in: expires in %{time}
         expiring: Quotes expiring within 48 hours
         fina_pay: Fina Pay
         inactive: Inactive
         kpis: Key figures
+        monthly_views: Monthly Views
         no_activity: Activity will appear here as buyers send requests.
         not_connected: Not connected
         open_requests: Open Quote Requests
@@ -255,6 +257,10 @@ en:
         total_products: Total Products
         trial_days_left: "%{days} days left in trial"
         unquoted: Waiting for a quote
+        views_to_requests: from visits to requests
+        views_today:
+          one: "%{count} view today"
+          other: "%{count} views today"
         welcome: Welcome to your store dashboard
         zatca: ZATCA E-Invoicing
     demo_sessions:

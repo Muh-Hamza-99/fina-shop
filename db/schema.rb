@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_215728) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_220831) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -107,6 +107,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_215728) do
     t.index ["store_id", "number"], name: "index_orders_on_store_id_and_number", unique: true
     t.index ["store_id", "status", "created_at"], name: "index_orders_on_store_id_and_status_and_created_at"
     t.index ["store_id"], name: "index_orders_on_store_id"
+  end
+
+  create_table "page_visits", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "product_id"
+    t.string "path", null: false
+    t.string "visitor_hash", null: false
+    t.date "visited_on", null: false
+    t.datetime "created_at", null: false
+    t.index ["product_id"], name: "index_page_visits_on_product_id"
+    t.index ["store_id", "visited_on"], name: "index_page_visits_on_store_id_and_visited_on"
   end
 
   create_table "payment_transactions", force: :cascade do |t|
@@ -339,6 +350,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_215728) do
   add_foreign_key "orders", "customers"
   add_foreign_key "orders", "quote_requests"
   add_foreign_key "orders", "stores"
+  add_foreign_key "page_visits", "products", on_delete: :nullify
+  add_foreign_key "page_visits", "stores"
   add_foreign_key "payment_transactions", "orders"
   add_foreign_key "payment_transactions", "stores"
   add_foreign_key "phone_otps", "stores"

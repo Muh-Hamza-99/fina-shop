@@ -1,4 +1,5 @@
 class Storefront::CategoriesController < Storefront::BaseController
+  after_action :track_visit, only: :show
   def show
     @category = Current.store.categories.where(active: true).find(params[:id])
     @subcategories = @category.children.select(&:active?)
