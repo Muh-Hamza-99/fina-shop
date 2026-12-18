@@ -82,6 +82,7 @@
                 <%= link_to t(".pay_now"), storefront_quote_checkout_path(quote.public_token), class: "btn btn-lime mt-4" %>
               <% else %>
                 <span class="mt-2 block text-sm text-muted" id="order_summary"><%= t(".order_paid_html", number: tag.bdi(order.number, dir: "ltr"), total: sar(order.total_halalas)) %></span>
+                <%= link_to t(".view_receipt"), storefront_quote_receipt_path(quote.public_token), class: "btn btn-sm mt-4" %>
               <% end %>
             <% end %>
           <% elsif quote.rejected? %><%= t(".state_rejected") %><% end %>

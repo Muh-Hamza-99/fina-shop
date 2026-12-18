@@ -1,0 +1,67 @@
+<% content_for :title, "#{@order.number} | #{Current.store.name}" %>
+<% store = Current.store %>
+<% customer = @order.customer %>
+
+<div class="mx-auto max-w-3xl">
+  <div class="mb-4 flex justify-between gap-3 print:hidden">
+    <%= link_to storefront_quote_path(@quote_request.public_token), class: "text-sm text-muted hover:text-ink" do %><span class="flip-rtl">‹</span> <%= t(".back") %><% end %>
+    <button type="button" class="btn btn-sm" onclick="window.print()"><%= t(".print") %></button>
+  </div>
+
+  <article class="panel p-8 print:shadow-none" id="receipt">
+    <header class="flex flex-wrap items-start justify-between gap-6 border-b border-line pb-6">
+      <div>
+        <p class="eyebrow"><%= t(".title") %></p>
+        <h1 class="mt-3 text-3xl"><%= store.name %></h1>
+        <dl class="mt-3 grid gap-1 text-sm text-muted">
+          <% if store.vat_number %><div><dt class="inline"><%= t(".vat_number") %>:</dt> <dd class="inline"><bdi dir="ltr"><%= store.vat_number %></bdi></dd></div><% end %>
+          <% if store.cr_number %><div><dt class="inline"><%= t(".cr_number") %>:</dt> <dd class="inline"><bdi dir="ltr"><%= store.cr_number %></bdi></dd></div><% end %>
+          <% address = [ store.building_number, store.street, store.district, store.city, store.postal_code ].compact_blank %>
+          <% if address.any? %><div><dd><%= address.join("، ") %></dd></div><% end %>
+        </dl>
+      </div>
+      <% if @qr_svg %>
+        <figure class="text-center" id="zatca_qr">
+          <%= @qr_svg %>
+          <figcaption class="mt-1 text-xs text-muted"><%= t(".zatca_qr") %></figcaption>
+        </figure>
+      <% end %>
+    </header>
+
+    <dl class="grid gap-x-6 gap-y-2 border-b border-line py-5 text-sm sm:grid-cols-2">
+      <div><dt class="text-muted"><%= t(".invoice_number") %></dt><dd class="font-medium"><bdi dir="ltr"><%= @order.number %></bdi></dd></div>
+      <div><dt class="text-muted"><%= t(".issue_date") %></dt><dd class="font-medium"><%= l(@order.paid_at, format: :long) %></dd></div>
+      <div><dt class="text-muted"><%= t(".buyer") %></dt><dd class="font-medium"><%= customer.company_name.presence || customer.display_name %></dd></div>
+      <% if customer.vat_number %><div><dt class="text-muted"><%= t(".buyer_vat") %></dt><dd class="font-medium"><bdi dir="ltr"><%= customer.vat_number %></bdi></dd></div><% end %>
+    </dl>
+
+    <table class="mt-4 w-full text-sm" id="receipt_lines">
+      <thead class="text-muted">
+        <tr>
+          <th class="py-2 text-start font-medium"><%= t(".product") %></th>
+          <th class="py-2 text-start font-medium"><%= t(".quantity") %></th>
+          <th class="py-2 text-start font-medium"><%= t(".unit_price") %></th>
+          <th class="py-2 text-end font-medium"><%= t(".line_total") %></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        <% @order.items.each do |item| %>
+          <tr>
+            <td class="py-2"><%= item.name %> <span class="text-xs text-muted"><bdi dir="ltr"><%= item.sku_snapshot %></bdi></span></td>
+            <td class="py-2"><%= number_with_delimiter(item.quantity) %></td>
+            <td class="py-2"><%= sar(item.unit_price_halalas) %></td>
+            <td class="py-2 text-end"><%= sar(item.line_total_halalas) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <dl class="ms-auto mt-6 grid max-w-xs gap-1.5 text-sm">
+      <div class="flex justify-between"><dt class="text-muted"><%= t(".subtotal") %></dt><dd><%= sar(@order.subtotal_halalas) %></dd></div>
+      <% if @order.discount_halalas.positive? %><div class="flex justify-between"><dt class="text-muted"><%= t(".discount") %></dt><dd>−<%= sar(@order.discount_halalas) %></dd></div><% end %>
+      <% if @order.shipping_halalas.positive? %><div class="flex justify-between"><dt class="text-muted"><%= t(".shipping") %></dt><dd><%= sar(@order.shipping_halalas) %></dd></div><% end %>
+      <div class="flex justify-between"><dt class="text-muted"><%= t(".vat") %></dt><dd><%= sar(@order.vat_halalas) %></dd></div>
+      <div class="flex justify-between border-t border-line pt-1.5 font-display text-lg font-bold"><dt><%= t(".total") %></dt><dd><%= sar(@order.total_halalas) %></dd></div>
+    </dl>
+  </article>
+</div>

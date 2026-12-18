@@ -61,6 +61,7 @@ Rails.application.routes.draw do
           post :revise
         end
         resource :checkout, only: %i[show create]
+        resource :receipt, only: :show
       end
       resources :demo_payments, path: "pay/demo", param: :external_id, only: %i[show update]
     end

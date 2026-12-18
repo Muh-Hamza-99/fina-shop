@@ -15,6 +15,10 @@
     <% if (order = @quote_request.order) %>
       <span class="chip" id="order_number"><%= t(".order", number: order.number) %></span>
       <%= badge t("orders.statuses.#{order.status}"), order.paid? ? :positive : :warning %>
+      <% if order.paid? %>
+        <%= link_to t(".receipt"), storefront_quote_receipt_url(@quote_request.public_token, host: Hosts.store_host(Current.store)),
+              target: "_blank", rel: "noopener", class: "link-subtle text-sm" %>
+      <% end %>
     <% end %>
     <%= quote_status_badge(@quote_request) %>
   </div>

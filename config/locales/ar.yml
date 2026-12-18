@@ -439,6 +439,7 @@ ar:
         quantity: الكمية
         quantity_for: الكمية لـ %{product}
         quoted_products: المنتجات المسعّرة
+        receipt: الفاتورة الضريبية
         requested: المطلوب
         requested_products:
           few: المنتجات المطلوبة (%{count})
@@ -909,6 +910,28 @@ ar:
         unit_price: سعر الوحدة
         valid_until: عرض السعر هذا صالح حتى %{date}.
         vat: ضريبة القيمة المضافة (15%)
+        view_receipt: عرض الفاتورة الضريبية
+    receipts:
+      show:
+        back: العودة لعرض السعر
+        buyer: المشتري
+        buyer_vat: الرقم الضريبي للمشتري
+        cr_number: رقم السجل التجاري
+        discount: الخصم
+        invoice_number: رقم الفاتورة
+        issue_date: تاريخ الإصدار
+        line_total: الإجمالي
+        print: طباعة
+        product: المنتج
+        quantity: الكمية
+        shipping: تكلفة الشحن
+        subtotal: المجموع الفرعي
+        title: فاتورة ضريبية مبسطة
+        total: الإجمالي شامل الضريبة
+        unit_price: سعر الوحدة
+        vat: ضريبة القيمة المضافة (15%)
+        vat_number: الرقم الضريبي
+        zatca_qr: رمز الفاتورة الإلكترونية (زاتكا)
     shared:
       cart_count:
         quote: طلب التسعير
@@ -923,6 +946,8 @@ ar:
       no_products: لا توجد منتجات هنا بعد.
       price_on_request: السعر عند الطلب
   whatsapp:
+    payment_received: 'تم استلام الدفعة للطلب %{number} (%{total}). شكراً لك! فاتورتك
+      الضريبية:'
     replies:
       accept: شكراً لك! تم قبول عرض السعر %{reference}. سنرسل تفاصيل الدفع قريباً.
       reject: تم رفض عرض السعر %{reference}. شكراً لإبلاغنا.

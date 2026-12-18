@@ -8,7 +8,7 @@
     <%= render "shared/toasts" %>
 
     <div class="mx-auto max-w-6xl px-5">
-      <header class="sticky top-3 z-20 mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[28px] border border-lime-line bg-white/90 px-4 py-3 shadow-soft backdrop-blur">
+      <header class="sticky top-3 z-20 mt-3 flex print:hidden flex-wrap items-center gap-x-6 gap-y-2 rounded-[28px] border border-lime-line bg-white/90 px-4 py-3 shadow-soft backdrop-blur">
         <%= link_to storefront_root_path, class: "flex min-w-0 items-center gap-3" do %>
           <span class="avatar size-10 rounded-xl" aria-hidden="true"><%= Current.store.name.first %></span>
           <span class="truncate font-display text-lg font-bold"><%= Current.store.name %></span>
@@ -34,7 +34,7 @@
         <%= yield %>
       </main>
 
-      <footer class="border-t border-line py-10 text-sm text-muted">
+      <footer class="border-t border-line py-10 text-sm text-muted print:hidden">
         <div class="flex flex-wrap items-start justify-between gap-6">
           <div>
             <p class="font-display text-base font-bold text-ink"><%= Current.store.name %></p>

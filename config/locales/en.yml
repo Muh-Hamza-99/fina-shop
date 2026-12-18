@@ -422,6 +422,7 @@ en:
         quantity: Quantity
         quantity_for: Quantity for %{product}
         quoted_products: Quoted Products
+        receipt: Tax invoice
         requested: Requested
         requested_products:
           one: Requested Products (%{count})
@@ -888,6 +889,28 @@ en:
         unit_price: Unit price
         valid_until: This quotation is valid until %{date}.
         vat: VAT (15%)
+        view_receipt: View tax invoice
+    receipts:
+      show:
+        back: Back to quotation
+        buyer: Buyer
+        buyer_vat: Buyer VAT number
+        cr_number: CR number
+        discount: Discount
+        invoice_number: Invoice number
+        issue_date: Issue date
+        line_total: Total
+        print: Print
+        product: Product
+        quantity: Quantity
+        shipping: Shipping
+        subtotal: Subtotal
+        title: Simplified Tax Invoice
+        total: Total incl. VAT
+        unit_price: Unit price
+        vat: VAT (15%)
+        vat_number: VAT number
+        zatca_qr: ZATCA e-invoice QR
     shared:
       cart_count:
         quote: Quote
@@ -898,6 +921,8 @@ en:
       no_products: No products here yet.
       price_on_request: Price on request
   whatsapp:
+    payment_received: 'Payment received for order %{number} (%{total}). Thank you!
+      Your tax invoice:'
     replies:
       accept: Thank you! Quotation %{reference} is accepted. We'll send payment details
         shortly.

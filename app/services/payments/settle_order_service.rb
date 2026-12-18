@@ -5,7 +5,8 @@ module Payments
   #
   #   Payments::SettleOrderService.call(transaction, verdict: { status: "paid", amount_halalas: 2_898_000, currency: "SAR", raw: {...} })
   class SettleOrderService
-    Result = Data.define(:status, :error) do
+    # newly_paid is true only for the call that actually settled the order.
+    Result = Data.define(:status, :error, :newly_paid) do
       def paid? = status == "paid"
     end
 
@@ -19,19 +20,22 @@ module Payments
       result = PaymentTransaction.transaction do
         @transaction.lock!
         order = @transaction.order.lock!
-        next Result.new(status: @transaction.status, error: nil) if @transaction.paid? || @transaction.failed?
+        next Result.new(status: @transaction.status, error: nil, newly_paid: false) if @transaction.paid? || @transaction.failed?
         next fail!(:already_paid) if order.paid?
 
         if @verdict[:status] != "paid"
           @transaction.update!(status: "failed", raw_response: @verdict[:raw].to_h)
-          next Result.new(status: "failed", error: nil)
+          next Result.new(status: "failed", error: nil, newly_paid: false)
         end
         next fail!(:amount_mismatch) unless @verdict[:amount_halalas] == order.total_halalas && @verdict[:currency] == "SAR"
 
         settle(order)
-        Result.new(status: "paid", error: nil)
+        Result.new(status: "paid", error: nil, newly_paid: true)
       end
-      Quotes::Broadcaster.changed(@transaction.order.quote_request) if result.paid? && @transaction.order.quote_request
+      if result.newly_paid
+        Quotes::Broadcaster.changed(@transaction.order.quote_request) if @transaction.order.quote_request
+        Whatsapp::NotifyPaymentJob.perform_later(@transaction.order)
+      end
       result
     end
 
@@ -61,7 +65,7 @@ module Payments
 
       def fail!(error)
         @transaction.update!(status: "failed", metadata: @transaction.metadata.merge("error" => error.to_s), raw_response: @verdict[:raw].to_h)
-        Result.new(status: "failed", error: error)
+        Result.new(status: "failed", error: error, newly_paid: false)
       end
   end
 end
