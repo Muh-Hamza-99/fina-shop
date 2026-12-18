@@ -147,8 +147,47 @@ ar:
   admin:
     analytics:
       show:
+        accepted: مقبولة
+        average_quote: متوسط قيمة العرض
+        category: التصنيف
+        date: التاريخ
+        funnel: مسار الطلبات
+        funnel_hint: من زيارات المتجر حتى الطلبات المدفوعة
+        hours:
+          few: "%{count} ساعات"
+          many: "%{count} ساعة"
+          one: ساعة واحدة
+          other: "%{count} ساعة"
+          two: ساعتان
+          zero: "%{count} ساعة"
+        last_days:
+          few: آخر %{count} أيام
+          many: آخر %{count} يوماً
+          one: آخر يوم
+          other: آخر %{count} يوم
+          two: آخر يومين
+          zero: آخر %{count} يوم
+        median_response: متوسط زمن الرد على الطلب
+        most_viewed: المنتجات الأكثر مشاهدة
+        no_requests: ما فيه طلبات للعرض حتى الآن
+        not_enough_data: ما فيه بيانات كافية حتى الآن
+        page_views: مشاهدات الصفحات
+        paid: مدفوعة
+        product_name: اسم المنتج
+        product_views: مشاهدات المنتجات
+        quote_to_accept: نسبة قبول العروض
+        quote_to_paid: نسبة العروض المدفوعة
+        quoted: عروض مرسلة
+        range: الفترة
+        requests: طلبات التسعير
+        requests_by_category: الطلبات حسب التصنيف
+        requests_per_day: طلبات التسعير يومياً
+        show_table: عرض كجدول
         subtitle: تابع أداء متجرك ومنتجاتك بالأرقام والتحليلات
         title: الإحصائيات والتحليلات
+        top_10: أعلى 10 منتجات حسب عدد المشاهدات
+        views: المشاهدات
+        visitors: الزوار
     billings:
       show:
         subtitle: إدارة باقتك وتفاصيل الفواتير

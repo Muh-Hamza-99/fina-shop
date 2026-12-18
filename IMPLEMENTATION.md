@@ -73,7 +73,7 @@
 ## Milestone 7 — Dashboard & Analytics
 34. ✅ **Dashboard KPIs + priority panel.** `Dashboard::Kpis` (products active vs draft/review, open requests needing reply vs awaiting buyer, accepted value, pending payments) cached under a key built from counts + latest updated_at of quotes, orders and products. Priority panel (unquoted, revision requests, quotes expiring within 48h), setup strip (Fina Pay live/demo, ZATCA readiness, POS sync, trial days left), live activity feed of quote events.
 35. ✅ **Visit tracking.** `page_visits` (store, product, path, visitor_hash, visited_on) written by `Analytics::RecordVisitJob` from storefront home/category/product GETs (`VisitTracking`); bots skipped by user agent; visitors identified only by a daily-rotating salted HMAC of IP + UA. Dashboard adds Monthly Views (+ today) and Conversion Rate (requests / unique visitors, 30 days).
-36. **Analytics page.** Funnel, quote→accept, quote→paid, avg quote value, median response time, by day/category. *Test:* query object unit tests with known fixtures.
+36. ✅ **Analytics page.** `Analytics::Report` (7/30/90 days, cached): funnel (page views → visitors → product views → requests → quoted → accepted → paid), quote→accept and quote→paid rates, average quote value, median time to first quotation, requests per day, top 10 viewed products, requests by category. Single-hue indigo bars (palette validated), per-bar hover tooltips and a table view.
 
 ## Milestone 8 — Onboarding & AI Import
 37. **Onboarding wizard (3 steps).** KSA identity (700 number, CR, 15-digit VAT validation starting/ending with 3), import step, payments/channel defaults. Dashboard banner until complete. *Test:* VAT validator tests; system test wizard.

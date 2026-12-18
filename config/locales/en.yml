@@ -148,8 +148,39 @@ en:
   admin:
     analytics:
       show:
+        accepted: Accepted
+        average_quote: Average quote value
+        category: Category
+        date: Date
+        funnel: Request Funnel
+        funnel_hint: From storefront visits to paid orders
+        hours:
+          one: "%{count} hour"
+          other: "%{count} hours"
+        last_days:
+          one: Last %{count} day
+          other: Last %{count} days
+        median_response: Median quote response time
+        most_viewed: Most Viewed Products
+        no_requests: No requests to show
+        not_enough_data: Not enough data
+        page_views: Page Views
+        paid: Paid
+        product_name: Product Name
+        product_views: Product Views
+        quote_to_accept: Quote-to-acceptance rate
+        quote_to_paid: Quote-to-paid conversion
+        quoted: Quotations sent
+        range: Date range
+        requests: Quote Requests
+        requests_by_category: Requests by category
+        requests_per_day: Quote requests per day
+        show_table: Show as table
         subtitle: Monitor your store and product performance with real-time insights.
         title: Analytics & Insights
+        top_10: Top 10 products by views
+        views: Views
+        visitors: Visitors
     billings:
       show:
         subtitle: Manage your subscription plan and billing details

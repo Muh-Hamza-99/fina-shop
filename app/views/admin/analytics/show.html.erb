@@ -1,1 +1,107 @@
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+<% report = @report %>
+
+<nav class="mb-4 flex gap-2 text-sm" aria-label="<%= t(".range") %>">
+  <% Analytics::Report::RANGES.each do |days| %>
+    <%= link_to t(".last_days", count: days), admin_analytics_path(days: days),
+          class: [ "rounded-full px-4 py-2 font-medium", report[:days] == days ? "bg-ink text-white" : "bg-white hover:bg-mist" ],
+          aria: { current: (report[:days] == days ? "page" : nil) } %>
+  <% end %>
+</nav>
+
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" id="quote_metrics">
+  <% [
+       [ t(".quote_to_accept"), number_to_percentage(report[:quote_to_accept], precision: 1), "quote_to_accept" ],
+       [ t(".quote_to_paid"), number_to_percentage(report[:quote_to_paid], precision: 1), "quote_to_paid" ],
+       [ t(".average_quote"), sar(report[:average_quote_halalas]), "average_quote" ],
+       [ t(".median_response"), report[:median_response_hours] ? t(".hours", count: report[:median_response_hours]) : "—", "median_response" ]
+     ].each do |label, value, id| %>
+    <div class="panel">
+      <p class="text-sm text-muted"><%= label %></p>
+      <p class="mt-2 font-display text-3xl font-bold" id="metric_<%= id %>"><%= value %></p>
+    </div>
+  <% end %>
+</section>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-2">
+  <section class="panel" id="funnel">
+    <h2 class="font-display text-xl"><%= t(".funnel") %></h2>
+    <p class="text-sm text-muted"><%= t(".funnel_hint") %></p>
+    <% max = [ report[:funnel].map(&:last).max, 1 ].max %>
+    <% labels = { page_views: t(".page_views"), visitors: t(".visitors"), product_views: t(".product_views"), requests: t(".requests"),
+                  quoted: t(".quoted"), accepted: t(".accepted"), paid: t(".paid") } %>
+    <dl class="mt-4 grid gap-2">
+      <% report[:funnel].each do |step, count| %>
+        <div class="grid grid-cols-[8rem_1fr_3.5rem] items-center gap-3 text-sm">
+          <dt class="text-muted"><%= labels.fetch(step) %></dt>
+          <dd class="h-5 rounded-e-[4px] bg-indigo" style="width: <%= (count * 100.0 / max).round(1) %>%; min-width: 2px"
+              title="<%= labels.fetch(step) %>: <%= number_with_delimiter(count) %>" aria-hidden="true"></dd>
+          <dd class="text-end font-medium tabular-nums"><%= number_with_delimiter(count) %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </section>
+
+  <section class="panel" id="requests_per_day">
+    <h2 class="font-display text-xl"><%= t(".requests_per_day") %></h2>
+    <% days = report[:requests_per_day] %>
+    <% day_max = [ days.map(&:last).max, 1 ].max %>
+    <% if days.sum(&:last).zero? %>
+      <p class="mt-4 text-muted"><%= t(".no_requests") %></p>
+    <% else %>
+      <div class="mt-4 flex h-48 items-end gap-[2px] border-b border-line pt-8" dir="ltr" role="img" aria-label="<%= t(".requests_per_day") %>">
+        <% days.each do |day, count| %>
+          <div class="group relative flex h-full flex-1 items-end">
+            <div class="w-full rounded-t-[4px] bg-indigo" style="height: <%= (count * 100.0 / day_max).round(1) %>%; min-height: <%= count.positive? ? 2 : 0 %>px"></div>
+            <span class="pointer-events-none absolute bottom-full start-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-xs text-white group-hover:block">
+              <%= l(day, format: :short) %>: <%= count %>
+            </span>
+          </div>
+        <% end %>
+      </div>
+      <div class="mt-1 flex justify-between text-xs text-muted" dir="ltr">
+        <span><%= l(days.first.first, format: :short) %></span><span><%= l(days.last.first, format: :short) %></span>
+      </div>
+      <details class="mt-3 text-sm">
+        <summary class="cursor-pointer text-muted"><%= t(".show_table") %></summary>
+        <table class="mt-2 w-full">
+          <thead class="text-muted"><tr><th class="text-start font-medium"><%= t(".date") %></th><th class="text-end font-medium"><%= t(".requests") %></th></tr></thead>
+          <tbody><% days.each do |day, count| %><tr><td><%= l(day, format: :long) %></td><td class="text-end tabular-nums"><%= count %></td></tr><% end %></tbody>
+        </table>
+      </details>
+    <% end %>
+  </section>
+
+  <section class="panel" id="top_products">
+    <h2 class="font-display text-xl"><%= t(".most_viewed") %></h2>
+    <p class="text-sm text-muted"><%= t(".top_10") %></p>
+    <% if report[:top_products].empty? %>
+      <p class="mt-4 text-muted"><%= t(".not_enough_data") %></p>
+    <% else %>
+      <table class="mt-3 w-full text-sm">
+        <thead class="text-muted"><tr><th class="py-1 text-start font-medium"><%= t(".product_name") %></th><th class="py-1 text-end font-medium"><%= t(".views") %></th></tr></thead>
+        <tbody class="divide-y divide-line">
+          <% report[:top_products].each do |product, views| %>
+            <tr><td class="py-2"><%= link_to product.name, edit_admin_product_path(product), class: "hover:text-indigo" %></td><td class="py-2 text-end tabular-nums"><%= number_with_delimiter(views) %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </section>
+
+  <section class="panel" id="top_categories">
+    <h2 class="font-display text-xl"><%= t(".requests_by_category") %></h2>
+    <% if report[:top_categories].empty? %>
+      <p class="mt-4 text-muted"><%= t(".not_enough_data") %></p>
+    <% else %>
+      <table class="mt-3 w-full text-sm">
+        <thead class="text-muted"><tr><th class="py-1 text-start font-medium"><%= t(".category") %></th><th class="py-1 text-end font-medium"><%= t(".requests") %></th></tr></thead>
+        <tbody class="divide-y divide-line">
+          <% report[:top_categories].each do |category, count| %>
+            <tr><td class="py-2"><%= category.name %></td><td class="py-2 text-end tabular-nums"><%= count %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </section>
+</div>
