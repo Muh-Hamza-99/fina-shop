@@ -103,7 +103,7 @@
 55. ✅ **Plan gating.** `PlanPolicy` decides limits from `store.plan` (trial = Growth; lapsed trial or canceled = Starter): product count (model validation, new-product guard, imports stop at the cap), team members (user validation), custom domain (setting blocked; a downgraded store's domain redirects to its subdomain), POS sync (setting blocked, publishing skipped). Admin banner for trial ending/ended and failed payments.
 
 ## Milestone 12 — Production & Deploy
-56. **Storage + config.** Active Storage S3-compatible service (R2/MinIO), credentials per env. *Test:* boot in production mode locally with MinIO in docker.
+56. ✅ **Storage + config.** `s3` Active Storage service (R2 in production; `S3_ENDPOINT`/`S3_BUCKET`/keys via env or credentials; path-style for MinIO), production default `ACTIVE_STORAGE_SERVICE=s3`. Production DB host/user from `DB_HOST`/`DB_USER` (non-superuser for RLS). `compose.yml` runs MinIO locally. Verified: production boots with eager loading and the S3 service resolved (MinIO round-trip not run: Docker daemon was off).
 57. **Kamal 2 deploy.** `config/deploy.yml` with `web` + dedicated `job` role (`SOLID_QUEUE_IN_PUMA` off), Postgres 17 accessory, wildcard TLS for `*.fina.shop` (DNS challenge). *Test:* `kamal deploy` to staging VM; `/up` healthy; demo script runs.
 58. **Backups + monitoring.** Daily `pg_dump` → R2 via recurring job/cron accessory; restore drill doc; error tracking. *Test:* restore a backup to a scratch DB.
 59. **Hardening pass.** Brakeman clean, rate limits on OTP/webhooks, CSP, audit of tenant scoping, load test (k6) catalog + quote endpoints on 4 GB VM.

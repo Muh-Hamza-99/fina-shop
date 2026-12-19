@@ -88,7 +88,9 @@ production:
   primary: &primary_production
     <<: *default
     database: fina_shop_production
-    username: fina_shop
+    host: <%= ENV.fetch("DB_HOST", "localhost") %>
+    # An ordinary role, never a superuser: superusers bypass the row-level security policies.
+    username: <%= ENV.fetch("DB_USER", "fina_shop") %>
     password: <%= ENV["FINA_SHOP_DATABASE_PASSWORD"] %>
   cache:
     <<: *primary_production
