@@ -1,1 +1,55 @@
 <%= render "admin/shared/page_header", title: t(".title"), subtitle: t(".subtitle") %>
+<% subscription = @store.subscription %>
+<% current = @store.plan %>
+
+<section class="panel mb-4 flex flex-wrap items-center gap-4 p-6" id="current_plan">
+  <div class="min-w-0 flex-1">
+    <p class="text-sm text-muted"><%= t(".current_plan") %></p>
+    <p class="font-display text-2xl font-bold"><%= t("plans.#{current.key}.name") %></p>
+    <p class="mt-1 text-sm text-muted">
+      <% if @store.trialing? && !@store.trial_expired? %>
+        <%= t(".trial_ends", date: l(@store.trial_ends_at.to_date, format: :long)) %>
+      <% elsif @store.trial_expired? %>
+        <%= t(".trial_expired") %>
+      <% elsif @store.past_due? %>
+        <span class="text-red-600"><%= t(".past_due") %></span>
+      <% elsif @store.canceled? %>
+        <%= t(".canceled") %>
+      <% elsif subscription&.current_period_end %>
+        <% period_end = l(subscription.current_period_end.to_date, format: :long) %>
+        <%= subscription.cancel_at_period_end ? t(".ends_on", date: period_end) : t(".renews_on", date: period_end) %>
+      <% end %>
+    </p>
+  </div>
+  <%= badge t("admin.billings.statuses.#{@store.subscription_status}"), @store.active? ? :positive : :warning %>
+  <% if subscription&.external_customer_id %>
+    <%= button_to t(".manage"), portal_admin_billing_path, class: "btn btn-sm" %>
+  <% end %>
+</section>
+
+<div class="grid gap-4 md:grid-cols-3" id="plans">
+  <% Plan.paid.each do |plan| %>
+    <% chosen = @store.active? && subscription&.plan == plan.key %>
+    <section class="panel flex flex-col p-6 <%= "ring-2 ring-lime-strong" if chosen %>" id="<%= "plan_#{plan.key}" %>">
+      <h2 class="font-display text-xl"><%= t("plans.#{plan.key}.name") %></h2>
+      <p class="mt-1 text-sm text-muted"><%= t("plans.#{plan.key}.tagline") %></p>
+      <p class="mt-4 font-display text-3xl font-bold"><%= sar(plan.price_halalas) %> <span class="text-sm font-normal text-muted"><%= t(".per_month") %></span></p>
+      <ul class="mt-4 grid gap-1.5 text-sm">
+        <li><%= plan.max_products ? t(".products", count: plan.max_products) : t(".unlimited_products") %></li>
+        <li><%= plan.max_staff ? t(".staff", count: plan.max_staff) : t(".unlimited_staff") %></li>
+        <li class="<%= "text-muted line-through" unless plan.custom_domain %>"><%= t(".custom_domain") %></li>
+        <li class="<%= "text-muted line-through" unless plan.pos_sync %>"><%= t(".pos_sync") %></li>
+      </ul>
+      <div class="mt-auto pt-6">
+        <% if chosen %>
+          <span class="chip"><%= t(".your_plan") %></span>
+        <% elsif subscription&.external_customer_id && @store.active? %>
+          <%= button_to t(".change"), portal_admin_billing_path, class: "btn btn-sm w-full" %>
+        <% else %>
+          <%= button_to t(".choose"), subscribe_admin_billing_path(plan: plan.key), class: "btn-primary w-full" %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>
+<p class="mt-4 text-sm text-muted"><%= t(".vat_note") %></p>

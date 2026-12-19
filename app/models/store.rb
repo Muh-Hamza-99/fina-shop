@@ -18,6 +18,7 @@ class Store < ApplicationRecord
   has_many :page_visits, dependent: :delete_all
   has_many :catalog_imports, dependent: :destroy
   has_many :pos_sync_events, dependent: :delete_all
+  has_one :subscription, class_name: "StoreSubscription", dependent: :destroy
 
   has_secure_token :pos_secret
 
@@ -89,6 +90,9 @@ class Store < ApplicationRecord
   end
 
   def theme = StoreTheme.new(theme_config)
+
+  def plan = Plan.for(self)
+  def trial_expired? = trialing? && trial_ends_at.present? && trial_ends_at.past?
 
   # Offline payment methods this store offers this buyer.
   def offline_methods_for(customer)

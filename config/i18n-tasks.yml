@@ -24,3 +24,5 @@ ignore_unused:
   - "catalog_imports.fields.*"
   - "admin.themes.templates.*"
   - "admin.pos_syncs.show.statuses.*"
+  - "admin.billings.statuses.*"
+  - "plans.*"

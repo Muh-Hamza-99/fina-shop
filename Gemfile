@@ -87,3 +87,5 @@ gem "anthropic", "~> 2.23"
 gem "webmock", "~> 5.1", group: :test
 
 gem "ferrum", "~> 1.0"
+
+gem "stripe", "~> 22.0"

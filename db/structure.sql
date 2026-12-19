@@ -811,6 +811,46 @@ ALTER SEQUENCE public.stock_adjustments_id_seq OWNED BY public.stock_adjustments
 
 
 --
+-- Name: store_subscriptions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.store_subscriptions (
+    id bigint NOT NULL,
+    store_id bigint NOT NULL,
+    plan character varying NOT NULL,
+    provider character varying NOT NULL,
+    external_customer_id character varying,
+    external_subscription_id character varying,
+    current_period_end timestamp(6) without time zone,
+    cancel_at_period_end boolean DEFAULT false NOT NULL,
+    last_event_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+ALTER TABLE ONLY public.store_subscriptions FORCE ROW LEVEL SECURITY;
+
+
+--
+-- Name: store_subscriptions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.store_subscriptions_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: store_subscriptions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.store_subscriptions_id_seq OWNED BY public.store_subscriptions.id;
+
+
+--
 -- Name: stores; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1134,6 +1174,13 @@ ALTER TABLE ONLY public.stock_adjustments ALTER COLUMN id SET DEFAULT nextval('p
 
 
 --
+-- Name: store_subscriptions id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.store_subscriptions ALTER COLUMN id SET DEFAULT nextval('public.store_subscriptions_id_seq'::regclass);
+
+
+--
 -- Name: stores id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1335,6 +1382,14 @@ ALTER TABLE ONLY public.sessions
 
 ALTER TABLE ONLY public.stock_adjustments
     ADD CONSTRAINT stock_adjustments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: store_subscriptions store_subscriptions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.store_subscriptions
+    ADD CONSTRAINT store_subscriptions_pkey PRIMARY KEY (id);
 
 
 --
@@ -1735,6 +1790,20 @@ CREATE INDEX index_stock_adjustments_on_user_id ON public.stock_adjustments USIN
 
 
 --
+-- Name: index_store_subscriptions_on_external_subscription_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_store_subscriptions_on_external_subscription_id ON public.store_subscriptions USING btree (external_subscription_id);
+
+
+--
+-- Name: index_store_subscriptions_on_store_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_store_subscriptions_on_store_id ON public.store_subscriptions USING btree (store_id);
+
+
+--
 -- Name: index_stores_on_custom_domain; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1973,6 +2042,14 @@ ALTER TABLE ONLY public.categories
 
 
 --
+-- Name: store_subscriptions fk_rails_8763055e54; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.store_subscriptions
+    ADD CONSTRAINT fk_rails_8763055e54 FOREIGN KEY (store_id) REFERENCES public.stores(id);
+
+
+--
 -- Name: whatsapp_messages fk_rails_9689b6045b; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2159,6 +2236,12 @@ ALTER TABLE public.quote_requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.stock_adjustments ENABLE ROW LEVEL SECURITY;
 
 --
+-- Name: store_subscriptions; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.store_subscriptions ENABLE ROW LEVEL SECURITY;
+
+--
 -- Name: catalog_imports tenant_isolation; Type: POLICY; Schema: public; Owner: -
 --
 
@@ -2236,6 +2319,13 @@ CREATE POLICY tenant_isolation ON public.stock_adjustments USING (((NULLIF(curre
 
 
 --
+-- Name: store_subscriptions tenant_isolation; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY tenant_isolation ON public.store_subscriptions USING (((NULLIF(current_setting('app.current_store_id'::text, true), ''::text) IS NULL) OR (store_id = (NULLIF(current_setting('app.current_store_id'::text, true), ''::text))::bigint))) WITH CHECK (((NULLIF(current_setting('app.current_store_id'::text, true), ''::text) IS NULL) OR (store_id = (NULLIF(current_setting('app.current_store_id'::text, true), ''::text))::bigint)));
+
+
+--
 -- Name: users tenant_isolation; Type: POLICY; Schema: public; Owner: -
 --
 
@@ -2268,6 +2358,7 @@ ALTER TABLE public.whatsapp_messages ENABLE ROW LEVEL SECURITY;
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261219021055'),
 ('20261218233449'),
 ('20261218233205'),
 ('20261218232540'),

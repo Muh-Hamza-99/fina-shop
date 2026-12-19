@@ -209,9 +209,41 @@ en:
         views: Views
         visitors: Visitors
     billings:
+      portal:
+        failed: Couldn't open billing. Please try again.
       show:
+        canceled: Your subscription is canceled.
+        change: Change plan
+        choose: Choose plan
+        current_plan: Current plan
+        custom_domain: Your own domain
+        ends_on: Ends on %{date}.
+        manage: Manage billing
+        past_due: Your last payment failed. Update your card to avoid interruption.
+        per_month: "/ month"
+        pos_sync: Fina POS sync
+        products:
+          one: Up to %{count} product
+          other: Up to %{count} products
+        renews_on: Renews on %{date}.
+        staff:
+          one: "%{count} team member"
+          other: Up to %{count} team members
         subtitle: Manage your subscription plan and billing details
         title: Billing & Subscription
+        trial_ends: Your trial ends on %{date}.
+        trial_expired: Your trial has ended. Choose a plan to keep everything unlocked.
+        unlimited_products: Unlimited products
+        unlimited_staff: Unlimited team members
+        vat_note: Prices exclude 15% VAT.
+        your_plan: Your plan
+      statuses:
+        active: Active
+        canceled: Canceled
+        past_due: Payment due
+        trialing: Trial
+      subscribe:
+        failed: Couldn't open checkout. Please try again.
     catalog_import_rows:
       edit:
         cancel: Cancel
@@ -1021,6 +1053,19 @@ en:
       net_terms: Pay later (net terms)
       stc_pay: STC Pay
       tabby: Tabby
+  plans:
+    growth:
+      name: Growth
+      tagline: For wholesalers selling every day
+    pro:
+      name: Pro
+      tagline: For large catalogs and teams
+    starter:
+      name: Starter
+      tagline: For a first online catalog
+    trial:
+      name: Free trial
+      tagline: Everything in Growth while you try FinaShop
   quote_requests:
     actors:
       buyer: Customer

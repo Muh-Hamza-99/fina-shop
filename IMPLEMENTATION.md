@@ -99,7 +99,7 @@
 53. ✅ **Fina POS sync.** `pos_sync_events` outbox: `PosSync::EventPublisher` queues `inventory.adjusted` (every stock change not caused by the POS) and `order.paid` after commit; `PosSync::DeliverJob` POSTs them signed (`X-Fina-Signature`) with exponential backoff, marking them dead after 6 attempts (admin "Retry failed"). Inbound `POST /webhooks/pos` (`X-Fina-Store` + HMAC) sets each product's single `stock_qty`, matched by `external_pos_sku` or SKU. Admin "Fina POS sync" page: settings, live log, simulator (stock count, offline switch). Single location still.
 
 ## Milestone 11 — Subscriptions
-54. **`store_subscriptions` + `Billing::ProviderAdapter`.** Stripe Billing adapter + idempotent webhooks; trial→active/past_due/canceled; billing page. *Test:* webhook state-machine tests.
+54. ✅ **`store_subscriptions` + billing adapters.** `Plan` (trial/starter/growth/pro, placeholder SAR prices and limits in `app/models/plan.rb`). `Billing::StripeAdapter` (Checkout in subscription mode + Customer Portal; prices via `STRIPE_PRICE_<PLAN>`) or `Billing::DemoAdapter` (instant activation) when no Stripe key. `/webhooks/stripe` verifies `Stripe-Signature`, dedupes by event id; `Billing::StripeWebhookJob` + `SubscriptionSync` map Stripe statuses to trialing→active/past_due/canceled and ignore out-of-order events. Billing page with current plan, renewal and plan cards.
 55. **Plan gating.** `Plan` limits (SKU count, custom domain, staff users, POS sync) enforced via policy object; trial-expiry banner. *Test:* limit enforcement tests.
 
 ## Milestone 12 — Production & Deploy

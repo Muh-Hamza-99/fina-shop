@@ -216,9 +216,49 @@ ar:
         views: المشاهدات
         visitors: الزوار
     billings:
+      portal:
+        failed: تعذر فتح الفوترة. حاول مرة أخرى.
       show:
+        canceled: تم إلغاء اشتراكك.
+        change: تغيير الباقة
+        choose: اختر الباقة
+        current_plan: الباقة الحالية
+        custom_domain: نطاقك الخاص
+        ends_on: ينتهي في %{date}.
+        manage: إدارة الفوترة
+        past_due: فشلت آخر عملية دفع. حدّث بطاقتك لتجنب الانقطاع.
+        per_month: "/ شهرياً"
+        pos_sync: مزامنة Fina POS
+        products:
+          few: حتى %{count} منتجات
+          many: حتى %{count} منتجاً
+          one: منتج واحد
+          other: حتى %{count} منتج
+          two: حتى منتجين
+          zero: حتى %{count} منتج
+        renews_on: يتجدد في %{date}.
+        staff:
+          few: حتى %{count} أعضاء في الفريق
+          many: حتى %{count} عضواً في الفريق
+          one: عضو واحد في الفريق
+          other: حتى %{count} عضو في الفريق
+          two: حتى عضوين في الفريق
+          zero: "%{count} عضو"
         subtitle: إدارة باقتك وتفاصيل الفواتير
         title: الفواتير والباقات
+        trial_ends: تنتهي تجربتك في %{date}.
+        trial_expired: انتهت فترة التجربة. اختر باقة لإبقاء جميع المزايا مفعّلة.
+        unlimited_products: منتجات غير محدودة
+        unlimited_staff: أعضاء فريق غير محدودين
+        vat_note: الأسعار لا تشمل ضريبة القيمة المضافة 15%.
+        your_plan: باقتك
+      statuses:
+        active: نشط
+        canceled: ملغى
+        past_due: الدفع مستحق
+        trialing: تجربة
+      subscribe:
+        failed: تعذر فتح صفحة الدفع. حاول مرة أخرى.
     catalog_import_rows:
       edit:
         cancel: إلغاء
@@ -1074,6 +1114,19 @@ ar:
       net_terms: الدفع الآجل
       stc_pay: STC Pay
       tabby: تابي
+  plans:
+    growth:
+      name: النمو
+      tagline: لتجار الجملة الذين يبيعون يومياً
+    pro:
+      name: الاحترافية
+      tagline: للكتالوجات الكبيرة والفرق
+    starter:
+      name: البداية
+      tagline: لأول كتالوج إلكتروني
+    trial:
+      name: تجربة مجانية
+      tagline: كل مزايا باقة النمو خلال فترة التجربة
   quote_requests:
     actors:
       buyer: العميل
