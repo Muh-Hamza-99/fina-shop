@@ -1234,6 +1234,8 @@ en:
       update:
         declined: The payment was declined. Try again or choose another method.
         paid: Payment received. Thank you!
+    flash:
+      rate_limited: Too many attempts. Please wait a few minutes and try again.
     homes:
       bold:
         browse: Browse products

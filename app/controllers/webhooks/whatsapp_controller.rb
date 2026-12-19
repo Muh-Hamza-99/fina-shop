@@ -2,6 +2,7 @@
 # accepted only with a valid X-Hub-Signature-256 (HMAC-SHA256 of the raw body with the app secret),
 # stored once and processed in the background.
 class Webhooks::WhatsappController < ActionController::API
+  rate_limit to: 600, within: 1.minute, only: :create, with: -> { head :too_many_requests }
   def verify
     if params["hub.mode"] == "subscribe" && secure_equal?(params["hub.verify_token"], Whatsapp.setting(:verify_token))
       render plain: params["hub.challenge"]

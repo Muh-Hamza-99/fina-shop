@@ -1,5 +1,7 @@
 # AI-drafted descriptions and volume tiers for the product form (nothing is saved here).
 class Admin::ProductSuggestionsController < Admin::BaseController
+  # Each call costs an AI request.
+  rate_limit to: 30, within: 10.minutes, by: -> { Current.store.id }, with: -> { head :too_many_requests }
   def create
     product = Current.store.products.new(product_params.except(:category_id))
     category = Current.store.categories.find_by(id: product_params[:category_id])

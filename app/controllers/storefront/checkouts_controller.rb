@@ -1,5 +1,7 @@
 # Paying an accepted quotation's order: choose a payment method, then go to the provider's checkout.
 class Storefront::CheckoutsController < Storefront::BaseController
+  rate_limit to: 20, within: 10.minutes, only: :create, by: -> { request.remote_ip },
+    with: -> { redirect_to storefront_quote_checkout_path(params[:quote_token]), alert: t("storefront.flash.rate_limited") }
   before_action :set_order
 
   def show

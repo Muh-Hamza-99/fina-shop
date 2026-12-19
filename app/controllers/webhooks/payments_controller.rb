@@ -1,6 +1,7 @@
 # Payment provider webhooks. Each provider authenticates its calls its own way; we then store the
 # event once and settle in the background by re-reading the payment from the provider.
 class Webhooks::PaymentsController < ActionController::API
+  rate_limit to: 300, within: 1.minute, with: -> { head :too_many_requests }
   PROVIDERS = %w[moyasar tabby fina_pay].freeze
 
   def create

@@ -1,4 +1,6 @@
 class Admin::CatalogImportsController < Admin::BaseController
+  rate_limit to: 20, within: 1.hour, only: :create, by: -> { Current.store.id },
+    with: -> { redirect_to new_admin_catalog_import_path, alert: t("admin.flash.rate_limited") }
   before_action :set_import, only: %i[show publish]
 
   def new

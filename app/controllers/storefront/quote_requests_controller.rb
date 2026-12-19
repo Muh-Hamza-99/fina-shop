@@ -1,4 +1,6 @@
 class Storefront::QuoteRequestsController < Storefront::BaseController
+  rate_limit to: 10, within: 10.minutes, only: :create, by: -> { "#{Current.store.id}:#{request.remote_ip}" },
+    with: -> { redirect_to storefront_cart_path, alert: t("storefront.flash.rate_limited") }
   before_action :require_customer
 
   def index
