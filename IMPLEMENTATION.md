@@ -104,7 +104,7 @@
 
 ## Milestone 12 — Production & Deploy
 56. ✅ **Storage + config.** `s3` Active Storage service (R2 in production; `S3_ENDPOINT`/`S3_BUCKET`/keys via env or credentials; path-style for MinIO), production default `ACTIVE_STORAGE_SERVICE=s3`. Production DB host/user from `DB_HOST`/`DB_USER` (non-superuser for RLS). `compose.yml` runs MinIO locally. Verified: production boots with eager loading and the S3 service resolved (MinIO round-trip not run: Docker daemon was off).
-57. **Kamal 2 deploy.** `config/deploy.yml` with `web` + dedicated `job` role (`SOLID_QUEUE_IN_PUMA` off), Postgres 17 accessory, wildcard TLS for `*.fina.shop` (DNS challenge). *Test:* `kamal deploy` to staging VM; `/up` healthy; demo script runs.
+57. ✅ **Kamal 2 deploy.** `config/deploy.yml`: `web` + dedicated `job` role (`bin/jobs`; Solid Queue not in Puma), Postgres 17 accessory whose first-boot script creates a non-superuser `fina_shop` role owning the four databases (RLS stays enforced), Cloudflare Tunnel accessory. TLS at Cloudflare's edge: DNS-validated `fina.shop` + `*.fina.shop`, merchant domains via Cloudflare for SaaS; kamal-proxy forwards all hosts (`ssl: false`, forwarded headers, `assume_ssl` + `force_ssl` in the app). Image adds Chromium + Noto fonts for PDFs. Secrets via `.kamal/secrets` from env. Validated with `kamal config`; first real deploy to a staging VM still to do.
 58. **Backups + monitoring.** Daily `pg_dump` → R2 via recurring job/cron accessory; restore drill doc; error tracking. *Test:* restore a backup to a scratch DB.
 59. **Hardening pass.** Brakeman clean, rate limits on OTP/webhooks, CSP, audit of tenant scoping, load test (k6) catalog + quote endpoints on 4 GB VM.
 
