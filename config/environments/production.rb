@@ -24,6 +24,7 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   # Uploads go to S3-compatible storage (R2); ACTIVE_STORAGE_SERVICE=local keeps them on the server's volume.
   config.active_storage.service = ENV.fetch("ACTIVE_STORAGE_SERVICE", "s3").to_sym
+  config.x.backup_service = ENV.fetch("BACKUP_SERVICE", "backups_s3").to_sym
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   # TLS ends at Cloudflare; requests reach the app over the tunnel.

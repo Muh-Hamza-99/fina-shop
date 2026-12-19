@@ -47,6 +47,8 @@ module FinaShop
 
     # Sender for all email (store emails show the store name and reply to the store).
     config.x.mail_from = ENV.fetch("MAIL_FROM", "no-reply@fina.shop")
+    # Where database backups go (see app/services/backups.rb).
+    config.x.backup_service = ENV.fetch("BACKUP_SERVICE", "backups_local").to_sym
     # Renders quote and invoice PDFs (see app/services/pdf.rb).
     config.x.pdf_renderer = "Pdf::ChromeRenderer"
 

@@ -91,3 +91,6 @@ gem "ferrum", "~> 1.0"
 gem "stripe", "~> 22.0"
 
 gem "aws-sdk-s3", "~> 1.249", require: false
+
+gem "sentry-ruby", "~> 7.3"
+gem "sentry-rails", "~> 7.3"
