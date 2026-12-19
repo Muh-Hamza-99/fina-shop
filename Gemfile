@@ -46,7 +46,7 @@ gem "image_processing", "~> 1.2"
 gem "rails-i18n", "~> 8.1"
 
 # Phone number parsing and E.164 normalization [https://github.com/daddyz/phonelib]
-gem "phonelib", "~> 0.11.0"
+gem "phonelib", "~> 0.11.2"
 
 # Reads Excel/CSV catalog imports [https://github.com/roo-rb/roo]
 gem "roo", "~> 4.0"
