@@ -100,7 +100,7 @@
 
 ## Milestone 11 — Subscriptions
 54. ✅ **`store_subscriptions` + billing adapters.** `Plan` (trial/starter/growth/pro, placeholder SAR prices and limits in `app/models/plan.rb`). `Billing::StripeAdapter` (Checkout in subscription mode + Customer Portal; prices via `STRIPE_PRICE_<PLAN>`) or `Billing::DemoAdapter` (instant activation) when no Stripe key. `/webhooks/stripe` verifies `Stripe-Signature`, dedupes by event id; `Billing::StripeWebhookJob` + `SubscriptionSync` map Stripe statuses to trialing→active/past_due/canceled and ignore out-of-order events. Billing page with current plan, renewal and plan cards.
-55. **Plan gating.** `Plan` limits (SKU count, custom domain, staff users, POS sync) enforced via policy object; trial-expiry banner. *Test:* limit enforcement tests.
+55. ✅ **Plan gating.** `PlanPolicy` decides limits from `store.plan` (trial = Growth; lapsed trial or canceled = Starter): product count (model validation, new-product guard, imports stop at the cap), team members (user validation), custom domain (setting blocked; a downgraded store's domain redirects to its subdomain), POS sync (setting blocked, publishing skipped). Admin banner for trial ending/ended and failed payments.
 
 ## Milestone 12 — Production & Deploy
 56. **Storage + config.** Active Storage S3-compatible service (R2/MinIO), credentials per env. *Test:* boot in production mode locally with MinIO in docker.

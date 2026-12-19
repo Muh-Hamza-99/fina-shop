@@ -14,6 +14,7 @@ module Catalog
       CatalogImport.transaction do
         @import.rows.reject { |row| row.published? || row.blocked? }.each do |row|
           product = @store.products.find_or_initialize_by(sku: row.value(:sku).upcase)
+          next if product.new_record? && !PlanPolicy.new(@store).can_add_products? # left for after an upgrade
           product.assign_attributes(attributes_for(row, product))
           product.status = row.issues.empty? ? "active" : "needs_review"
           product.save!

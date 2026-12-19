@@ -23,6 +23,7 @@ class Admin::CatalogImportsController < Admin::BaseController
 
   def publish
     count = Catalog::Publisher.call(@catalog_import)
+    flash[:alert] = t(".plan_limit", count: PlanPolicy.new(Current.store).product_limit) unless PlanPolicy.new(Current.store).can_add_products?
     redirect_to admin_catalog_import_path(@catalog_import), notice: t(".published", count: count)
   end
 

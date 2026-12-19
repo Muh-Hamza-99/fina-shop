@@ -60,6 +60,7 @@ ar:
         name_ar: اسم المتجر (عربي)
         name_en: اسم المتجر (إنجليزي)
         phone: رقم الهاتف
+        pos_sync_enabled: مزامنة Fina POS
         postal_code: الرمز البريدي
         region: المنطقة
         show_prices_default: إظهار الأسعار
@@ -112,6 +113,8 @@ ar:
               not_a_number: أدخل سعر الوحدة
         product:
           attributes:
+            base:
+              plan_limit: تسمح باقتك بحد أقصى %{count} منتج. قم بالترقية لإضافة المزيد.
             base_price:
               invalid: أدخل سعراً مثل 1250 أو 1,250.50
               required_to_publish: أضف سعراً قبل تفعيل المنتج، أو أخفِ سعره
@@ -138,12 +141,16 @@ ar:
               taken: يوجد منتج آخر في متجرك بنفس رمز SKU
         store:
           attributes:
+            custom_domain:
+              plan_limit: غير متاح في باقتك. قم بالترقية إلى النمو أو الاحترافية.
             hero_image:
               invalid_type: يجب أن تكون صورة PNG أو JPG أو WebP
               too_large: يجب ألا تتجاوز 5MB
             logo:
               invalid_type: يجب أن يكون صورة PNG أو JPG أو WebP
               too_large: يجب ألا يتجاوز 5MB
+            pos_sync_enabled:
+              plan_limit: غير متاحة في باقتك. قم بالترقية إلى النمو أو الاحترافية.
             subdomain:
               exclusion: عنوان المتجر هذا غير متاح. يرجى اختيار عنوان آخر.
               invalid: يجب أن يحتوي على أحرف إنجليزية صغيرة وأرقام وشرطات فقط (بدون
@@ -155,6 +162,9 @@ ar:
                 التفعيل.
         user:
           attributes:
+            base:
+              plan_limit: تسمح باقتك بحد أقصى %{count} عضو في الفريق. قم بالترقية
+                لإضافة المزيد.
             email_address:
               invalid: البريد الإلكتروني غير صالح
               taken: هذا البريد الإلكتروني مستخدم بالفعل. يرجى اختيار بريد آخر.
@@ -285,6 +295,8 @@ ar:
         url: رابط الصفحة
         url_hint: صفحة عامة تعرض منتجاتك، مثل قائمة أسعار أو كتالوج مورد.
       publish:
+        plan_limit: 'لم تُنشر بعض المنتجات: تسمح باقتك بحد أقصى %{count}. قم بالترقية
+          لنشر البقية.'
         published:
           few: تم نشر %{count} منتجات
           many: تم نشر %{count} منتجاً
@@ -705,6 +717,8 @@ ar:
         title: المنتجات
         update_stock: تحديث المخزون
       new:
+        plan_limit: تسمح باقتك بحد أقصى %{count} منتج. قم بالترقية من صفحة الفوترة
+          لإضافة المزيد.
         subtitle: أضف منتجاً جديداً إلى متجرك
         title: إضافة منتج جديد
       price_preview:
@@ -835,6 +849,19 @@ ar:
         submit: تسجيل الدخول
         subtitle: أدخل حسابك للمتابعة
         title: تسجيل الدخول
+    shared:
+      plan_banner:
+        choose_plan: اختر باقة
+        past_due: فشلت آخر دفعة للاشتراك. حدّث بطاقتك لإبقاء متجرك يعمل.
+        trial_ending:
+          few: تنتهي تجربتك المجانية خلال %{count} أيام.
+          many: تنتهي تجربتك المجانية خلال %{count} يوماً.
+          one: تنتهي تجربتك المجانية غداً.
+          other: تنتهي تجربتك المجانية خلال %{count} يوم.
+          two: تنتهي تجربتك المجانية خلال يومين.
+          zero: تنتهي تجربتك المجانية اليوم.
+        trial_expired: انتهت التجربة المجانية، ومتجرك الآن على حدود باقة البداية.
+          اختر باقة لفتح جميع المزايا.
     signups:
       create:
         created: تم إنشاء متجرك بنجاح!

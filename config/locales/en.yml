@@ -60,6 +60,7 @@ en:
         name_ar: Store Name (Arabic)
         name_en: Store Name (English)
         phone: Phone Number
+        pos_sync_enabled: Fina POS sync
         postal_code: Postal Code
         region: Region
         show_prices_default: Show Prices
@@ -112,6 +113,9 @@ en:
               not_a_number: Enter a unit price
         product:
           attributes:
+            base:
+              plan_limit: Your plan allows up to %{count} products. Upgrade to add
+                more.
             base_price:
               invalid: Enter a price like 1250 or 1,250.50
               required_to_publish: Add a price before making the product active, or
@@ -139,12 +143,16 @@ en:
               taken: Another product in your store already uses this SKU
         store:
           attributes:
+            custom_domain:
+              plan_limit: isn't included in your plan. Upgrade to Growth or Pro.
             hero_image:
               invalid_type: must be a PNG, JPG or WebP image
               too_large: must be 5MB or smaller
             logo:
               invalid_type: must be a PNG, JPG or WebP image
               too_large: must be 5MB or smaller
+            pos_sync_enabled:
+              plan_limit: isn't included in your plan. Upgrade to Growth or Pro.
             subdomain:
               exclusion: This store URL is not available. Please choose another.
               invalid: Must contain only lowercase English letters, numbers, and hyphens
@@ -156,6 +164,9 @@ en:
                 number before activation.
         user:
           attributes:
+            base:
+              plan_limit: Your plan allows up to %{count} team members. Upgrade to
+                add more.
             email_address:
               invalid: Invalid email address
               taken: This email is already in use. Please choose another email.
@@ -272,6 +283,8 @@ en:
         url_hint: A public page listing your products, like a price list or a supplier
           catalog.
       publish:
+        plan_limit: 'Some products weren''t published: your plan allows up to %{count}.
+          Upgrade to publish the rest.'
         published:
           one: "%{count} product published"
           other: "%{count} products published"
@@ -642,6 +655,8 @@ en:
         title: Products
         update_stock: Update stock
       new:
+        plan_limit: Your plan allows up to %{count} products. Upgrade on the Billing
+          page to add more.
         subtitle: Add a new product to your store
         title: Add New Product
       price_preview:
@@ -766,6 +781,17 @@ en:
         submit: Sign In
         subtitle: Enter your account to continue
         title: Sign In
+    shared:
+      plan_banner:
+        choose_plan: Choose a plan
+        past_due: Your last subscription payment failed. Update your card to keep
+          your store running.
+        trial_ending:
+          one: Your free trial ends tomorrow.
+          other: Your free trial ends in %{count} days.
+          zero: Your free trial ends today.
+        trial_expired: Your free trial has ended, so your store is on Starter limits.
+          Choose a plan to unlock everything.
     signups:
       create:
         created: Your store has been created successfully!

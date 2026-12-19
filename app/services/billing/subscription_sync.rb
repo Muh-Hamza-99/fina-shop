@@ -16,7 +16,8 @@ module Billing
         subscription.assign_attributes(attributes.compact.merge(provider: provider, last_event_at: at))
         subscription.plan = plan if plan
         subscription.save!
-        store.update!(subscription_status: status)
+        # Only the status: billing must not be blocked by unrelated store validations.
+        store.update_columns(subscription_status: status, updated_at: Time.current)
       end
     end
   end

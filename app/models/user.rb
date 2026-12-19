@@ -12,4 +12,5 @@ class User < ApplicationRecord
   validates :name, presence: true, length: { minimum: 2 }
   validates :email_address, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :password, length: { minimum: 8 }, allow_nil: true
+  validate(on: :create) { errors.add(:base, :plan_limit, count: PlanPolicy.new(store).staff_limit) if store&.persisted? && !PlanPolicy.new(store).can_add_staff? }
 end

@@ -9,6 +9,8 @@ class Admin::ProductsController < Admin::BaseController
   end
 
   def new
+    return redirect_to(admin_products_path, alert: t(".plan_limit", count: PlanPolicy.new(Current.store).product_limit)) unless PlanPolicy.new(Current.store).can_add_products?
+
     @product = Current.store.products.new
   end
 

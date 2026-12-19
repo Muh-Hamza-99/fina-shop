@@ -26,6 +26,7 @@ class Product < ApplicationRecord
   normalizes :external_pos_sku, with: ->(sku) { sku.strip.presence }
   normalizes :name_ar, :name_en, with: ->(value) { value.squish.presence }
 
+  validate :within_plan, on: :create
   validates :external_pos_sku, uniqueness: { scope: :store_id }, length: { maximum: 64 }, allow_nil: true
   validates :sku, presence: true, uniqueness: { scope: :store_id }, length: { maximum: 64 }
   validates :name_ar, presence: true
@@ -93,5 +94,10 @@ class Product < ApplicationRecord
         errors.add(:images, :invalid_type) unless image.content_type.in?(IMAGE_TYPES)
         errors.add(:images, :too_large) if image.byte_size > MAX_IMAGE_SIZE
       end
+    end
+
+    def within_plan
+      policy = PlanPolicy.new(store) if store
+      errors.add(:base, :plan_limit, count: policy.product_limit) if policy && !policy.can_add_products?
     end
 end

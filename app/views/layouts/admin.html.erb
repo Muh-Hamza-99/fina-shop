@@ -23,6 +23,7 @@
           <%= render "shared/locale_switcher" %>
         </header>
 
+        <%= render "admin/shared/plan_banner" if Current.store %>
         <main class="px-6 pb-10">
           <%= yield %>
         </main>

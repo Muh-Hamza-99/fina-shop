@@ -1,0 +1,15 @@
+<%# Trial ending, trial over, or a failed payment: shown on every admin page until resolved. -%>
+<% store = Current.store %>
+<% message = if store.past_due?
+     t(".past_due")
+   elsif store.trial_expired?
+     t(".trial_expired")
+   elsif store.trialing? && store.trial_ends_at && store.trial_ends_at < 3.days.from_now
+     t(".trial_ending", count: [ (store.trial_ends_at.to_date - Date.current).to_i, 0 ].max)
+   end %>
+<% if message && controller_name != "billings" %>
+  <div class="mx-6 mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-lime-strong bg-lime-soft px-5 py-3 text-sm" id="plan_banner" role="status">
+    <span class="flex-1"><%= message %></span>
+    <%= link_to t(".choose_plan"), admin_billing_path, class: "btn-primary" %>
+  </div>
+<% end %>

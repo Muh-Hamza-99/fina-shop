@@ -69,6 +69,7 @@ class Store < ApplicationRecord
   validate :zatca_requires_identity, if: :zatca_enabled?
   validate { theme.tap(&:validate).errors.each { |error| errors.add(:"theme_#{error.attribute}", error.type) } }
   validate :theme_images_are_valid
+  validate :features_in_plan
 
   before_validation :start_trial, on: :create
 
@@ -143,5 +144,13 @@ class Store < ApplicationRecord
         errors.add(name, :invalid_type) unless image.content_type.in?(Product::IMAGE_TYPES)
         errors.add(name, :too_large) if image.byte_size > Product::MAX_IMAGE_SIZE
       end
+    end
+
+    def features_in_plan
+      return if new_record?
+
+      policy = PlanPolicy.new(self)
+      errors.add(:custom_domain, :plan_limit) if custom_domain_changed? && custom_domain.present? && !policy.custom_domain?
+      errors.add(:pos_sync_enabled, :plan_limit) if pos_sync_enabled_changed? && pos_sync_enabled? && !policy.pos_sync?
     end
 end
