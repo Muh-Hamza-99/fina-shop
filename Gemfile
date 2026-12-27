@@ -82,7 +82,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "anthropic", "~> 2.23"
+gem "anthropic", "~> 2.25"
 
 gem "webmock", "~> 5.1", group: :test
 
